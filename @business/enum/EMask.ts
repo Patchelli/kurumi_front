@@ -1,0 +1,16 @@
+export enum EMask {
+   CPF = 1,
+   CNPJ,
+   CEP,
+   PHONE,
+   PHONE_NO_DDD,
+   TEXT_ONLY,
+   NUMBERS_ONLY,
+   DATE,
+   DATE_AND_TIME,
+   TIME,
+   MONEY,
+   PERCENTAGE,
+   CPF_CNPJ,
+   CARD,
+}

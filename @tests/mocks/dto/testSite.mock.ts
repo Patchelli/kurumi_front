@@ -1,0 +1,363 @@
+import {
+  TSchemaTestSiteRequest,
+  TTestSiteRequest,
+} from "@dtos/request/testSite.request";
+import {
+  TTestSitePaginationResponse,
+  TTestSiteSchemaResponse,
+} from "@dtos/response/testSite.response";
+
+const testSitePaginationResponseMock: TTestSitePaginationResponse = {
+  items: [
+    {
+      id: 1,
+      description: "Teste 2",
+      address: "Rua Teste, 123",
+      city: "Curitiba",
+      phone: "(99) 99999-9999",
+      status: true,
+    },
+    {
+      id: 2,
+      description: "Teste 1",
+      address: "Rua Teste, 123",
+      city: "Curitiba",
+      phone: "(99) 99999-9999",
+      status: true,
+    },
+    {
+      id: 3,
+      description: "Teste 1",
+      address: "Rua Teste, 123",
+      city: "Curitiba",
+      phone: "(99) 99999-9999",
+      status: true,
+    },
+    {
+      id: 4,
+      description: "Teste 1",
+      address: "Rua Teste, 123",
+      city: "Curitiba",
+      phone: "(99) 99999-9999",
+      status: true,
+    },
+    {
+      id: 5,
+      description: "Teste 1",
+      address: "Rua Teste, 123",
+      city: "Curitiba",
+      phone: "(99) 99999-9999",
+      status: true,
+    },
+    {
+      id: 6,
+      description: "Teste 1",
+      address: "Rua Teste, 123",
+      city: "Curitiba",
+      phone: "(99) 99999-9999",
+      status: true,
+    },
+    {
+      id: 7,
+      description: "Teste 1",
+      address: "Rua Teste, 123",
+      city: "Curitiba",
+      phone: "(99) 99999-9999",
+      status: true,
+    },
+    {
+      id: 8,
+      description: "Teste 1",
+      address: "Rua Teste, 123",
+      city: "Curitiba",
+      phone: "(99) 99999-9999",
+      status: true,
+    },
+    {
+      id: 9,
+      description: "Teste 1",
+      address: "Rua Teste, 123",
+      city: "Curitiba",
+      phone: "(99) 99999-9999",
+      status: true,
+    },
+    {
+      id: 10,
+      description: "Teste 1",
+      address: "Rua Teste, 123",
+      city: "Curitiba",
+      phone: "(99) 99999-9999",
+      status: true,
+    },
+  ],
+  currentPage: 1,
+  totalPages: 2,
+  pageSize: 10,
+  totalCount: 10,
+};
+
+const testSiteActivateOrInactivateRequestMock = {
+  id: 1,
+};
+
+const testSiteFilterPaginationResponseMock = {
+  items: [
+    {
+      id: 1,
+      description: "Teste 2",
+      address: "Rua Teste, 123",
+      city: "Curitiba",
+      phone: "(99) 99999-9999",
+      status: true,
+    },
+  ],
+  currentPage: 1,
+  totalPages: 1,
+  pageSize: 10,
+  totalCount: 1,
+};
+
+const testSitePaginationResponsePageTwoMock: TTestSitePaginationResponse = {
+  items: [
+    {
+      id: 12,
+      description: "Teste 12",
+      address: "Rua Teste, 123",
+      city: "Curitiba",
+      phone: "(99) 99999-9999",
+      status: true,
+    },
+  ],
+  currentPage: 2,
+  totalPages: 2,
+  pageSize: 10,
+  totalCount: 11,
+};
+
+const testSiteRegisterRequestMock: TSchemaTestSiteRequest = {
+  id: 13,
+  description: "Teste criado",
+  address: {
+    id: 1,
+    street: "Rua Teste",
+    number: "123",
+    complement: "Apto 789",
+    district: "Centro",
+    city: "Curitiba",
+    state: "Parana",
+    zipCode: "12345-678",
+    country: "Brasil",
+    reference: "Próximo ao supermercado",
+  },
+  phone: "(99) 99999-9999",
+  status: true,
+};
+
+const testSitePaginationResponseAfterRegisterMock: TTestSitePaginationResponse =
+  {
+    items: [
+      {
+        id: 13,
+        description: "Teste criado",
+        address: "Rua Teste, 123",
+        city: "Curitiba",
+        phone: "(99) 99999-9999",
+        status: true,
+      },
+      {
+        id: 1,
+        description: "Teste",
+        address: "Rua Teste, 123",
+        city: "Curitiba",
+        phone: "(99) 99999-9999",
+        status: true,
+      },
+      {
+        id: 2,
+        description: "Teste",
+        address: "Rua Teste, 123",
+        city: "Curitiba",
+        phone: "(99) 99999-9999",
+        status: true,
+      },
+      {
+        id: 3,
+        description: "Teste",
+        address: "Rua Teste, 123",
+        city: "Curitiba",
+        phone: "(99) 99999-9999",
+        status: true,
+      },
+      {
+        id: 4,
+        description: "Teste",
+        address: "Rua Teste, 123",
+        city: "Curitiba",
+        phone: "(99) 99999-9999",
+        status: true,
+      },
+      {
+        id: 5,
+        description: "Teste",
+        address: "Rua Teste, 123",
+        city: "Curitiba",
+        phone: "(99) 99999-9999",
+        status: true,
+      },
+      {
+        id: 6,
+        description: "Teste",
+        address: "Rua Teste, 123",
+        city: "Curitiba",
+        phone: "(99) 99999-9999",
+        status: true,
+      },
+      {
+        id: 7,
+        description: "Teste",
+        address: "Rua Teste, 123",
+        city: "Curitiba",
+        phone: "(99) 99999-9999",
+        status: true,
+      },
+      {
+        id: 8,
+        description: "Teste",
+        address: "Rua Teste, 123",
+        city: "Curitiba",
+        phone: "(99) 99999-9999",
+        status: true,
+      },
+      {
+        id: 9,
+        description: "Teste",
+        address: "Rua Teste, 123",
+        city: "Curitiba",
+        phone: "(99) 99999-9999",
+        status: true,
+      },
+    ],
+    currentPage: 1,
+    totalPages: 2,
+    pageSize: 10,
+    totalCount: 11,
+  };
+
+const testSitePaginationResponseAfterUpdateMock: TTestSitePaginationResponse = {
+  items: [
+    {
+      id: 13,
+      description: "Teste editado",
+      city: "São Paulo",
+      address: "Rua Editada, 456",
+      phone: "(99) 99999-9999",
+      status: true,
+    },
+    {
+      id: 1,
+      description: "Teste",
+      city: "Curitiba",
+      address: "Rua Teste, 123",
+      phone: "(99) 99999-9999",
+      status: true,
+    },
+    {
+      id: 2,
+      description: "Teste",
+      city: "Curitiba",
+      address: "Rua Teste, 123",
+      phone: "(99) 99999-9999",
+      status: true,
+    },
+    {
+      id: 3,
+      description: "Teste",
+      city: "Curitiba",
+      address: "Rua Teste, 123",
+      phone: "(99) 99999-9999",
+      status: true,
+    },
+    {
+      id: 4,
+      description: "Teste",
+      city: "Curitiba",
+      address: "Rua Teste, 123",
+      phone: "(99) 99999-9999",
+      status: true,
+    },
+    {
+      id: 5,
+      description: "Teste",
+      city: "Curitiba",
+      address: "Rua Teste, 123",
+      phone: "(99) 99999-9999",
+      status: true,
+    },
+    {
+      id: 6,
+      description: "Teste",
+      city: "Curitiba",
+      address: "Rua Teste, 123",
+      phone: "(99) 99999-9999",
+      status: true,
+    },
+    {
+      id: 7,
+      description: "Teste",
+      city: "Curitiba",
+      address: "Rua Teste, 123",
+      phone: "(99) 99999-9999",
+      status: true,
+    },
+    {
+      id: 8,
+      description: "Teste",
+      city: "Curitiba",
+      address: "Rua Teste, 123",
+      phone: "(99) 99999-9999",
+      status: true,
+    },
+    {
+      id: 9,
+      description: "Teste",
+      city: "Curitiba",
+      address: "Rua Teste, 123",
+      phone: "(99) 99999-9999",
+      status: true,
+    },
+  ],
+  currentPage: 1,
+  totalPages: 2,
+  pageSize: 10,
+  totalCount: 11,
+};
+
+const testSiteGetByIdResponseMock: TTestSiteSchemaResponse = {
+  id: 13,
+  description: "Teste criado",
+  address: {
+    id: 1,
+    street: "Rua Teste",
+    number: "123",
+    complement: "Apto 789",
+    district: "Centro",
+    city: "Curitiba",
+    state: "Paraná",
+    zipCode: "12345-678",
+    country: "Brasil",
+    reference: "Próximo ao supermercado",
+  },
+  phone: "(99) 99999-9999",
+  status: true,
+};
+
+export const testSiteMock = {
+  testSitePaginationResponseMock,
+  testSiteActivateOrInactivateRequestMock,
+  testSiteFilterPaginationResponseMock,
+  testSitePaginationResponsePageTwoMock,
+  testSiteRegisterRequestMock,
+  testSitePaginationResponseAfterRegisterMock,
+  testSitePaginationResponseAfterUpdateMock,
+  testSiteGetByIdResponseMock,
+};

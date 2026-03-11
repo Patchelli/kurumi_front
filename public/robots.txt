@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: http://partilhahml.xbits.com.br/sitemap.xml

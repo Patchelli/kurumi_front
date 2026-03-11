@@ -1,0 +1,50 @@
+{
+  "sidebar": {
+    "home": "Home",
+    "spots": "My Spots",
+    "mySpots": "My Spots",
+    "users": "Users",
+    "sac": "Support",
+    "faq": "FAQ",
+    "logout": "Sign out",
+    "editProfile": "Edit profile",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "supportMessage": "Hi, I'd like to report an issue and/or ask a question.",
+    "dashboard": "Dashboard",
+    "tasks": "Task",
+    "calendar": "Calendar",
+    "finances": "Finances",
+    "transactions": "Transactions",
+    "goals": "Goals",
+    "settings": "Config"
+  },
+  "Home": {
+    "mySpots": "My Spots",
+    "generateSpots": "Generate Spots"
+  },
+  "Table": {
+    "NoSpotsFound": "No items found"
+  },
+  "MySpots": {
+    "title": "My Spots",
+    "createSpot": "Create Spot",
+    "exportCSV": "Export CSV",
+    "searchPlaceholder": "Search by name or slug...",
+    "columns": {
+      "name": "Name",
+      "slug": "Slug",
+      "totalScans": "Total Scans",
+      "uniqueScans": "Unique Scans",
+      "locationType": "Location Type",
+      "country": "Country",
+      "state": "State",
+      "city": "City",
+      "actions": "Actions"
+    }
+  },
+  "Common": {
+    "CopiedSuccessfully": "Copied successfully!",
+    "ErrorCopying": "Error copying text."
+  }
+}

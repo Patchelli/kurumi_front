@@ -1,0 +1,35 @@
+import { lazy } from "react";
+import { TRoute } from "./index";
+
+export const publicRoutes: TRoute[] = [
+   {
+      path: "/login",
+      element: lazy(() => import("../../pages/public/login/login")),
+   },
+   {
+      path: "/not-found",
+      element: lazy(() =>
+         import("../../pages/public/not-found/not-found").then((module) => ({
+            default: module.NotFound,
+         }))
+      ),
+   },
+   {
+      path: "*",
+      element: lazy(() =>
+         import("../../pages/public/not-found/not-found").then((module) => ({
+            default: module.NotFound,
+         }))
+      ),
+   },
+   {
+      path: "/not-authorized",
+      element: lazy(() =>
+         import("../../pages/public/not-authorized/not-authorized").then(
+            (module) => ({
+               default: module.NotAuthorized,
+            })
+         )
+      ),
+   },
+];

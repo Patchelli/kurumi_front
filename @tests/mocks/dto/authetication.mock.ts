@@ -1,0 +1,12 @@
+import { TAuthenticationResponse } from "@dtos/response/authenticationService.response";
+
+const generateAcessTokenResponse: TAuthenticationResponse = {
+  accessToken:
+    "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1bmlxdWVfbmFtZSI6WyJpZ29yQHhiaXRzLmNvbS5iciIsIklnb3IgU2V2ZW4iXSwibmFtZWlkIjoiNjk5OTg5ZDQtOThlYS00ZjU2LWFlYTctNjE2MzlhMTIyM2NiIiwidHlwZSI6IkV4dGVybmFsIiwicm9sZSI6IkFkbWluaXN0cmF0b3IiLCJuYmYiOjE3NDc4MzUyNjMsImV4cCI6MTc0NzgzODI2MywiaWF0IjoxNzQ3ODM1MjYzLCJpc3MiOiJWb2x1bmNoZWVycyIsImF1ZCI6IjFhMjNiYThiLWNkZjEtNDdlZi05MjVmLWIxZDA2ZWJmYWJlYSJ9.Wk1LOkJyMaRCsQsXj2hbKrYQ4ZgzD5kYp3FkkArVkj4",
+  refreshToken: "EeflGhuRYZWnC91SM7Be/UzZWZn1loBdAoMma4czOhU=",
+  expiry: 50,
+};
+
+export const authenticationMock = {
+  generateAcessTokenResponse,
+};

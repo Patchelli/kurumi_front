@@ -1,0 +1,222 @@
+import { FiCircle, FiCheckCircle, FiMoreVertical, FiPlus } from "react-icons/fi";
+import { tasksTokens } from "./Tasks.tokens";
+import { TTaskItem, TTaskPriority, TTasksFilter } from "./Tasks.controller";
+
+export const HeaderRangeSegmented = ({
+  value,
+  onChange,
+}: {
+  value: "today" | "week" | "month";
+  onChange: (value: "today" | "week" | "month") => void;
+}) => {
+  const itemClass = (active: boolean) =>
+    [
+      tasksTokens.segmentedItem,
+      active ? tasksTokens.segmentedItemActive : tasksTokens.segmentedItemInactive,
+    ].join(" ");
+
+  return (
+    <div className={tasksTokens.segmentedRoot}>
+      <button
+        type="button"
+        className={itemClass(value === "today")}
+        onClick={() => onChange("today")}
+      >
+        Hoje
+      </button>
+      <button
+        type="button"
+        className={itemClass(value === "week")}
+        onClick={() => onChange("week")}
+      >
+        Semana
+      </button>
+      <button
+        type="button"
+        className={itemClass(value === "month")}
+        onClick={() => onChange("month")}
+      >
+        Mês
+      </button>
+    </div>
+  );
+};
+
+export const TasksPrioritySegmented = ({
+  value,
+  onChange,
+}: {
+  value: TTasksFilter;
+  onChange: (value: TTasksFilter) => void;
+}) => {
+  const itemClass = (active: boolean) =>
+    [
+      tasksTokens.segmentedItem,
+      active ? tasksTokens.segmentedItemActive : tasksTokens.segmentedItemInactive,
+    ].join(" ");
+
+  return (
+    <div className={tasksTokens.segmentedRoot}>
+      <button
+        type="button"
+        className={itemClass(value === "all")}
+        onClick={() => onChange("all")}
+      >
+        Todas
+      </button>
+      <button
+        type="button"
+        className={itemClass(value === "high")}
+        onClick={() => onChange("high")}
+      >
+        Alta
+      </button>
+      <button
+        type="button"
+        className={itemClass(value === "medium")}
+        onClick={() => onChange("medium")}
+      >
+        Média
+      </button>
+      <button
+        type="button"
+        className={itemClass(value === "low")}
+        onClick={() => onChange("low")}
+      >
+        Baixa
+      </button>
+    </div>
+  );
+};
+
+export const TasksSummaryPill = ({
+  earnedLabel,
+  pendingLabel,
+}: {
+  earnedLabel: string;
+  pendingLabel: string;
+}) => {
+  return (
+    <div className={tasksTokens.headerPill}>
+      <span className="text-[11px]">🏆</span>
+      <span>Ganho: {earnedLabel}</span>
+      <span className="text-[var(--md-sys-color-on-surface-variant)]">|</span>
+      <span>Pendente: {pendingLabel}</span>
+    </div>
+  );
+};
+
+const priorityBadgeClass: Record<TTaskPriority, string> = {
+  high: tasksTokens.badgeHigh,
+  medium: tasksTokens.badgeMedium,
+  low: tasksTokens.badgeLow,
+};
+
+const priorityLabel: Record<TTaskPriority, string> = {
+  high: "Alta",
+  medium: "Média",
+  low: "Baixa",
+};
+
+const priorityGroupDot: Record<TTaskPriority, string> = {
+  high: tasksTokens.groupDotHigh,
+  medium: tasksTokens.groupDotMedium,
+  low: tasksTokens.groupDotLow,
+};
+
+const frequencyLabel: Record<TTaskItem["frequency"], string> = {
+  daily: "Diário",
+  weekly: "Semanal",
+  monthly: "Mensal",
+};
+
+export const TaskPriorityGroup = ({
+  priority,
+  items,
+}: {
+  priority: TTaskPriority;
+  items: TTaskItem[];
+}) => {
+  if (!items.length) return null;
+
+  return (
+    <div className="flex flex-col gap-3">
+      <div className={`flex items-center gap-2 ${tasksTokens.groupLabel}`}>
+        <span className={`inline-block h-2 w-2 rounded-full ${priorityGroupDot[priority]}`} />
+        <span>
+          {priorityLabel[priority]} ({items.length})
+        </span>
+      </div>
+
+      <div className="flex flex-col gap-2.5">
+        {items.map((task) => (
+          <TaskRow key={task.id} task={task} />
+        ))}
+      </div>
+    </div>
+  );
+};
+
+export const TaskRow = ({ task }: { task: TTaskItem }) => {
+  return (
+    <div
+      className={
+        task.disabled
+          ? `${tasksTokens.rowMuted} px-4 py-3.5`
+          : `${tasksTokens.row} px-4 py-3.5`
+      }
+    >
+      <div className="flex items-center gap-3">
+        <div className="text-[var(--md-sys-color-outline)]">
+          <FiMoreVertical />
+        </div>
+
+        <div className="text-[18px] text-[var(--md-sys-color-on-surface-variant)]">
+          {task.completed ? <FiCheckCircle /> : <FiCircle />}
+        </div>
+
+        <div className="min-w-0 flex-1">
+          <div
+            className={
+              task.completed
+                ? `${tasksTokens.taskTitle} line-through text-[var(--md-sys-color-on-surface-variant)]`
+                : tasksTokens.taskTitle
+            }
+          >
+            {task.title}
+          </div>
+
+          <div className="mt-1.5 flex items-center gap-2">
+            <span className={`${tasksTokens.badgeBase} ${priorityBadgeClass[task.priority]}`}>
+              {priorityLabel[task.priority]}
+            </span>
+            <span className={tasksTokens.freqText}>{frequencyLabel[task.frequency]}</span>
+          </div>
+        </div>
+
+        <div className="flex shrink-0 items-center gap-3">
+          <span className={tasksTokens.rewardPill}>{task.rewardLabel}</span>
+          {!!task.durationLabel && (
+            <span className={tasksTokens.taskMeta}>{task.durationLabel}</span>
+          )}
+          <button type="button" className={tasksTokens.taskAction}>
+            Editar
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export const FloatingAddButton = ({ onClick }: { onClick?: () => void }) => {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      className={tasksTokens.floatingButton}
+      aria-label="Adicionar tarefa"
+    >
+      <FiPlus className="text-[26px]" />
+    </button>
+  );
+};
