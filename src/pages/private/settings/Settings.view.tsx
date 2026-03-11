@@ -24,7 +24,7 @@ export const SettingsView = ({
     <div className={settingsTokens.pageBackground}>
       <Container>
         <Header
-          title="Olá, Ana Clara"
+          title={"Ol\u00E1, Ana Clara"}
           pageRoad={[]}
           rightExtras={
             <div className="flex items-center gap-3">
@@ -38,32 +38,31 @@ export const SettingsView = ({
         />
 
         <Content>
-          <PageContentShell contentClassName="max-w-[690px]">
-              <div>
-                <div className={settingsTokens.title}>Configurações</div>
-                <div className={`mt-1 ${settingsTokens.subtitle}`}>
-                  Gerencie seu perfil e preferências
-                </div>
+          <PageContentShell contentClassName="max-w-[1120px] gap-5">
+            <div>
+              <div className={settingsTokens.title}>{"Configura\u00E7\u00F5es"}</div>
+              <div className={`mt-1 ${settingsTokens.subtitle}`}>
+                {"Gerencie seu perfil e prefer\u00EAncias"}
               </div>
+            </div>
 
-              <div className={settingsTokens.pageGrid}>
-                <SettingsSideMenu
-                  selectedSection={selectedSection}
-                  onSectionChange={onSectionChange}
-                />
+            <div className={settingsTokens.pageGrid}>
+              <SettingsSideMenu
+                selectedSection={selectedSection}
+                onSectionChange={onSectionChange}
+              />
 
-                <ProfileCard
-                  name={profile.name}
-                  email={profile.email}
-                  onChangeName={(value) => updateProfileField("name", value)}
-                  onChangeEmail={(value) => updateProfileField("email", value)}
-                  onSave={handleSave}
-                />
-              </div>
+              <ProfileCard
+                name={profile.name}
+                email={profile.email}
+                onChangeName={(value) => updateProfileField("name", value)}
+                onChangeEmail={(value) => updateProfileField("email", value)}
+                onSave={handleSave}
+              />
+            </div>
           </PageContentShell>
         </Content>
       </Container>
     </div>
   );
 };
-

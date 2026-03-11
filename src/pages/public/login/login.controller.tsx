@@ -1,4 +1,4 @@
-import { useForm } from "react-hook-form";
+﻿import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { authenticationService } from "@business/service/Authentication.service";
 import {
@@ -27,21 +27,20 @@ export const UseFormController = () => {
     if (!isValid) return;
 
     const form = hookForm.getValues();
-    // Lógica de autenticação
     const result = await authenticationService.generateAccessToken(form);
     if (!result) return;
 
-    // Implementar armazenamento de token se rememberMe estiver marcado (ex.: localStorage)
     if (rememberMe) {
       localStorage.setItem("rememberEmail", form.login);
     } else {
       localStorage.removeItem("rememberEmail");
     }
+
     window.location.href = "/home";
   }
 
   function handleGoogleLogin() {
-    // TODO: integração com OAuth do Google
+    // TODO: integração com OAuth do Google.
     // Exemplo: authenticationService.loginWithGoogle();
   }
 

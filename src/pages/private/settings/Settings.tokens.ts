@@ -1,4 +1,4 @@
-﻿export const settingsTokens = {
+export const settingsTokens = {
   pageBackground: "bg-[var(--md-sys-color-surface)]",
 
   title:
@@ -12,7 +12,7 @@
   segmentedItemInactive:
     "text-[var(--md-sys-color-on-surface-variant)] hover:bg-[var(--md-sys-color-surface-container)]",
 
-  pageGrid: "grid grid-cols-[152px_minmax(0,1fr)] gap-4",
+  pageGrid: "grid grid-cols-1 items-start gap-5 xl:grid-cols-[220px_minmax(0,1fr)]",
   sideMenu:
     "rounded-[16px] border border-[var(--md-sys-color-outline-variant)] bg-[var(--md-sys-color-surface-bright)] p-2",
   sideMenuItem:

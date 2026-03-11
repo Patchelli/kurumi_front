@@ -1,4 +1,4 @@
-﻿import { FiEdit2, FiPlus, FiSearch, FiTrash2 } from "react-icons/fi";
+import { FiEdit2, FiPlus, FiSearch, FiTrash2 } from "react-icons/fi";
 import { transactionsTokens } from "./Transactions.tokens";
 import {
   TTransactionItem,
@@ -42,7 +42,7 @@ export const TransactionsRangeSegmented = ({
         className={itemClass(value === "month")}
         onClick={() => onChange("month")}
       >
-        Mês
+        {"M\u00EAs"}
       </button>
     </div>
   );
@@ -72,17 +72,17 @@ export const TransactionsToolbar = ({
       <div className="flex items-center justify-end">
         <button type="button" className={transactionsTokens.primaryButton}>
           <FiPlus className="text-[13px]" />
-          <span>Nova transação</span>
+          <span>{"Nova transa\u00E7\u00E3o"}</span>
         </button>
       </div>
 
-      <div className="grid grid-cols-1 gap-2 md:grid-cols-[1.7fr_0.7fr_auto]">
+      <div className="grid grid-cols-1 gap-2 xl:grid-cols-[minmax(0,1.6fr)_260px_auto]">
         <div className="relative">
           <FiSearch className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[14px] text-[var(--md-sys-color-on-surface-variant)]" />
           <input
             value={search}
             onChange={(e) => onSearchChange(e.target.value)}
-            placeholder="Buscar transações..."
+            placeholder={"Buscar transa\u00E7\u00F5es..."}
             className={`${transactionsTokens.searchInput} pl-9`}
           />
         </div>
@@ -91,11 +91,11 @@ export const TransactionsToolbar = ({
           <option value=""> </option>
           <option value="all">Todas as categorias</option>
           <option value="housing">Moradia</option>
-          <option value="food">Alimentação</option>
+          <option value="food">{"Alimenta\u00E7\u00E3o"}</option>
           <option value="transport">Transporte</option>
         </select>
 
-        <div className={transactionsTokens.statusTabsRoot}>
+        <div className={`${transactionsTokens.statusTabsRoot} flex-wrap`}>
           <button
             type="button"
             className={tabClass(selectedStatus === "all")}

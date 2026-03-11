@@ -1,7 +1,7 @@
-const minCaracteres = (min?: number) =>
+﻿const minCaracteres = (min?: number) =>
   `O campo deve ter pelo menos ${!!min ? min : 6} caracteres`;
 const maxCaracteres = (max?: number) =>
-  `O campo deve ter no maximo ${!!max ? max : 20} caracteres`;
+  `O campo deve ter no máximo ${!!max ? max : 20} caracteres`;
 
 const message = {
   fields: {
@@ -10,7 +10,7 @@ const message = {
     min: minCaracteres,
     max: maxCaracteres,
     documentInvalid: "Digite um documento válido",
-    documentAlreadyExist: "Documento ja cadastrado",
+    documentAlreadyExist: "Documento já cadastrado",
     cellInvalid: "Digite um celular válido",
     cepInvalid: "Digite um CEP válido",
   },

@@ -38,27 +38,25 @@ export const TransactionsView = ({
         />
 
         <Content>
-          <PageContentShell>
-              <div className="pt-0.5">
-                <div className={transactionsTokens.title}>Transações</div>
-                <div className={`mt-1 ${transactionsTokens.subtitle}`}>
-                  Gerencie suas receitas e despesas
-                </div>
+          <PageContentShell contentClassName="max-w-[1180px] gap-5">
+            <div className="pt-0.5">
+              <div className={transactionsTokens.title}>{"Transa\u00E7\u00F5es"}</div>
+              <div className={`mt-1 ${transactionsTokens.subtitle}`}>
+                Gerencie suas receitas e despesas
               </div>
+            </div>
 
-              <TransactionsToolbar
-                search={search}
-                onSearchChange={setSearch}
-                selectedStatus={selectedStatus}
-                onStatusChange={setSelectedStatus}
-              />
+            <TransactionsToolbar
+              search={search}
+              onSearchChange={setSearch}
+              selectedStatus={selectedStatus}
+              onStatusChange={setSelectedStatus}
+            />
 
-              <TransactionsList transactions={transactions} />
+            <TransactionsList transactions={transactions} />
           </PageContentShell>
         </Content>
       </Container>
     </div>
   );
 };
-
-

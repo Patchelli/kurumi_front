@@ -1,64 +1,71 @@
-import { useNavigate } from "react-router-dom";
+﻿import { useNavigate } from "react-router-dom";
 import Button from "../../../components/button/button";
-import LogoPartilha from "../../../assets/logo-partilha.svg";
+import Seo from "@src/components/seo/seo";
+import BrandLockup from "@src/components/brand/BrandLockup";
 
 export const NotAuthorized = () => {
-   const navigate = useNavigate();
+  const navigate = useNavigate();
 
-   const handleGoHome = () => {
-      navigate("/");
-   };
+  const handleGoHome = () => {
+    navigate("/");
+  };
 
-   const handleLogin = () => {
-      navigate("/login");
-   };
+  const handleLogin = () => {
+    navigate("/login");
+  };
 
-   return (
-      <div className="min-h-screen bg-gradient-to-br from-neutral-50 to-neutral-100 flex items-center justify-center px-4">
-         <div className="max-w-lg w-full text-center">
-            {/* Logo */}
-            <div className="mb-8">
-               <img
-                  src={LogoPartilha}
-                  alt="Partilha Online"
-                  className="mx-auto h-20 w-auto mb-6"
-               />
+  return (
+    <>
+      <Seo
+        title="Acesso negado | Kurumí"
+        description="Você não tem permissão para acessar esta área do Kurumí."
+        name="Kurumí"
+        type="website"
+      />
+
+      <div className="m3-page-shell flex min-h-screen items-center justify-center px-4 py-8 sm:px-6">
+        <div className="m3-surface-card w-full max-w-2xl overflow-hidden rounded-[28px]">
+          <div className="grid gap-0 md:grid-cols-[0.95fr_1.05fr]">
+            <div className="bg-[linear-gradient(180deg,color-mix(in_srgb,var(--md-sys-color-error)_16%,var(--md-sys-color-surface-container)),var(--md-sys-color-surface-container))] px-6 py-8 sm:px-8 sm:py-10">
+              <BrandLockup />
+
+              <div className="mt-10 text-[5.5rem] font-extrabold leading-none tracking-[-0.06em] text-[var(--md-sys-color-on-surface)]">
+                403
+              </div>
+
+              <div className="mt-3 inline-flex rounded-full border border-[color-mix(in_srgb,var(--md-sys-color-error)_24%,var(--md-sys-color-outline-variant))] bg-[var(--md-sys-color-surface-bright)] px-3 py-1 text-xs font-semibold uppercase tracking-[0.14em] text-[var(--md-sys-color-error)]">
+                Acesso negado
+              </div>
             </div>
 
-            {/* Ilustração 403 */}
-            <div className="mb-8">
-               <div className="text-[6rem] lg:text-[8rem] font-bold text-red-200 leading-none select-none">
-                  403
-               </div>
-               <div className="text-xl lg:text-2xl font-bold text-red-600 mt-[-0.5rem] select-none">
-                  ACESSO NEGADO
-               </div>
-            </div>
+            <div className="px-6 py-8 sm:px-8 sm:py-10">
+              <h1 className="text-3xl font-extrabold tracking-[-0.03em] text-[var(--md-sys-color-on-surface)]">
+                Sua sessão não permite abrir esta página.
+              </h1>
 
-            {/* Conteúdo principal */}
-            <div className="mb-8">
-               <p className="text-lg text-neutral-600 mb-6 leading-relaxed">
-                  Você não tem permissão para acessar esta página ou seu login
-                  expirou.
-               </p>
-            </div>
+              <p className="mt-4 text-sm leading-6 text-[var(--md-sys-color-on-surface-variant)] sm:text-base">
+                Você pode não ter permissão para esta área ou seu acesso ter
+                expirado. Faça login novamente ou volte para a página inicial.
+              </p>
 
-            {/* Botões de ação */}
-            <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
-               <Button
-                  description="Fazer Login"
+              <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+                <Button
+                  description="Fazer login"
                   onClick={handleLogin}
                   style="primary"
-                  maxWidth="140px"
-               />
-               <Button
-                  description="Início"
+                  className="w-full sm:w-auto"
+                />
+                <Button
+                  description="Ir para o início"
                   onClick={handleGoHome}
                   style="primary-outline"
-                  maxWidth="140px"
-               />
+                  className="w-full sm:w-auto"
+                />
+              </div>
             </div>
-         </div>
+          </div>
+        </div>
       </div>
-   );
+    </>
+  );
 };
