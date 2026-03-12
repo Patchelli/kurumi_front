@@ -1,11 +1,11 @@
-﻿import { useForm } from "react-hook-form";
+﻿import { useEffect, useState } from "react";
+import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { authenticationService } from "@business/service/Authentication.service";
 import {
   TAuthenticationRequest,
   ZAuthenticationRequest,
 } from "@business/dto/request/authentication.request";
-import { useState } from "react";
 
 export const UseFormController = () => {
   const [passwordVisible, setPasswordVisible] = useState(false);
@@ -14,15 +14,25 @@ export const UseFormController = () => {
 
   const hookForm = useForm<TAuthenticationRequest>({
     defaultValues: {
-      login: "",
+      email: "",
       password: "",
       systemOrigin: import.meta.env.VITE_SYSTEM_ORIGIN,
     },
     resolver: zodResolver(ZAuthenticationRequest),
   });
 
+  useEffect(() => {
+    const rememberedEmail = localStorage.getItem("rememberEmail");
+
+    if (rememberedEmail) {
+      hookForm.setValue("email", rememberedEmail);
+      setRememberMe(true);
+    }
+  }, [hookForm]);
+
   async function onSubmit(formEvent?: React.FormEvent) {
     formEvent?.preventDefault();
+
     const isValid = await hookForm.trigger();
     if (!isValid) return;
 
@@ -31,17 +41,12 @@ export const UseFormController = () => {
     if (!result) return;
 
     if (rememberMe) {
-      localStorage.setItem("rememberEmail", form.login);
+      localStorage.setItem("rememberEmail", form.email);
     } else {
       localStorage.removeItem("rememberEmail");
     }
 
     window.location.href = "/home";
-  }
-
-  function handleGoogleLogin() {
-    // TODO: integração com OAuth do Google.
-    // Exemplo: authenticationService.loginWithGoogle();
   }
 
   return {
@@ -53,6 +58,5 @@ export const UseFormController = () => {
     setModalResetPassword,
     rememberMe,
     setRememberMe,
-    handleGoogleLogin,
   };
-};
+};  

@@ -1,7 +1,7 @@
 import { z } from "zod";
 
 export const ZAuthenticationRequest = z.object({
-  login: z.string().email("Digite um email válido"),
+  email: z.string().email("Digite um email válido"),
   password: z.string().min(1, "Campo obrigatório"),
   systemOrigin: z.string(),
 });
