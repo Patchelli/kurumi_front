@@ -9,8 +9,8 @@ const PreviousUnionAlertModal: React.FC<PreviousUnionAlertModalProps> = ({
    onClose,
 }) => {
    return (
-      <div className="fixed inset-0 z-[99] flex items-center justify-center bg-black/30">
-         <div className="bg-white rounded-lg shadow-xl w-[400px] p-6 flex flex-col gap-4">
+      <div className="fixed inset-0 z-[99] flex items-center justify-center bg-black/30 px-4">
+         <div className="bg-white rounded-lg shadow-xl w-full max-w-[400px] p-4 sm:p-6 flex flex-col gap-4">
             {/* Header */}
             <div className="flex items-center border-b border-gray-300 pb-4">
                <h2 className="text-lg font-bold text-red-800 flex-1">
@@ -20,7 +20,7 @@ const PreviousUnionAlertModal: React.FC<PreviousUnionAlertModalProps> = ({
 
             {/* Content */}
             <div className="flex flex-col justify-center">
-               <p className="text-sm text-gray-800 text-justify leading-5 w-[352px]">
+               <p className="text-sm text-gray-800 text-justify leading-5 w-full">
                   Sugere-se a abertura de novo procedimento para a partilha dos
                   bens decorrentes de uniões anteriores.{"\n"}
                   Os bens a serem trazidos para o sistema Partilha Online devem

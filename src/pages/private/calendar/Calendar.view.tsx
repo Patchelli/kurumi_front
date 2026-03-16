@@ -31,7 +31,7 @@ export const CalendarView = ({
           title=""
           pageRoad={[]}
           rightExtras={
-            <div className="flex items-center gap-3">
+            <div className="flex w-full flex-wrap items-center justify-end gap-2 sm:w-auto sm:gap-3">
               <LanguageSwitcher />
               <CalendarRangeSegmented
                 value={selectedRange}

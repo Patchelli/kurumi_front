@@ -3,6 +3,7 @@
   titleClassName?: string;
   subtitleClassName?: string;
   className?: string;
+  symbolClassName?: string;
 };
 
 const brandText = {
@@ -31,14 +32,14 @@ function BrandSymbol({ className = "h-12 w-12" }: { className?: string }) {
         />
         <path
           d="M23.2916 34.1665C21.1698 34.1729 19.1231 33.3817 17.5575 31.9497C15.9918 30.5177 15.0215 28.5496 14.839 26.4357C14.6565 24.3218 15.2751 22.2165 16.5722 20.5374C17.8693 18.8583 19.7501 17.728 21.8416 17.3707C28.7291 16.0415 30.5416 15.4132 32.9583 12.4165C34.1666 14.8332 35.3749 17.4673 35.3749 22.0832C35.3749 28.729 29.5991 34.1665 23.2916 34.1665Z"
-          stroke="#1C1B1F"
+          stroke="currentColor"
           strokeWidth="2"
           strokeLinecap="round"
           strokeLinejoin="round"
         />
         <path
           d="M12.4165 35.375C12.4165 31.75 14.6519 28.8983 18.5548 28.125C21.479 27.545 24.4998 25.7083 25.7082 24.5"
-          stroke="#1C1B1F"
+          stroke="currentColor"
           strokeWidth="2"
           strokeLinecap="round"
           strokeLinejoin="round"
@@ -71,10 +72,13 @@ export default function BrandLockup({
   titleClassName = "",
   subtitleClassName = "",
   className = "",
+  symbolClassName = "",
 }: BrandLockupProps) {
   return (
     <div className={`flex items-center gap-3 ${className}`.trim()}>
-      <BrandSymbol className={compact ? "h-10 w-10" : "h-12 w-12"} />
+      <BrandSymbol
+        className={`${compact ? "h-10 w-10" : "h-12 w-12"} text-[var(--app-brand-symbol-stroke)] ${symbolClassName}`.trim()}
+      />
 
       {!compact && (
         <div className="min-w-0">

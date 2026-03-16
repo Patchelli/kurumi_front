@@ -162,20 +162,22 @@ export const WeekBarChartCard = ({
         <div className={`${homeTokens.card} p-4`}>
             <div className={`mb-4 ${homeTokens.sectionTitle}`}>{title}</div>
 
-            <div className="relative h-[150px]">
-                <div className="absolute bottom-6 left-0 right-0 h-px bg-[var(--md-sys-color-outline)]" />
+            <div className="overflow-x-auto pb-1">
+                <div className="relative h-[150px] min-w-[240px]">
+                    <div className="absolute bottom-6 left-0 right-0 h-px bg-[var(--md-sys-color-outline)]" />
 
-                <div className="flex h-full items-end justify-between gap-3 px-3">
-                    {data.map((item) => {
-                        const height = item.value <= 0 ? 2 : Math.max(4, (item.value / max) * 46);
+                    <div className="flex h-full items-end justify-between gap-2 px-1 sm:gap-3 sm:px-3">
+                        {data.map((item) => {
+                            const height = item.value <= 0 ? 2 : Math.max(4, (item.value / max) * 46);
 
-                        return (
-                            <div key={item.label} className="flex min-w-[40px] flex-col items-center gap-2">
-                                <div style={{ height }} className={homeTokens.chartBar} />
-                                <div className={homeTokens.chartLabel}>{item.label}</div>
-                            </div>
-                        );
-                    })}
+                            return (
+                                <div key={item.label} className="flex min-w-0 flex-1 flex-col items-center gap-2">
+                                    <div style={{ height }} className={homeTokens.chartBar} />
+                                    <div className={homeTokens.chartLabel}>{item.label}</div>
+                                </div>
+                            );
+                        })}
+                    </div>
                 </div>
             </div>
         </div>
@@ -334,4 +336,7 @@ export const SectionCard = ({
         </div>
     );
 };
+
+
+
 

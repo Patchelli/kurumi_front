@@ -6,8 +6,8 @@ import { BsHouse } from "react-icons/bs";
 const Header = ({ subtitle, title, actions, pageRoad, rightExtras }: IHeader) => {
   return (
     <header className="w-full flex flex-col gap-3 pb-5">
-      <div className="flex flex-row justify-between items-end">
-        <div>
+      <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
+        <div className="min-w-0">
           <div className="flex flex-row items-center">
             <h2
               id="title"
@@ -24,7 +24,7 @@ const Header = ({ subtitle, title, actions, pageRoad, rightExtras }: IHeader) =>
           )}
         </div>
 
-        <div className="flex flex-row items-center gap-2">
+        <div className="flex w-full flex-wrap items-center gap-2 md:w-auto md:justify-end">
           {rightExtras}
           {actions?.map((action, index) => (
             <Button key={index} {...action} />
@@ -34,7 +34,7 @@ const Header = ({ subtitle, title, actions, pageRoad, rightExtras }: IHeader) =>
 
       <div className="w-full h-[1px] bg-[var(--md-sys-color-outline-variant)]"></div>
 
-      <div className="flex flex-row items-center gap-2">
+      <div className="flex flex-row flex-wrap items-center gap-2">
         {pageRoad?.map((item, index) => (
           <div
             key={index}

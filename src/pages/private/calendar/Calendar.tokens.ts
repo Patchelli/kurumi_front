@@ -1,4 +1,4 @@
-﻿export const calendarTokens = {
+export const calendarTokens = {
   pageBackground: "bg-[var(--md-sys-color-surface)]",
 
   title:
@@ -32,17 +32,33 @@
 
   weekNavButton:
     "flex h-8 w-8 items-center justify-center rounded-full text-[var(--md-sys-color-on-surface)] transition hover:bg-[var(--md-sys-color-surface-container-high)]",
-  weekRangeLabel: "text-[12px] font-medium text-[var(--md-sys-color-on-surface)]",
+  weekRangeLabel:
+    "max-w-[180px] text-center text-[11px] font-medium leading-tight text-[var(--md-sys-color-on-surface)] sm:max-w-none sm:text-[12px]",
 
-  gridHeaderDay: "text-center text-[10px] text-[var(--md-sys-color-on-surface-variant)]",
+  gridHeaderDay:
+    "text-center text-[9px] uppercase tracking-[0.02em] text-[var(--md-sys-color-on-surface-variant)] sm:text-[10px]",
   gridHeaderNumber:
-    "mt-1 text-center text-[22px] font-medium leading-none text-[var(--md-sys-color-on-surface)]",
+    "mt-1 text-center text-[15px] font-medium leading-none text-[var(--md-sys-color-on-surface)] sm:text-[18px] lg:text-[22px]",
   gridHeaderNumberActive:
-    "mx-auto mt-1 flex h-[38px] w-[58px] items-center justify-center rounded-[12px] bg-[var(--md-sys-color-primary-container)] text-[22px] font-medium leading-none text-[var(--md-sys-color-on-primary-container)]",
+    "mx-auto mt-1 flex h-[28px] w-full max-w-[34px] items-center justify-center rounded-[10px] bg-[var(--md-sys-color-primary-container)] text-[15px] font-medium leading-none text-[var(--md-sys-color-on-primary-container)] sm:h-[32px] sm:max-w-[42px] sm:text-[18px] lg:h-[38px] lg:max-w-[58px] lg:rounded-[12px] lg:text-[22px]",
+  mobileDayCard:
+    "rounded-[18px] border border-[var(--md-sys-color-outline-variant)] bg-[var(--md-sys-color-surface-bright)] p-3",
+  mobileDayCardActive:
+    "border-[var(--md-sys-color-primary-container)] bg-[var(--md-sys-color-primary-container)]",
+  mobileDayHeader:
+    "mb-3 flex items-center justify-between gap-2 border-b border-[var(--md-sys-color-outline-variant)] pb-2",
+  mobileDayHeaderActive:
+    "border-[var(--md-sys-color-primary)]/20",
+  mobileDayNumber:
+    "flex h-8 min-w-8 items-center justify-center rounded-[10px] bg-[var(--md-sys-color-surface-container-high)] px-2 text-[14px] font-semibold text-[var(--md-sys-color-on-surface)]",
+  mobileDayNumberActive:
+    "bg-[var(--md-sys-color-primary)] text-[var(--md-sys-color-on-primary)]",
 
-  timeLabel: "text-[10px] text-[var(--md-sys-color-on-surface-variant)]",
+  timeLabel:
+    "text-[9px] tabular-nums text-[var(--md-sys-color-on-surface-variant)] sm:text-[10px]",
   slotCell:
-    "h-[30px] rounded-[9px] border border-[var(--md-sys-color-outline-variant)] bg-[var(--md-sys-color-surface-bright)]",
+    "h-[24px] rounded-[8px] border border-[var(--md-sys-color-outline-variant)] bg-[var(--md-sys-color-surface-bright)] sm:h-[26px] lg:h-[30px] lg:rounded-[9px]",
   slotCellHighlight:
-    "h-[30px] rounded-[9px] border border-[var(--md-sys-color-primary-container)] bg-[var(--md-sys-color-primary-container)]",
+    "h-[24px] rounded-[8px] border border-[var(--md-sys-color-primary-container)] bg-[var(--md-sys-color-primary-container)] sm:h-[26px] lg:h-[30px] lg:rounded-[9px]",
 } as const;
+

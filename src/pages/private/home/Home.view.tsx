@@ -2,6 +2,7 @@ import Container from "@src/components/container/container";
 import Header from "@src/components/header/header";
 import Content from "@src/components/content/content";
 import LanguageSwitcher from "@src/components/languageSwitcher/language-switcher";
+import { getTokenProperty } from "@src/utils/localStorageProperty";
 import { FiAward, FiCheckCircle, FiClock, FiCreditCard } from "react-icons/fi";
 import { IoSparklesOutline } from "react-icons/io5";
 import { useHomeController } from "./Home.controller";
@@ -17,6 +18,25 @@ import {
   WeekBarChartCard,
 } from "./Home.widgets";
 
+function getFirstName(value: unknown): string {
+  const fullName =
+    typeof value === "string"
+      ? value
+      : Array.isArray(value) && typeof value[0] === "string"
+        ? value[0]
+        : "";
+
+  return fullName.trim().split(/\s+/)[0] || "";
+}
+
+function getGreetingByHour(date: Date): string {
+  const hour = date.getHours();
+
+  if (hour < 12) return "Bom dia";
+  if (hour < 18) return "Boa tarde";
+  return "Boa noite";
+}
+
 export const HomeView = ({
   isLoading,
   summary,
@@ -31,15 +51,18 @@ export const HomeView = ({
   const rewardInsight = alerts?.[1];
   const trendInsight = alerts?.[2];
   const sequenceInsight = alerts?.[3];
+  const firstName = getFirstName(getTokenProperty("unique_name"));
+  const greeting = getGreetingByHour(new Date());
+  const headerTitle = firstName ? `${greeting}, ${firstName}` : greeting;
 
   return (
     <div className={homeTokens.pageBackground}>
       <Container>
         <Header
-          title="Olá, Kettley Thairyne"
+          title={headerTitle}
           pageRoad={[]}
           rightExtras={
-            <div className="flex items-center gap-3">
+            <div className="flex w-full flex-wrap items-center justify-end gap-2 sm:w-auto sm:gap-3">
               <LanguageSwitcher />
               <PeriodSegmented value={selectedPeriod} onChange={onPeriodChange} />
             </div>

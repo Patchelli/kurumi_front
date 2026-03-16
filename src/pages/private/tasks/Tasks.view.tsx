@@ -27,7 +27,7 @@ export const TasksView = ({
           title=""
           pageRoad={[]}
           rightExtras={
-            <div className="flex items-center gap-3">
+            <div className="flex w-full flex-wrap items-center justify-end gap-2 sm:w-auto sm:gap-3">
               <LanguageSwitcher />
               <HeaderRangeSegmented
                 value={selectedHeaderRange}
@@ -38,10 +38,10 @@ export const TasksView = ({
         />
 
         <Content>
-          <div className="mx-auto w-full max-w-[1180px] px-6 pt-6 xl:px-8">
+          <div className="mx-auto w-full max-w-[1180px] px-1 pt-4 sm:px-3 sm:pt-5 xl:px-8">
             <div className="mx-auto flex w-full max-w-[610px] flex-col gap-6">
               <div className="flex flex-col gap-4">
-                <div className="flex items-start justify-between gap-6">
+                <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between sm:gap-6">
                   <div className="min-w-0">
                     <div className={tasksTokens.title}>Tarefas & Hábitos</div>
                     <div className={`mt-1 ${tasksTokens.subtitle}`}>
@@ -49,7 +49,7 @@ export const TasksView = ({
                     </div>
                   </div>
 
-                  <div className="shrink-0 pt-0.5">
+                  <div className="pt-0.5 sm:shrink-0">
                     <TasksSummaryPill
                       earnedLabel={summary.earnedLabel}
                       pendingLabel={summary.pendingLabel}

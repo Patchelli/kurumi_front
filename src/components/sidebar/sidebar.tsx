@@ -62,6 +62,17 @@ const sidebarTokens = {
   hoverBg: "hover:bg-[var(--app-sidebar-hover-bg)]",
 };
 
+function getFirstName(value: unknown): string {
+  const fullName =
+    typeof value === "string"
+      ? value
+      : Array.isArray(value) && typeof value[0] === "string"
+        ? value[0]
+        : "";
+
+  return fullName.trim().split(/\s+/)[0] || "";
+}
+
 const SidebarItem = memo(
   ({
     item,
@@ -236,10 +247,10 @@ const Sidebar = memo(() => {
 
   const getNameFromToken = useCallback(() => {
     const tokenName = getTokenProperty("unique_name");
-    if (!tokenName || !tokenName[0]) return;
+    const firstName = getFirstName(tokenName);
+    if (!firstName) return;
 
-    const parts = tokenName[0].split(" ");
-    setFullName(`${parts[0]}${parts[1] ? ` ${parts[1]}` : ""}`);
+    setFullName(firstName);
   }, []);
 
   useEffect(() => {
@@ -265,7 +276,7 @@ const Sidebar = memo(() => {
     <div ref={containerRef}>
       <aside
         className={cn(
-          "fixed left-0 top-0 z-[998] h-full w-[100px] flex-col",
+          "fixed left-0 top-14 z-[998] h-[calc(100%-56px)] w-[100px] flex-col lg:top-0 lg:h-full",
           sidebarTokens.shell,
           isMobileOpen ? "flex" : "hidden",
           "lg:flex"
@@ -277,7 +288,7 @@ const Sidebar = memo(() => {
             sidebarTokens.rail
           )}
         >
-          <div className="mb-5 flex w-full justify-center">
+          <div className="mb-5 hidden w-full justify-center lg:flex">
             <button
               type="button"
               onClick={() => navigate("/home")}
@@ -348,17 +359,19 @@ const Sidebar = memo(() => {
         </div>
       </aside>
 
-      <div className="sticky top-0 z-[1000] flex h-14 items-center justify-between border-b border-[var(--app-sidebar-border)] bg-[var(--app-mobile-topbar-bg)] px-4 lg:hidden">
-        <div className="flex items-center gap-3">
-          <div className="flex h-[38px] w-[38px] items-center justify-center overflow-hidden rounded-[12px]">
-            <BrandLockup compact />
-          </div>
+      <div className="sticky top-0 z-[1000] flex h-14 items-center justify-between gap-2 border-b border-[var(--app-sidebar-border)] bg-[var(--app-mobile-topbar-bg)] px-4 lg:hidden">
+        <div className="flex shrink-0 items-center gap-1">
+          <button
+            type="button"
+            onClick={() => setIsMobileOpen((prev) => !prev)}
+            aria-label={
+              isMobileOpen ? t("sidebar.closeMenu") : t("sidebar.openMenu")
+            }
+            className="rounded-[12px] p-2 text-[var(--app-mobile-topbar-icon)] hover:bg-[var(--app-mobile-topbar-hover)]"
+          >
+            <FiMenu className="text-[22px]" />
+          </button>
 
-          <span className="text-[14px] font-semibold text-[var(--app-mobile-topbar-text)]">
-            {fullName}
-          </span>
-        </div>
-        <div className="flex items-center gap-1">
           <button
             type="button"
             onClick={toggleTheme}
@@ -371,15 +384,16 @@ const Sidebar = memo(() => {
               <FiMoon className="text-[20px]" />
             )}
           </button>
+        </div>
 
-          <button
-            type="button"
-            onClick={() => setIsMobileOpen((prev) => !prev)}
-            aria-label="Abrir menu"
-            className="rounded-[12px] p-2 text-[var(--app-mobile-topbar-icon)] hover:bg-[var(--app-mobile-topbar-hover)]"
-          >
-            <FiMenu className="text-[22px]" />
-          </button>
+        <div className="flex min-w-0 flex-1 items-center justify-end gap-2">
+          <span className="min-w-0 whitespace-nowrap text-[14px] font-semibold text-[var(--app-mobile-topbar-text)]">
+            {fullName}
+          </span>
+
+          <div className="flex h-[38px] w-[38px] shrink-0 items-center justify-center overflow-hidden rounded-[12px]">
+            <BrandLockup compact symbolClassName="scale-x-[-1]" />
+          </div>
         </div>
       </div>
     </div>

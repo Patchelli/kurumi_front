@@ -44,5 +44,5 @@ export const tasksTokens = {
     "text-[9px] font-medium uppercase tracking-[0.02em] text-[var(--md-sys-color-on-surface-variant)]",
 
   floatingButton:
-    "fixed bottom-6 right-6 flex h-14 w-14 items-center justify-center rounded-[16px] bg-[var(--md-sys-color-primary)] text-[var(--md-sys-color-on-primary)] shadow-[0_8px_18px_rgba(0,0,0,0.12)]",
+    "fixed bottom-20 right-4 sm:bottom-6 sm:right-6 flex h-14 w-14 items-center justify-center rounded-[16px] bg-[var(--md-sys-color-primary)] text-[var(--md-sys-color-on-primary)] shadow-[0_8px_18px_rgba(0,0,0,0.12)]",
 } as const;

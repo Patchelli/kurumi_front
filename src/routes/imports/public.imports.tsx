@@ -3,6 +3,10 @@ import { TRoute } from "./index";
 
 export const publicRoutes: TRoute[] = [
   {
+    path: "/",
+    element: lazy(() => import("../../pages/public/index/index")),
+  },
+  {
     path: "/login",
     element: lazy(() => import("../../pages/public/login/login")),
   },

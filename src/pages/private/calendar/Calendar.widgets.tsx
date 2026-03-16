@@ -52,7 +52,6 @@ export const CalendarSummaryPills = ({
       </div>
 
       <div className={calendarTokens.summaryPillAccent}>
-        <span className={calendarTokens.summaryCurrency}>R$</span>
         <span>{earnedLabel}</span>
       </div>
     </div>
@@ -79,7 +78,7 @@ export const TasksToScheduleList = ({
             <div className="min-w-0">
               <div className={calendarTokens.taskTitle}>{item.title}</div>
               <div className="mt-1 flex items-center gap-1">
-                <span className={calendarTokens.taskReward}>• {item.rewardLabel}</span>
+                <span className={calendarTokens.taskReward}>{item.rewardLabel}</span>
               </div>
             </div>
           </div>
@@ -99,7 +98,7 @@ export const CalendarWeekNavigator = ({
   onNext: () => void;
 }) => {
   return (
-    <div className="flex items-center justify-end gap-3">
+    <div className="flex items-center justify-center gap-3 sm:justify-end">
       <button type="button" className={calendarTokens.weekNavButton} onClick={onPrevious} aria-label="Semana anterior">
         <FiChevronLeft />
       </button>
@@ -122,11 +121,57 @@ export const WeeklyScheduleGrid = ({
 }) => {
   return (
     <div className="w-full">
-      <div className="grid grid-cols-[70px_repeat(7,minmax(0,1fr))] gap-x-1.5 gap-y-1.5">
+      <div className="grid grid-cols-1 gap-3 sm:hidden">
+        {weekDays.map((day, index) => {
+          const isActive = index === 0;
+
+          return (
+            <div
+              key={day.key}
+              className={[
+                calendarTokens.mobileDayCard,
+                isActive ? calendarTokens.mobileDayCardActive : "",
+              ].join(" ")}
+            >
+              <div
+                className={[
+                  calendarTokens.mobileDayHeader,
+                  isActive ? calendarTokens.mobileDayHeaderActive : "",
+                ].join(" ")}
+              >
+                <div className={calendarTokens.gridHeaderDay}>{day.shortLabel}</div>
+                <div
+                  className={[
+                    calendarTokens.mobileDayNumber,
+                    isActive ? calendarTokens.mobileDayNumberActive : "",
+                  ].join(" ")}
+                >
+                  {day.dayNumber}
+                </div>
+              </div>
+
+              <div className="grid grid-cols-2 gap-2">
+                {timeSlots.map((time) => (
+                  <div
+                    key={`${day.key}-${time}`}
+                    className={isActive ? calendarTokens.slotCellHighlight : calendarTokens.slotCell}
+                  >
+                    <div className="flex h-full items-center justify-center px-2">
+                      <span className={calendarTokens.timeLabel}>{time}</span>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          );
+        })}
+      </div>
+
+      <div className="hidden sm:grid sm:grid-cols-[52px_repeat(7,minmax(0,1fr))] sm:gap-x-1.5 sm:gap-y-1.5 lg:grid-cols-[64px_repeat(7,minmax(0,1fr))]">
         <div />
 
         {weekDays.map((day, index) => (
-          <div key={day.key} className="pb-1">
+          <div key={day.key} className="min-w-0 pb-1">
             <div className={calendarTokens.gridHeaderDay}>{day.shortLabel}</div>
             {index === 0 ? (
               <div className={calendarTokens.gridHeaderNumberActive}>{day.dayNumber}</div>
@@ -138,7 +183,7 @@ export const WeeklyScheduleGrid = ({
 
         {timeSlots.map((time) => (
           <div key={time} className="contents">
-            <div className="flex items-center justify-end pr-4">
+            <div className="flex items-center justify-end pr-3 lg:pr-4">
               <span className={calendarTokens.timeLabel}>{time}</span>
             </div>
 
@@ -154,3 +199,4 @@ export const WeeklyScheduleGrid = ({
     </div>
   );
 };
+

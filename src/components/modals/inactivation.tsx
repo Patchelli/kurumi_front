@@ -13,8 +13,8 @@ const InactivationModal: React.FC<InactivationModalProps> = ({
    onClose,
 }) => {
    return (
-      <div className="fixed inset-0 z-[99] flex items-center justify-center bg-black/30">
-         <div className="bg-white rounded-lg shadow-xl w-[400px] p-6 flex flex-col gap-4">
+      <div className="fixed inset-0 z-[99] flex items-center justify-center bg-black/30 px-4">
+         <div className="bg-white rounded-lg shadow-xl w-full max-w-[400px] p-4 sm:p-6 flex flex-col gap-4">
             {/* Header */}
             <div className="flex items-center justify-between border-b border-gray-300 pb-4">
                <h2 className="text-lg font-medium text-red-800 flex-1">

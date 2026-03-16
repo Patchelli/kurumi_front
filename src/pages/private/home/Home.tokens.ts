@@ -42,7 +42,7 @@ export const homeTokens = {
     "rounded-full bg-[var(--md-sys-color-secondary-container)] px-3 py-1 text-[11px] font-medium text-[var(--md-sys-color-on-secondary-container)]",
 
   chartBar:
-    "w-7 rounded-t-[4px] rounded-b-[2px] bg-[#7CB342] transition-all",
+    "w-5 rounded-t-[4px] rounded-b-[2px] bg-[#7CB342] transition-all sm:w-7",
   chartLabel: "text-[11px] text-[var(--md-sys-color-on-surface-variant)]",
   chartValue: "text-[10px] text-[var(--md-sys-color-on-surface-variant)]",
 
@@ -54,3 +54,4 @@ export const homeTokens = {
   badgeSecondary: "bg-[#D81B60]",
   badgeTertiary: "bg-[#F4B400]",
 } as const;
+

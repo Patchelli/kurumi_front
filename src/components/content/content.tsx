@@ -10,7 +10,7 @@ export default function Content({
    return isLoading ? (
       <FormStepSkeleton />
    ) : (
-      <div className="m3-surface-card w-full p-6 flex flex-col gap-6">
+      <div className="m3-surface-card flex w-full flex-col gap-6 p-4 sm:p-6">
          {children}
       </div>
    );

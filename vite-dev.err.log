@@ -1,0 +1,13 @@
+[31mfailed to load config from C:\projetos\kurumi_front_material\vite.config.ts[39m
+[31merror when starting dev server:
+Error: spawn EPERM
+    at ChildProcess.spawn (node:internal/child_process:420:11)
+    at Object.spawn (node:child_process:754:9)
+    at ensureServiceIsRunning (C:\projetos\kurumi_front_material\node_modules\esbuild\lib\main.js:1976:29)
+    at build (C:\projetos\kurumi_front_material\node_modules\esbuild\lib\main.js:1874:26)
+    at bundleConfigFile (file:///C:/projetos/kurumi_front_material/node_modules/vite/dist/node/chunks/dep-DZ2tZksn.js:36359:23)
+    at async bundleAndLoadConfigFile (file:///C:/projetos/kurumi_front_material/node_modules/vite/dist/node/chunks/dep-DZ2tZksn.js:36347:18)
+    at async loadConfigFromFile (file:///C:/projetos/kurumi_front_material/node_modules/vite/dist/node/chunks/dep-DZ2tZksn.js:36315:42)
+    at async resolveConfig (file:///C:/projetos/kurumi_front_material/node_modules/vite/dist/node/chunks/dep-DZ2tZksn.js:35971:22)
+    at async _createServer (file:///C:/projetos/kurumi_front_material/node_modules/vite/dist/node/chunks/dep-DZ2tZksn.js:28316:67)
+    at async CAC.<anonymous> (file:///C:/projetos/kurumi_front_material/node_modules/vite/dist/node/cli.js:573:18)[39m
