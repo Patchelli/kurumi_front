@@ -7,6 +7,10 @@ import sitemap from "vite-plugin-sitemap";
 import { VitePWA } from "vite-plugin-pwa";
 
 export default defineConfig({
+  build: {
+    outDir: "dist",
+  },
+
   plugins: [
     tailwindcss(),
     react(),
@@ -14,7 +18,8 @@ export default defineConfig({
       include: ["**/*.{jpeg,jpg,png,webp,avif}"],
     }),
     sitemap({
-      hostname: "https://okurumi.com",
+      hostname: "https://okurumi.com.br",
+      outDir: "dist",
       dynamicRoutes: [
         "/",
         "/login",
@@ -33,8 +38,6 @@ export default defineConfig({
         },
       ],
     }),
-
-    // ✅ PWA
     VitePWA({
       registerType: "prompt",
       includeAssets: ["favicon.ico", "apple-touch-icon.png"],
@@ -67,31 +70,23 @@ export default defineConfig({
             purpose: "maskable",
           },
         ],
-
       },
-
-      // Workbox (offline/cache)
       workbox: {
         navigateFallback: "/index.html",
         maximumFileSizeToCacheInBytes: 4 * 1024 * 1024,
         globPatterns: ["**/*.{js,css,html,ico,png,svg,webp,avif}"],
         runtimeCaching: [
-          // páginas (navegação)
           {
             urlPattern: ({ request }) => request.mode === "navigate",
             handler: "NetworkFirst",
             options: { cacheName: "pages" },
           },
-
-          // assets
           {
             urlPattern: ({ request }) =>
               ["style", "script", "worker"].includes(request.destination),
             handler: "StaleWhileRevalidate",
             options: { cacheName: "assets" },
           },
-
-          // imagens
           {
             urlPattern: ({ request }) => request.destination === "image",
             handler: "CacheFirst",
@@ -103,12 +98,10 @@ export default defineConfig({
               },
             },
           },
-
-          // API (ajuste o domínio/base da sua API)
-          // IMPORTANTE: se API exige auth, cuidado com cache de respostas sensíveis.
           {
             urlPattern: ({ url }) =>
-              url.origin.includes("api.okurumi.com") || url.pathname.startsWith("/api"),
+              url.origin.includes("api.okurumi.com") ||
+              url.pathname.startsWith("/api"),
             handler: "NetworkFirst",
             options: {
               cacheName: "api",
@@ -118,8 +111,6 @@ export default defineConfig({
           },
         ],
       },
-
-      // evita o SW em dev (pode ativar depois se quiser)
       devOptions: {
         enabled: false,
       },
