@@ -5,7 +5,7 @@ import "./i18n";
 import i18n from "i18next";
 import { Provider } from "react-redux";
 import store from "../@libs/redux/store";
-import App from "./App";
+import App from "./app";
 import { ToastContainer } from "react-toastify";
 import { getTokenLanguage } from "@src/utils/localStorageProperty";
 import { initializeTheme } from "@src/utils/theme";
