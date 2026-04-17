@@ -114,7 +114,7 @@ define(['./workbox-9b545418'], (function (workbox) { 'use strict';
   }), 'GET');
   workbox.registerRoute(({
     url
-  }) => url.origin.includes("api.qrspot.app") || url.pathname.startsWith("/api"), new workbox.NetworkFirst({
+  }) => url.origin.includes("/api.okurumi.com.br") || url.pathname.startsWith("/api"), new workbox.NetworkFirst({
     "cacheName": "api",
     "networkTimeoutSeconds": 8,
     plugins: [new workbox.ExpirationPlugin({
