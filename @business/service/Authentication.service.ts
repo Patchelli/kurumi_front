@@ -9,7 +9,7 @@ async function generateAccessToken(
   data: TAuthenticationRequest
 ): Promise<TAuthenticationResponse> {
   return clientRequest<TAuthenticationResponse>({
-    url: "Authentication/generate_access_token",
+    url: "Authentication/login",
     method: "post",
     sucessAlert: true,
     textAlert: "Login realizado com sucesso",
