@@ -9,7 +9,7 @@ const Loading = ({ isLoading = false }: { isLoading?: boolean }) => {
    return (
       (isLoading || isLoadingRedux) && (
          <div
-            className="w-full h-full fixed top-0 left-0 flex justify-center items-center bg-white opacity-90 z-[999]"
+            className="fixed left-0 top-0 z-[999] flex h-full w-full items-center justify-center bg-[var(--md-sys-color-surface)]/95"
             id="loading"
          >
             <img src={LoadingGif || "/placeholder.svg"} alt="" />

@@ -9,7 +9,7 @@ const FormStep: React.FC<FormStepProps> = ({ children, className }) => {
    return (
       <React.Fragment>
          <div
-            className={`bg-white rounded-lg w-full p-6 shadow-md ${className}`}
+            className={`w-full rounded-lg border border-[var(--md-sys-color-outline-variant)] bg-[var(--md-sys-color-surface-bright)] p-6 shadow-md ${className}`}
          >
             <main className="col-span-10">{children}</main>
          </div>

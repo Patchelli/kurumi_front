@@ -315,6 +315,13 @@ body {
   background: var(--md-sys-color-surface);
 }
 
+html,
+body,
+#root {
+  min-height: 100%;
+  background: var(--md-sys-color-surface);
+}
+
 /* Scrollbar customizado para melhor experiência visual e acessibilidade */
 ::-webkit-scrollbar {
   width: 10px;

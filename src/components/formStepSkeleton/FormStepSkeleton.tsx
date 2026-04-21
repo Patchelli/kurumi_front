@@ -1,7 +1,9 @@
 import FormStep from "@src/components/formStep/formStep";
 
 const SkeletonElement = ({ className }: { className?: string }) => (
-   <div className={`bg-primary-100/90 rounded ${className}`} />
+   <div
+      className={`rounded bg-[var(--md-sys-color-surface-container-high)] ${className}`}
+   />
 );
 
 export const FormStepSkeleton = () => {
