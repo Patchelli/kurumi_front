@@ -1,13 +1,12 @@
 import { BrowserRouter as Router, Route, Routes } from "react-router-dom";
 import { routes } from "./imports";
 import { Suspense } from "react";
-import Loading from "../components/loading/loading";
 import SecurityRoutes from "./security_routes";
 
 const RoutesComponent = () => {
    return (
       <Router>
-         <Suspense fallback={<Loading isLoading={true} />}>
+         <Suspense fallback={null}>
             <Routes>
                {routes.public.map((route) => (
                   <Route

@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 
 export type THomeSummary = {
   availableBalanceFormatted: string;
@@ -143,32 +143,12 @@ const mockExpenses: THomeExpenseCategory[] = [
 ];
 
 export const useHomeController = () => {
-  const [isLoading, setIsLoading] = useState(false);
-  const [summary, setSummary] = useState<THomeSummary | null>(null);
-  const [chart, setChart] = useState<THomeChartPoint[]>([]);
-  const [alertsRaw, setAlertsRaw] = useState<THomeAlertUI[]>([]);
-  const [recentActivity, setRecentActivity] = useState<THomeActivity[]>([]);
-  const [expensesByCategory, setExpensesByCategory] = useState<THomeExpenseCategory[]>([]);
+  const summary = mockSummary;
+  const chart = mockChart;
+  const alertsRaw = mockAlerts;
+  const recentActivity = mockRecentActivity;
+  const expensesByCategory = mockExpenses;
   const [selectedPeriod, setSelectedPeriod] = useState<"today" | "week" | "month">("month");
-
-  const loadHome = async () => {
-    setIsLoading(true);
-
-    try {
-      await new Promise((resolve) => setTimeout(resolve, 220));
-      setSummary(mockSummary);
-      setChart(mockChart);
-      setAlertsRaw(mockAlerts);
-      setRecentActivity(mockRecentActivity);
-      setExpensesByCategory(mockExpenses);
-    } finally {
-      setIsLoading(false);
-    }
-  };
-
-  useEffect(() => {
-    loadHome();
-  }, []);
 
   const alerts = useMemo(() => alertsRaw, [alertsRaw]);
 
@@ -177,7 +157,7 @@ export const useHomeController = () => {
   };
 
   return {
-    isLoading,
+    isLoading: false,
     summary,
     chart,
     alerts,

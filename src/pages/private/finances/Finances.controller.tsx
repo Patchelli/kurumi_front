@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 
 export type TFinanceSummary = {
   incomeFormatted: string;
@@ -95,32 +95,9 @@ const mockCategories: TFinanceCategory[] = [
 ];
 
 export const useFinancesController = () => {
-  const [isLoading, setIsLoading] = useState(false);
   const [selectedRange, setSelectedRange] = useState<TFinancesRange>("monthly");
   const [selectedHeaderRange, setSelectedHeaderRange] =
     useState<TFinancesHeaderRange>("week");
-
-  const [summary, setSummary] = useState<TFinanceSummary | null>(null);
-  const [incomeVsExpenses, setIncomeVsExpenses] = useState<TFinanceBarPoint[]>([]);
-  const [expenseTrend, setExpenseTrend] = useState<TFinanceLinePoint[]>([]);
-  const [categories, setCategories] = useState<TFinanceCategory[]>([]);
-
-  useEffect(() => {
-    const load = async () => {
-      setIsLoading(true);
-      try {
-        await new Promise((resolve) => setTimeout(resolve, 220));
-        setSummary(mockSummary);
-        setIncomeVsExpenses(mockIncomeVsExpenses);
-        setExpenseTrend(mockExpenseTrend);
-        setCategories(mockCategories);
-      } finally {
-        setIsLoading(false);
-      }
-    };
-
-    load();
-  }, []);
 
   const onRangeChange = (value: TFinancesRange) => {
     setSelectedRange(value);
@@ -131,14 +108,14 @@ export const useFinancesController = () => {
   };
 
   return {
-    isLoading,
+    isLoading: false,
     selectedRange,
     onRangeChange,
     selectedHeaderRange,
     onHeaderRangeChange,
-    summary,
-    incomeVsExpenses,
-    expenseTrend,
-    categories,
+    summary: mockSummary,
+    incomeVsExpenses: mockIncomeVsExpenses,
+    expenseTrend: mockExpenseTrend,
+    categories: mockCategories,
   };
 };
