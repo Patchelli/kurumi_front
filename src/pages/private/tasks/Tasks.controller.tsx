@@ -1,25 +1,12 @@
 import { useMemo, useState } from "react";
-
-export type TTaskPriority = "high" | "medium" | "low";
-export type TTaskFrequency = "daily" | "weekly" | "monthly";
-
-export type TTaskItem = {
-  id: string;
-  title: string;
-  rewardLabel: string;
-  durationLabel: string;
-  priority: TTaskPriority;
-  frequency: TTaskFrequency;
-  completed?: boolean;
-  disabled?: boolean;
-};
-
-export type TTasksFilter = "all" | "high" | "medium" | "low";
-
-export type TTasksSummary = {
-  earnedLabel: string;
-  pendingLabel: string;
-};
+import {
+  TCompleteTaskForm,
+  TCreateTaskForm,
+  TTaskItem,
+  TTaskPriority,
+  TTasksFilter,
+  TTasksSummary,
+} from "./Tasks.types";
 
 const mockTasks: TTaskItem[] = [
   {
@@ -86,8 +73,7 @@ const priorityOrder: TTaskPriority[] = ["high", "medium", "low"];
 
 export const useTasksController = () => {
   const [selectedFilter, setSelectedFilter] = useState<TTasksFilter>("all");
-  const [selectedHeaderRange, setSelectedHeaderRange] = useState<"today" | "week" | "month">("month");
-  const [tasks] = useState<TTaskItem[]>(mockTasks);
+  const [tasks, setTasks] = useState<TTaskItem[]>(mockTasks);
 
   const summary: TTasksSummary = useMemo(
     () => ({
@@ -109,16 +95,43 @@ export const useTasksController = () => {
     }));
   }, [filteredTasks]);
 
-  const onHeaderRangeChange = (value: "today" | "week" | "month") => {
-    setSelectedHeaderRange(value);
+  const onCreateTask = (data: TCreateTaskForm) => {
+    setTasks((currentTasks) => [
+      {
+        id: `task-${Date.now()}`,
+        ...data,
+      },
+      ...currentTasks,
+    ]);
+  };
+
+  const onDeleteTask = (taskId: string) => {
+    setTasks((currentTasks) => currentTasks.filter((task) => task.id !== taskId));
+  };
+
+  const onCompleteTask = (data: TCompleteTaskForm) => {
+    setTasks((currentTasks) =>
+      currentTasks.map((task) =>
+        task.id === data.taskId
+          ? {
+              ...task,
+              rewardLabel: data.rewardLabel,
+              durationLabel: data.durationLabel,
+              completed: true,
+              disabled: true,
+            }
+          : task
+      )
+    );
   };
 
   return {
     selectedFilter,
     setSelectedFilter,
-    selectedHeaderRange,
-    onHeaderRangeChange,
     summary,
     groupedTasks,
+    onCreateTask,
+    onDeleteTask,
+    onCompleteTask,
   };
 };

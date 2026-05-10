@@ -3,6 +3,7 @@
 export type TTransactionsRange = "today" | "week" | "month";
 export type TTransactionStatus = "all" | "to_pay" | "paid" | "late";
 export type TTransactionKind = "income" | "expense";
+export type TCreateTransactionStatus = "to_pay" | "paid" | "late";
 
 export type TTransactionItem = {
   id: string;
@@ -13,6 +14,17 @@ export type TTransactionItem = {
   recurring?: boolean;
   kind: TTransactionKind;
   amountFormatted: string;
+};
+
+export type TCreateTransactionForm = {
+  title: string;
+  description: string;
+  amount: string;
+  date: string;
+  status: TCreateTransactionStatus;
+  kind: TTransactionKind;
+  category: string;
+  recurring: boolean;
 };
 
 const mockTransactions: TTransactionItem[] = [
@@ -103,13 +115,34 @@ const mockTransactions: TTransactionItem[] = [
   },
 ];
 
+const formatCurrency = (value: string, kind: TTransactionKind) => {
+  const amount = Number(value.replace(/\./g, "").replace(",", "."));
+  const formatted = new Intl.NumberFormat("pt-BR", {
+    style: "currency",
+    currency: "BRL",
+  }).format(Number.isFinite(amount) ? amount : 0);
+
+  return `${kind === "income" ? "+" : "-"}${formatted}`;
+};
+
+const formatDateLabel = (value: string) => {
+  if (!value) return "";
+
+  const [year, month, day] = value.split("-");
+  if (!year || !month || !day) return value;
+
+  return `${day}/${month}/${year}`;
+};
+
 export const useTransactionsController = () => {
   const [selectedRange, setSelectedRange] = useState<TTransactionsRange>("week");
   const [search, setSearch] = useState("");
   const [selectedStatus, setSelectedStatus] = useState<TTransactionStatus>("all");
+  const [transactions, setTransactions] =
+    useState<TTransactionItem[]>(mockTransactions);
 
   const filteredTransactions = useMemo(() => {
-    return mockTransactions.filter((item) => {
+    return transactions.filter((item) => {
       const normalizedSearch = search.toLowerCase();
       const matchesSearch =
         !search ||
@@ -128,7 +161,23 @@ export const useTransactionsController = () => {
 
       return matchesSearch && matchesStatus;
     });
-  }, [search, selectedStatus]);
+  }, [search, selectedStatus, transactions]);
+
+  const onCreateTransaction = (data: TCreateTransactionForm) => {
+    setTransactions((currentTransactions) => [
+      {
+        id: `tx-${Date.now()}`,
+        title: data.title.trim(),
+        description: data.description.trim() || data.category,
+        dateLabel: formatDateLabel(data.date),
+        status: data.status,
+        recurring: data.recurring,
+        kind: data.kind,
+        amountFormatted: formatCurrency(data.amount, data.kind),
+      },
+      ...currentTransactions,
+    ]);
+  };
 
   return {
     selectedRange,
@@ -138,5 +187,6 @@ export const useTransactionsController = () => {
     selectedStatus,
     setSelectedStatus,
     transactions: filteredTransactions,
+    onCreateTransaction,
   };
 };

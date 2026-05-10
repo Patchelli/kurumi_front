@@ -1,12 +1,11 @@
 import Container from "@src/components/container/container";
 import Header from "@src/components/header/header";
 import Content from "@src/components/content/content";
-import LanguageSwitcher from "@src/components/languageSwitcher/language-switcher";
+import HeaderTopActions from "@src/components/headerTopActions/HeaderTopActions";
 import PageContentShell from "@src/components/pageContentShell/PageContentShell";
 import { useCalendarController } from "./Calendar.controller";
 import { calendarTokens } from "./Calendar.tokens";
 import {
-  CalendarRangeSegmented,
   CalendarSummaryPills,
   CalendarWeekNavigator,
   TasksToScheduleList,
@@ -14,8 +13,6 @@ import {
 } from "./Calendar.widgets";
 
 export const CalendarView = ({
-  selectedRange,
-  setSelectedRange,
   summary,
   tasksToSchedule,
   weekDays,
@@ -30,15 +27,7 @@ export const CalendarView = ({
         <Header
           title=""
           pageRoad={[]}
-          rightExtras={
-            <div className="flex w-full flex-wrap items-center justify-end gap-2 sm:w-auto sm:gap-3">
-              <LanguageSwitcher />
-              <CalendarRangeSegmented
-                value={selectedRange}
-                onChange={setSelectedRange}
-              />
-            </div>
-          }
+          rightExtras={<HeaderTopActions />}
         />
 
         <Content>

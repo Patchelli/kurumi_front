@@ -19,6 +19,9 @@ export const tasksTokens = {
 
   headerPill:
     "inline-flex items-center gap-2 rounded-full bg-[var(--md-sys-color-primary-container)] px-4 py-2 text-[11px] whitespace-nowrap text-[var(--md-sys-color-on-primary-container)]",
+  walletSummary:
+    "inline-flex h-10 items-center gap-2 rounded-full border border-[var(--md-sys-color-outline-variant)] bg-[var(--md-sys-color-surface-bright)] px-4 text-[12px] font-semibold whitespace-nowrap text-[var(--md-sys-color-on-surface)] shadow-[0_8px_24px_rgba(34,38,30,0.06)]",
+  walletDivider: "text-[var(--md-sys-color-on-surface-variant)]",
 
   groupLabel: "text-[12px] font-medium text-[var(--md-sys-color-on-surface-variant)]",
   groupDotHigh: "bg-[#D81B60]",
@@ -29,6 +32,8 @@ export const tasksTokens = {
   taskMeta: "text-[10px] text-[var(--md-sys-color-on-surface-variant)]",
   taskAction:
     "text-[11px] text-[var(--md-sys-color-on-surface-variant)] hover:text-[var(--md-sys-color-on-surface)]",
+  taskDeleteAction:
+    "text-[11px] text-[var(--md-sys-color-on-surface-variant)] hover:text-[var(--md-sys-color-error)]",
 
   rewardPill:
     "rounded-full bg-[var(--md-sys-color-secondary-container)] px-3 py-1 text-[11px] font-medium text-[var(--md-sys-color-on-secondary-container)]",

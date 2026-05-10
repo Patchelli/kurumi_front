@@ -14,12 +14,21 @@ export type TGoalItem = {
   progressPercent: number;
   progressLabel: string;
   accent: "green" | "blue";
+  description?: string;
 };
 
 export type TGoalsSummary = {
   moneyLabel: string;
   leisureLabel: string;
   helperText: string;
+};
+
+export type TCreateGoalForm = {
+  title: string;
+  category: TGoalCategory;
+  currentValue: string;
+  targetValue: string;
+  description?: string;
 };
 
 const mockGoals: TGoalItem[] = [
@@ -80,9 +89,28 @@ const mockGoals: TGoalItem[] = [
   },
 ];
 
+const parseNumber = (value: string) => {
+  const normalized = value.replace(/\./g, "").replace(",", ".");
+  const parsed = Number(normalized);
+  return Number.isFinite(parsed) ? parsed : 0;
+};
+
+const formatGoalValue = (category: TGoalCategory, value: number) => {
+  if (category === "financial") {
+    return new Intl.NumberFormat("pt-BR", {
+      style: "currency",
+      currency: "BRL",
+    }).format(value);
+  }
+
+  return `${Math.round(value)} min`;
+};
+
 export const useGoalsController = () => {
   const [selectedHeaderRange, setSelectedHeaderRange] =
     useState<TGoalsHeaderRange>("week");
+  const [goals, setGoals] = useState<TGoalItem[]>(mockGoals);
+  const [selectedGoal, setSelectedGoal] = useState<TGoalItem | null>(null);
 
   const summary = useMemo<TGoalsSummary>(
     () => ({
@@ -94,17 +122,48 @@ export const useGoalsController = () => {
   );
 
   const financialGoals = useMemo(
-    () => mockGoals.filter((goal) => goal.category === "financial"),
-    []
+    () => goals.filter((goal) => goal.category === "financial"),
+    [goals]
   );
 
   const leisureGoals = useMemo(
-    () => mockGoals.filter((goal) => goal.category === "leisure"),
-    []
+    () => goals.filter((goal) => goal.category === "leisure"),
+    [goals]
   );
 
   const onHeaderRangeChange = (value: TGoalsHeaderRange) => {
     setSelectedHeaderRange(value);
+  };
+
+  const onCreateGoal = (data: TCreateGoalForm) => {
+    const currentValue = parseNumber(data.currentValue);
+    const targetValue = parseNumber(data.targetValue);
+    const progressPercent =
+      targetValue > 0 ? Math.min(Math.round((currentValue / targetValue) * 100), 100) : 0;
+
+    setGoals((currentGoals) => [
+      {
+        id: `goal-${Date.now()}`,
+        title: data.title.trim(),
+        category: data.category,
+        kind: data.category === "financial" ? "reserve" : "reading",
+        currentLabel: formatGoalValue(data.category, currentValue),
+        targetLabel: formatGoalValue(data.category, targetValue),
+        progressPercent,
+        progressLabel: `${progressPercent}% concluido`,
+        accent: data.category === "financial" ? "green" : "blue",
+        description: data.description?.trim(),
+      },
+      ...currentGoals,
+    ]);
+  };
+
+  const onOpenGoalDetails = (goal: TGoalItem) => {
+    setSelectedGoal(goal);
+  };
+
+  const onCloseGoalDetails = () => {
+    setSelectedGoal(null);
   };
 
   return {
@@ -113,5 +172,9 @@ export const useGoalsController = () => {
     summary,
     financialGoals,
     leisureGoals,
+    onCreateGoal,
+    selectedGoal,
+    onOpenGoalDetails,
+    onCloseGoalDetails,
   };
 };

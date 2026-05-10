@@ -102,9 +102,9 @@ export const useCalendarController = () => {
 
   const summary = useMemo<TCalendarSummary>(
     () => ({
-      plannedHoursLabel: "8h planejadas",
+      plannedHoursLabel: "8h",
       completedLabel: "1 concluídas",
-      earnedLabel: "R$ 5,00 ganhos",
+      earnedLabel: "R$ 5,00",
     }),
     []
   );

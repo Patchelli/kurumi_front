@@ -1,19 +1,13 @@
 import Container from "@src/components/container/container";
 import Content from "@src/components/content/content";
 import Header from "@src/components/header/header";
-import LanguageSwitcher from "@src/components/languageSwitcher/language-switcher";
+import HeaderTopActions from "@src/components/headerTopActions/HeaderTopActions";
 import PageContentShell from "@src/components/pageContentShell/PageContentShell";
 import { useSettingsController } from "./Settings.controller";
 import { settingsTokens } from "./Settings.tokens";
-import {
-  HeaderRangeSegmented,
-  ProfileCard,
-  SettingsSideMenu,
-} from "./Settings.widgets";
+import { ProfileCard, SettingsSideMenu } from "./Settings.widgets";
 
 export const SettingsView = ({
-  selectedHeaderRange,
-  onHeaderRangeChange,
   selectedSection,
   onSectionChange,
   profile,
@@ -26,15 +20,7 @@ export const SettingsView = ({
         <Header
           title={"Ol\u00E1, Ana Clara"}
           pageRoad={[]}
-          rightExtras={
-            <div className="flex items-center gap-3">
-              <LanguageSwitcher />
-              <HeaderRangeSegmented
-                value={selectedHeaderRange}
-                onChange={onHeaderRangeChange}
-              />
-            </div>
-          }
+          rightExtras={<HeaderTopActions />}
         />
 
         <Content>

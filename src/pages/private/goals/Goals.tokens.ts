@@ -31,7 +31,7 @@ export const goalsTokens = {
   gridLeisure: "grid grid-cols-1 gap-3 md:grid-cols-2",
 
   goalCard:
-    "rounded-[16px] border border-[var(--md-sys-color-outline-variant)] bg-[var(--md-sys-color-surface-bright)] px-4 py-4",
+    "w-full rounded-[16px] border border-[var(--md-sys-color-outline-variant)] bg-[var(--md-sys-color-surface-bright)] px-4 py-4 text-left transition hover:border-[var(--md-sys-color-primary)] hover:bg-[var(--md-sys-color-surface-container)] focus-visible:border-[var(--md-sys-color-primary)]",
   goalIconBoxGreen:
     "flex h-9 w-9 items-center justify-center rounded-[12px] bg-[var(--md-sys-color-secondary-container)] text-[var(--md-sys-color-on-secondary-container)]",
   goalIconBoxBlue: "flex h-9 w-9 items-center justify-center rounded-[12px] bg-[#E7F2FE] text-[#4AA3F0]",

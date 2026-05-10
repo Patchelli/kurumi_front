@@ -1,0 +1,188 @@
+import { FiX } from "react-icons/fi";
+import {
+  TCreateTransactionStatus,
+  TTransactionKind,
+} from "../Transactions.controller";
+import { createTransactionModalTokens } from "./CreateTransactionModal.tokens";
+import { TCreateTransactionModalViewProps } from "./CreateTransactionModal.types";
+
+const kindOptions: Array<{ label: string; value: TTransactionKind }> = [
+  { label: "Receita", value: "income" },
+  { label: "Despesa", value: "expense" },
+];
+
+const statusOptions: Array<{ label: string; value: TCreateTransactionStatus }> = [
+  { label: "Pago", value: "paid" },
+  { label: "A pagar", value: "to_pay" },
+  { label: "Atrasado", value: "late" },
+];
+
+const categoryOptions = [
+  "Alimentacao",
+  "Moradia",
+  "Transporte",
+  "Saude",
+  "Lazer",
+  "Renda",
+];
+
+export const CreateTransactionModalView = ({
+  form,
+  onClose,
+  onSubmit,
+  onFieldChange,
+}: TCreateTransactionModalViewProps) => {
+  return (
+    <div
+      className={createTransactionModalTokens.overlay}
+      role="presentation"
+      onClick={onClose}
+    >
+      <form
+        className={createTransactionModalTokens.panel}
+        onClick={(event) => event.stopPropagation()}
+        onSubmit={onSubmit}
+      >
+        <div className={createTransactionModalTokens.header}>
+          <h2 className={createTransactionModalTokens.title}>Nova transação</h2>
+
+          <button
+            type="button"
+            className={createTransactionModalTokens.iconButton}
+            onClick={onClose}
+          >
+            <FiX />
+          </button>
+        </div>
+
+        <div className={createTransactionModalTokens.content}>
+          <div className={createTransactionModalTokens.fieldLabel}>
+            Tipo
+            <div className={createTransactionModalTokens.chipGroup}>
+              {kindOptions.map((option) => {
+                const active = form.kind === option.value;
+
+                return (
+                  <button
+                    key={option.value}
+                    type="button"
+                    className={[
+                      createTransactionModalTokens.chip,
+                      active
+                        ? createTransactionModalTokens.chipActive
+                        : createTransactionModalTokens.chipInactive,
+                    ].join(" ")}
+                    onClick={() => onFieldChange("kind", option.value)}
+                  >
+                    {option.label}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          <label className={createTransactionModalTokens.fieldLabel}>
+            Título
+            <input
+              className={createTransactionModalTokens.fieldInput}
+              value={form.title}
+              onChange={(event) => onFieldChange("title", event.target.value)}
+              placeholder="Nome da transação"
+              autoFocus
+            />
+          </label>
+
+          <label className={createTransactionModalTokens.fieldLabel}>
+            Categoria
+            <select
+              className={createTransactionModalTokens.selectInput}
+              value={form.category}
+              onChange={(event) => onFieldChange("category", event.target.value)}
+            >
+              <option value="">Selecione...</option>
+              {categoryOptions.map((category) => (
+                <option key={category} value={category}>
+                  {category}
+                </option>
+              ))}
+            </select>
+          </label>
+
+          <div className={createTransactionModalTokens.gridValueDate}>
+            <label className={createTransactionModalTokens.fieldLabel}>
+              Valor (R$)
+              <input
+                type="number"
+                min={0}
+                step="0.01"
+                className={createTransactionModalTokens.fieldInput}
+                value={form.amount}
+                onChange={(event) => onFieldChange("amount", event.target.value)}
+                placeholder="0,00"
+              />
+            </label>
+
+            <label className={createTransactionModalTokens.fieldLabel}>
+              Data
+              <input
+                type="date"
+                className={createTransactionModalTokens.fieldInput}
+                value={form.date}
+                onChange={(event) => onFieldChange("date", event.target.value)}
+              />
+            </label>
+          </div>
+
+          <div className={createTransactionModalTokens.gridStatusRecurring}>
+            <label className={createTransactionModalTokens.fieldLabel}>
+              Status
+              <select
+                className={createTransactionModalTokens.selectInput}
+                value={form.status}
+                onChange={(event) =>
+                  onFieldChange(
+                    "status",
+                    event.target.value as TCreateTransactionStatus
+                  )
+                }
+              >
+                <option value="">Selecione...</option>
+                {statusOptions.map((option) => (
+                  <option key={option.value} value={option.value}>
+                    {option.label}
+                  </option>
+                ))}
+              </select>
+            </label>
+
+            <label className={createTransactionModalTokens.checkboxLabel}>
+              <input
+                type="checkbox"
+                className={createTransactionModalTokens.checkbox}
+                checked={form.recurring}
+                onChange={(event) =>
+                  onFieldChange("recurring", event.target.checked)
+                }
+              />
+              Recorrente
+            </label>
+          </div>
+        </div>
+
+        <div className={createTransactionModalTokens.actions}>
+          <button
+            type="button"
+            className={createTransactionModalTokens.secondaryButton}
+            onClick={onClose}
+          >
+            Cancelar
+          </button>
+
+          <button type="submit" className={createTransactionModalTokens.primaryButton}>
+            Adicionar
+          </button>
+        </div>
+      </form>
+    </div>
+  );
+};

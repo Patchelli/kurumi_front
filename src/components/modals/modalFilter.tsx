@@ -31,7 +31,7 @@ const ModalFilter: React.FC<ModalFilterProps> = ({
 
       <div className="relative z-[1001] pb-8 w-full max-w-lg md:max-w-2xl rounded-xl bg-white shadow-lg p-4 pt-3 mx-4 max-h-[80vh] overflow-y-auto h-[35vh] ">
         <div className="flex items-center justify-between pb-2">
-          <h2 className="text-base md:text-lg font-semibold text-neutral-800">{title}</h2>
+          <h2 className="text-[18px] font-semibold text-neutral-800">{title}</h2>
           <button
             onClick={onClose}
             aria-label="Fechar"
@@ -72,5 +72,4 @@ const ModalFilter: React.FC<ModalFilterProps> = ({
 };
 
 export default ModalFilter;
-
 

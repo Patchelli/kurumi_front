@@ -43,10 +43,10 @@ export const privateRoutes: TRoute[] = [
     ),
   },
   {
-    path: "/transactions",
+    path: "/animals",
     element: lazy(() =>
-      import("../../pages/private/transactions/Transactions").then((module) => ({
-        default: module.Transactions,
+      import("../../pages/private/animals/Animals").then((module) => ({
+        default: module.Animals,
       }))
     ),
   },

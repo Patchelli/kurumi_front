@@ -1,19 +1,16 @@
 import Container from "@src/components/container/container";
 import Header from "@src/components/header/header";
 import Content from "@src/components/content/content";
-import LanguageSwitcher from "@src/components/languageSwitcher/language-switcher";
+import HeaderTopActions from "@src/components/headerTopActions/HeaderTopActions";
 import PageContentShell from "@src/components/pageContentShell/PageContentShell";
 import { useTransactionsController } from "./Transactions.controller";
 import { transactionsTokens } from "./Transactions.tokens";
 import {
   TransactionsList,
-  TransactionsRangeSegmented,
   TransactionsToolbar,
 } from "./Transactions.widgets";
 
 export const TransactionsView = ({
-  selectedRange,
-  setSelectedRange,
   search,
   setSearch,
   selectedStatus,
@@ -26,15 +23,7 @@ export const TransactionsView = ({
         <Header
           title=""
           pageRoad={[]}
-          rightExtras={
-            <div className="flex items-center gap-3">
-              <LanguageSwitcher />
-              <TransactionsRangeSegmented
-                value={selectedRange}
-                onChange={setSelectedRange}
-              />
-            </div>
-          }
+          rightExtras={<HeaderTopActions />}
         />
 
         <Content>

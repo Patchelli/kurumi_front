@@ -2,10 +2,10 @@
 import { userService } from "@business/service/User.service";
 import { TAppLanguage } from "@src/utils/localStorageProperty";
 
-const LANGS: { lang: TAppLanguage; label: string; shortLabel: string }[] = [
-  { lang: "PtBr", label: "Portugues", shortLabel: "PT" },
-  { lang: "En", label: "English", shortLabel: "EN" },
-  { lang: "Es", label: "Espanol", shortLabel: "ES" },
+const LANGS: { lang: TAppLanguage; label: string; optionLabel: string }[] = [
+  { lang: "PtBr", label: "Portugues", optionLabel: "🇧🇷 PT" },
+  { lang: "En", label: "English", optionLabel: "🇺🇸 EN" },
+  { lang: "Es", label: "Espanol", optionLabel: "🇪🇸 ES" },
 ];
 
 export default function LanguageSwitcher() {
@@ -19,30 +19,18 @@ export default function LanguageSwitcher() {
   };
 
   return (
-    <div className="inline-flex items-center rounded-full border border-[#E6E6E0] bg-white p-1 shadow-[0_8px_24px_rgba(34,38,30,0.06)]">
-      {LANGS.map((x) => {
-        const active = x.lang === current;
-
-        return (
-          <button
-            key={x.lang}
-            type="button"
-            title={x.label}
-            onClick={() => changeLanguage(x.lang)}
-            className={[
-              "rounded-full px-3 py-2 text-[11px] font-semibold tracking-[0.08em] transition",
-              active
-                ? "bg-[#C6FF00] text-[#243018] shadow-[0_6px_16px_rgba(168,214,0,0.28)]"
-                : "text-[#7A7A73] hover:bg-[#F5F5F1] hover:text-[#30322B]",
-            ].join(" ")}
-            aria-pressed={active}
-            aria-label={x.label}
-          >
-            {x.shortLabel}
-          </button>
-        );
-      })}
-    </div>
+    <select
+      value={current}
+      onChange={(event) => changeLanguage(event.target.value as TAppLanguage)}
+      className="h-10 rounded-full border border-[#E6E6E0] bg-white px-3 text-[12px] font-semibold text-[#30322B] shadow-[0_8px_24px_rgba(34,38,30,0.06)] outline-none transition hover:bg-[#F5F5F1] focus:border-[#C6FF00]"
+      aria-label="Selecionar idioma"
+    >
+      {LANGS.map((x) => (
+        <option key={x.lang} value={x.lang} title={x.label}>
+          {x.optionLabel}
+        </option>
+      ))}
+    </select>
   );
 }
 

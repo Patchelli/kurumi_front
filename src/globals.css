@@ -405,6 +405,63 @@ h1, h2, h3, h4, h5, h6 {
   background: var(--md-sys-color-surface-container-high);
   border-color: var(--md-sys-color-outline-variant);
 }
+
+.create-task-modal-select {
+  color-scheme: light;
+}
+
+.create-task-modal-select option {
+  background: var(--md-sys-color-surface-bright);
+  color: var(--md-sys-color-on-surface);
+}
+
+[data-theme="dark"] .create-task-modal-repeat {
+  background: #171c17;
+  border-color: #465045;
+}
+
+[data-theme="dark"] .create-task-modal-select {
+  color-scheme: dark;
+  background: #252c25;
+  border-color: #596257;
+  color: #f2f5ee;
+}
+
+[data-theme="dark"] .create-task-modal-select option {
+  background: #252c25;
+  color: #f2f5ee;
+}
+
+.create-transaction-modal-select {
+  color-scheme: light;
+}
+
+.create-transaction-modal-select option {
+  background: var(--md-sys-color-surface-bright);
+  color: var(--md-sys-color-on-surface);
+}
+
+[data-theme="dark"] .create-transaction-modal-select {
+  color-scheme: dark;
+  background: #252c25;
+  border-color: #596257;
+  color: #f2f5ee;
+}
+
+[data-theme="dark"] .create-transaction-modal-select option {
+  background: #252c25;
+  color: #f2f5ee;
+}
+
+[data-theme="dark"] .create-task-modal-day-chip {
+  border: 1px solid transparent;
+}
+
+[data-theme="dark"] .create-task-modal-repeat .create-task-modal-chip-inactive {
+  background: #252c25;
+  border-color: #465045;
+  color: #d7ddd2;
+}
 /* --- PWA Install Toast (fix layout) --- */
 .pwa-toast-wrapper {
   padding: 0 !important;

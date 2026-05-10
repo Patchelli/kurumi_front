@@ -1,18 +1,16 @@
 import Container from "@src/components/container/container";
 import Header from "@src/components/header/header";
 import Content from "@src/components/content/content";
-import LanguageSwitcher from "@src/components/languageSwitcher/language-switcher";
+import HeaderTopActions from "@src/components/headerTopActions/HeaderTopActions";
 import { getTokenProperty } from "@src/utils/localStorageProperty";
-import { FiAward, FiCheckCircle, FiClock, FiCreditCard } from "react-icons/fi";
+import { FiAward, FiCheckCircle, FiClock, FiCreditCard, FiUser } from "react-icons/fi";
 import { IoSparklesOutline } from "react-icons/io5";
 import { useHomeController } from "./Home.controller";
 import { homeTokens } from "./Home.tokens";
 import {
   AlertHeroCard,
-  DonutCard,
   HeroStatCard,
   InsightMiniCard,
-  PeriodSegmented,
   RewardListCard,
   SectionCard,
   WeekBarChartCard,
@@ -43,14 +41,11 @@ export const HomeView = ({
   chart,
   alerts,
   recentActivity,
-  expensesByCategory,
-  selectedPeriod,
-  onPeriodChange,
 }: ReturnType<typeof useHomeController>) => {
   const mainAlert = alerts?.[0];
-  const rewardInsight = alerts?.[1];
   const trendInsight = alerts?.[2];
   const sequenceInsight = alerts?.[3];
+
   const firstName = getFirstName(getTokenProperty("unique_name"));
   const greeting = getGreetingByHour(new Date());
   const headerTitle = firstName ? `${greeting}, ${firstName}` : greeting;
@@ -61,36 +56,31 @@ export const HomeView = ({
         <Header
           title={headerTitle}
           pageRoad={[]}
-          rightExtras={
-            <div className="flex w-full flex-wrap items-center justify-end gap-2 sm:w-auto sm:gap-3">
-              <LanguageSwitcher />
-              <PeriodSegmented value={selectedPeriod} onChange={onPeriodChange} />
-            </div>
-          }
+          rightExtras={<HeaderTopActions />}
         />
 
         <Content isLoading={isLoading}>
           <div className={`mx-auto flex w-full max-w-[1320px] flex-col ${homeTokens.pageSectionGap}`}>
-            <div className="grid grid-cols-1 gap-3 xl:grid-cols-4">
+            <div className="grid grid-cols-1 gap-4 lg:grid-cols-4">
               <HeroStatCard
-                title="Saldo disponível"
+                title="Saldo total disponível"
                 value={summary?.availableBalanceFormatted ?? "R$ 3.315,00"}
-                hint={summary?.availableBalanceHint ?? "+R$ 5,00 de recompensas"}
+                hint="Gerenciar finanças →"
                 icon={<FiCreditCard />}
               />
 
               <HeroStatCard
-                title="Você ganhou"
+                title="Dinheiro hoje"
                 value={summary?.earnedFormatted ?? "R$ 5,00"}
-                hint={summary?.earnedHint ?? "+ 10 min de lazer este mês"}
-                emphasis
+                hint={summary?.earnedHint ?? "+10 min de lazer"}
                 icon={<FiAward />}
               />
 
               <HeroStatCard
-                title="Progresso de tarefas"
-                value={summary?.completedTasksText ?? "1/7"}
-                progress={summary?.completedTasksProgress ?? 18}
+                title="Progresso de tarefas do dia"
+                value={summary?.completedTasksText ?? "4/5"}
+                progress={summary?.completedTasksProgress ?? 80}
+                hint="Gerenciar tarefas →"
                 icon={<FiCheckCircle />}
               />
 
@@ -106,21 +96,16 @@ export const HomeView = ({
               />
             </div>
 
-            <div className="grid grid-cols-1 gap-4 xl:grid-cols-[1.95fr_0.95fr]">
-              <RewardListCard
-                title="Próximas tarefas com recompensa"
-                items={recentActivity ?? []}
-                viewAllLabel="Ver todas →"
-              />
-
-              <SectionCard title="Insights" icon={<IoSparklesOutline />}>
-                <div className="flex flex-col gap-3">
+            <div className="grid grid-cols-1 gap-4 xl:grid-cols-[1fr_320px]">
+              <div className="flex flex-col gap-4">
+                <div className="grid grid-cols-1 gap-4 lg:grid-cols-[0.95fr_1.05fr]">
                   <InsightMiniCard
-                    title={rewardInsight?.title ?? "Potencial de recompensa"}
+                    title={sequenceInsight?.title ?? "Sequência"}
                     description={
-                      rewardInsight?.description ?? "Se concluir 6 tarefas, você libera R$ 93,00"
+                      sequenceInsight?.description ??
+                      "Você está numa sequência de 3 dias completando tarefas. Continue assim!"
                     }
-                    icon={<IoSparklesOutline />}
+                    icon={<FiAward />}
                     accent
                   />
 
@@ -130,38 +115,33 @@ export const HomeView = ({
                       trendInsight?.description ??
                       "Seus picos de gasto coincidem com semanas mais cheias. Planeje as tarefas com antecedência!"
                     }
-                    icon={<FiCheckCircle />}
-                  />
-
-                  <InsightMiniCard
-                    title={sequenceInsight?.title ?? "Sequência"}
-                    description={
-                      sequenceInsight?.description ??
-                      "Você está numa sequência de 3 dias completando tarefas. Continue assim!"
-                    }
-                    icon={<FiAward />}
+                    icon={<IoSparklesOutline />}
                   />
                 </div>
-              </SectionCard>
-            </div>
 
-            <div className="grid grid-cols-1 gap-4 xl:grid-cols-[1.95fr_0.95fr]">
-              <WeekBarChartCard
-                title="Atividade da semana"
-                data={
-                  chart?.length
-                    ? chart
-                    : [
-                      { label: "Seg", value: 2 },
-                      { label: "Ter", value: 4 },
-                      { label: "Qua", value: 1 },
-                      { label: "Qui", value: 3 },
-                      { label: "Sex", value: 5 },
-                      { label: "Sáb", value: 0.8 },
-                      { label: "Dom", value: 0 },
-                    ]
-                }
-              />
+                <RewardListCard
+                  title="Próximas tarefas com recompensa"
+                  items={recentActivity ?? []}
+                  viewAllLabel=""
+                />
+
+                <WeekBarChartCard
+                  title="Atividade da semana"
+                  data={
+                    chart?.length
+                      ? chart
+                      : [
+                          { label: "Seg", value: 4 },
+                          { label: "Ter", value: 6 },
+                          { label: "Qua", value: 5 },
+                          { label: "Qui", value: 8 },
+                          { label: "Sex", value: 6 },
+                          { label: "Sáb", value: 2 },
+                          { label: "Dom", value: 0.5 },
+                        ]
+                  }
+                />
+              </div>
 
               <div className="flex flex-col gap-4">
                 <AlertHeroCard
@@ -172,10 +152,21 @@ export const HomeView = ({
                   }
                 />
 
-                <DonutCard
-                  title="Gastos por categoria"
-                  segments={expensesByCategory ?? []}
-                />
+                <SectionCard title="Conexão" icon={null}>
+                  <div className="flex flex-col gap-3">
+                    <InsightMiniCard
+                      title="Parceiro"
+                      description="3 tarefas aprovadas pelo seu parceiro"
+                      icon={<FiAward />}
+                    />
+
+                    <InsightMiniCard
+                      title="Mentorando"
+                      description="2 tarefas finalizadas pelo seu mentorado"
+                      icon={<FiUser />}
+                    />
+                  </div>
+                </SectionCard>
               </div>
             </div>
           </div>

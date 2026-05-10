@@ -34,6 +34,8 @@ export const financesTokens = {
 
   categoryRow:
     "rounded-[12px] bg-[var(--md-sys-color-surface-container)] px-4 py-3",
+  primaryActionButton:
+    "h-[38px] rounded-full border border-[var(--md-sys-color-primary)] bg-transparent px-4 text-[12px] font-semibold text-[var(--md-sys-color-on-surface)] transition hover:bg-[var(--md-sys-color-primary-container)]",
   linkButton:
     "text-[11px] font-medium text-[var(--md-sys-color-on-surface-variant)] hover:text-[var(--md-sys-color-on-surface)]",
 } as const;

@@ -1,12 +1,13 @@
 import Container from "@src/components/container/container";
 import Header from "@src/components/header/header";
 import Content from "@src/components/content/content";
-import LanguageSwitcher from "@src/components/languageSwitcher/language-switcher";
+import HeaderTopActions from "@src/components/headerTopActions/HeaderTopActions";
+import PageContentShell from "@src/components/pageContentShell/PageContentShell";
+import { openCreateTaskModal } from "./createTaskModal";
 import { useTasksController } from "./Tasks.controller";
 import { tasksTokens } from "./Tasks.tokens";
 import {
   FloatingAddButton,
-  HeaderRangeSegmented,
   TaskPriorityGroup,
   TasksPrioritySegmented,
   TasksSummaryPill,
@@ -15,10 +16,9 @@ import {
 export const TasksView = ({
   selectedFilter,
   setSelectedFilter,
-  selectedHeaderRange,
-  onHeaderRangeChange,
   summary,
   groupedTasks,
+  onDeleteTask,
 }: ReturnType<typeof useTasksController>) => {
   return (
     <div className={tasksTokens.pageBackground}>
@@ -26,20 +26,11 @@ export const TasksView = ({
         <Header
           title=""
           pageRoad={[]}
-          rightExtras={
-            <div className="flex w-full flex-wrap items-center justify-end gap-2 sm:w-auto sm:gap-3">
-              <LanguageSwitcher />
-              <HeaderRangeSegmented
-                value={selectedHeaderRange}
-                onChange={onHeaderRangeChange}
-              />
-            </div>
-          }
+          rightExtras={<HeaderTopActions />}
         />
 
         <Content>
-          <div className="mx-auto w-full max-w-[1180px] px-1 pt-4 sm:px-3 sm:pt-5 xl:px-8">
-            <div className="mx-auto flex w-full max-w-[610px] flex-col gap-6">
+          <PageContentShell contentClassName="max-w-[1180px] gap-6">
               <div className="flex flex-col gap-4">
                 <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between sm:gap-6">
                   <div className="min-w-0">
@@ -71,14 +62,14 @@ export const TasksView = ({
                     key={group.priority}
                     priority={group.priority}
                     items={group.items}
+                    onDeleteTask={onDeleteTask}
                   />
                 ))}
               </div>
-            </div>
-          </div>
+          </PageContentShell>
         </Content>
 
-        <FloatingAddButton />
+        <FloatingAddButton onClick={openCreateTaskModal} />
       </Container>
     </div>
   );

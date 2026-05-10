@@ -12,11 +12,13 @@
     "closeMenu": "Cerrar menú",
     "supportMessage": "Hola, me gustaría reportar un problema y/o hacer una pregunta.",
     "dashboard": "Panel",
-    "tasks": "Task",
+    "tasks": "Tareas",
     "calendar": "Calendario",
+    "animals": "Animales",
     "finances": "Finanzas",
     "transactions": "Transacciones",
     "goals": "Metas",
+    "mentored": "Mentorado",
     "settings": "Config"
   },
   "Home": {

@@ -41,9 +41,9 @@ export const HeaderRangeSegmented = ({
   );
 };
 
-export const NewGoalButton = () => {
+export const NewGoalButton = ({ onClick }: { onClick: () => void }) => {
   return (
-    <button type="button" className={goalsTokens.primaryButton}>
+    <button type="button" className={goalsTokens.primaryButton} onClick={onClick}>
       <FiPlus className="text-[13px]" />
       <span>Nova meta</span>
     </button>
@@ -124,9 +124,15 @@ const GoalIcon = ({ kind, accent }: { kind: TGoalItem["kind"]; accent: TGoalItem
   return <div className={wrapperClass}>{icon}</div>;
 };
 
-const GoalCard = ({ goal }: { goal: TGoalItem }) => {
+const GoalCard = ({
+  goal,
+  onClick,
+}: {
+  goal: TGoalItem;
+  onClick: (goal: TGoalItem) => void;
+}) => {
   return (
-    <div className={goalsTokens.goalCard}>
+    <button type="button" className={goalsTokens.goalCard} onClick={() => onClick(goal)}>
       <div className="flex items-start gap-3">
         <GoalIcon kind={goal.kind} accent={goal.accent} />
 
@@ -157,21 +163,23 @@ const GoalCard = ({ goal }: { goal: TGoalItem }) => {
           </div>
         </div>
       </div>
-    </div>
+    </button>
   );
 };
 
 export const GoalsGrid = ({
   items,
   columns = "financial",
+  onGoalClick,
 }: {
   items: TGoalItem[];
   columns?: "financial" | "leisure";
+  onGoalClick: (goal: TGoalItem) => void;
 }) => {
   return (
     <div className={columns === "financial" ? goalsTokens.grid : goalsTokens.gridLeisure}>
       {items.map((item) => (
-        <GoalCard key={item.id} goal={item} />
+        <GoalCard key={item.id} goal={item} onClick={onGoalClick} />
       ))}
     </div>
   );

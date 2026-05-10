@@ -1,6 +1,15 @@
-import { FiCircle, FiCheckCircle, FiMoreVertical, FiPlus } from "react-icons/fi";
+import {
+  FiCircle,
+  FiCheckCircle,
+  FiCreditCard,
+  FiEdit2,
+  FiMoreVertical,
+  FiPlus,
+  FiTrash2,
+} from "react-icons/fi";
+import { openCompleteTaskModal } from "./completeTaskModal";
 import { tasksTokens } from "./Tasks.tokens";
-import { TTaskItem, TTaskPriority, TTasksFilter } from "./Tasks.controller";
+import { TTaskItem, TTaskPriority, TTasksFilter } from "./Tasks.types";
 
 export const HeaderRangeSegmented = ({
   value,
@@ -38,6 +47,23 @@ export const HeaderRangeSegmented = ({
       >
         Mês
       </button>
+    </div>
+  );
+};
+
+export const TasksWalletSummary = ({
+  moneyLabel,
+  timeLabel,
+}: {
+  moneyLabel: string;
+  timeLabel: string;
+}) => {
+  return (
+    <div className={tasksTokens.walletSummary}>
+      <FiCreditCard className="text-[16px]" />
+      <span>Dinheiro: {moneyLabel}</span>
+      <span className={tasksTokens.walletDivider}>|</span>
+      <span>Tempo: {timeLabel}</span>
     </div>
   );
 };
@@ -99,7 +125,7 @@ export const TasksSummaryPill = ({
   return (
     <div className={tasksTokens.headerPill}>
       <span className="text-[11px]">🏆</span>
-      <span>Ganho: {earnedLabel}</span>
+      <span>Dinheiro: {earnedLabel}</span>
       <span className="text-[var(--md-sys-color-on-surface-variant)]">|</span>
       <span>Pendente: {pendingLabel}</span>
     </div>
@@ -133,9 +159,11 @@ const frequencyLabel: Record<TTaskItem["frequency"], string> = {
 export const TaskPriorityGroup = ({
   priority,
   items,
+  onDeleteTask,
 }: {
   priority: TTaskPriority;
   items: TTaskItem[];
+  onDeleteTask: (taskId: string) => void;
 }) => {
   if (!items.length) return null;
 
@@ -150,14 +178,20 @@ export const TaskPriorityGroup = ({
 
       <div className="flex flex-col gap-2.5">
         {items.map((task) => (
-          <TaskRow key={task.id} task={task} />
+          <TaskRow key={task.id} task={task} onDeleteTask={onDeleteTask} />
         ))}
       </div>
     </div>
   );
 };
 
-export const TaskRow = ({ task }: { task: TTaskItem }) => {
+export const TaskRow = ({
+  task,
+  onDeleteTask,
+}: {
+  task: TTaskItem;
+  onDeleteTask: (taskId: string) => void;
+}) => {
   return (
     <div
       className={
@@ -171,9 +205,15 @@ export const TaskRow = ({ task }: { task: TTaskItem }) => {
           <FiMoreVertical />
         </div>
 
-        <div className="text-[18px] text-[var(--md-sys-color-on-surface-variant)]">
+        <button
+          type="button"
+          className="text-[18px] text-[var(--md-sys-color-on-surface-variant)]"
+          aria-label={task.completed ? "Tarefa concluida" : "Concluir tarefa"}
+          disabled={task.completed}
+          onClick={() => openCompleteTaskModal(task)}
+        >
           {task.completed ? <FiCheckCircle /> : <FiCircle />}
-        </div>
+        </button>
 
         <div className="min-w-0 flex-1">
           <div
@@ -199,8 +239,16 @@ export const TaskRow = ({ task }: { task: TTaskItem }) => {
           {!!task.durationLabel && (
             <span className={tasksTokens.taskMeta}>{task.durationLabel}</span>
           )}
-          <button type="button" className={tasksTokens.taskAction}>
-            Editar
+          <button type="button" className={tasksTokens.taskAction} aria-label="Editar tarefa">
+            <FiEdit2 />
+          </button>
+          <button
+            type="button"
+            className={tasksTokens.taskDeleteAction}
+            aria-label="Excluir tarefa"
+            onClick={() => onDeleteTask(task.id)}
+          >
+            <FiTrash2 />
           </button>
         </div>
       </div>

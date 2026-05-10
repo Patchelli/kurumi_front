@@ -14,7 +14,6 @@ import { cn } from "../../utils/mergeStyles";
 import useClickOutside from "@hooks/useClickOutside";
 import { getTokenProperty } from "@src/utils/localStorageProperty";
 import { ERole } from "@business/enum/ERole";
-import { useTheme } from "@src/hooks/useTheme";
 import BrandLockup from "@src/components/brand/BrandLockup";
 
 import {
@@ -22,22 +21,22 @@ import {
   FiCheckSquare,
   FiCalendar,
   FiCreditCard,
-  FiRepeat,
+  FiHeart,
   FiTarget,
   FiSettings,
   FiLogOut,
   FiMenu,
-  FiMoon,
-  FiSun,
+  FiUsers,
 } from "react-icons/fi";
 
 export enum EModule {
   Dashboard = "Dashboard",
   Tasks = "Tasks",
   Calendar = "Calendar",
+  Animals = "Animals",
   Finances = "Finances",
-  Transactions = "Transactions",
   Goals = "Goals",
+  Mentored = "Mentored",
   Settings = "Settings",
 }
 
@@ -47,6 +46,8 @@ export type TItemProps = {
   icon: ReactElement;
   route: string;
   tag: EModule;
+  activePath?: string;
+  activeSearch?: string;
   authorizedRoles?: ERole[];
   onClickAction?: () => void;
   footer?: boolean;
@@ -157,7 +158,6 @@ const Sidebar = memo(() => {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const location = useLocation();
-  const { theme, toggleTheme } = useTheme();
 
   const containerRef = useRef<HTMLDivElement>(null as unknown as HTMLDivElement);
   const [isMobileOpen, setIsMobileOpen] = useState(false);
@@ -176,17 +176,10 @@ const Sidebar = memo(() => {
       },
       {
         nameKey: "sidebar.tasks",
-        fallbackLabel: "Task",
+        fallbackLabel: "Tarefas",
         route: "tasks",
         tag: EModule.Tasks,
         icon: <FiCheckSquare />,
-      },
-      {
-        nameKey: "sidebar.calendar",
-        fallbackLabel: "Calendário",
-        route: "calendar",
-        tag: EModule.Calendar,
-        icon: <FiCalendar />,
       },
       {
         nameKey: "sidebar.finances",
@@ -196,18 +189,34 @@ const Sidebar = memo(() => {
         icon: <FiCreditCard />,
       },
       {
-        nameKey: "sidebar.transactions",
-        fallbackLabel: "Transações",
-        route: "transactions",
-        tag: EModule.Transactions,
-        icon: <FiRepeat />,
-      },
-      {
         nameKey: "sidebar.goals",
         fallbackLabel: "Metas",
         route: "goals",
         tag: EModule.Goals,
         icon: <FiTarget />,
+      },
+      {
+        nameKey: "sidebar.animals",
+        fallbackLabel: "Animais",
+        route: "animals",
+        tag: EModule.Animals,
+        icon: <FiHeart />,
+      },
+      {
+        nameKey: "sidebar.mentored",
+        fallbackLabel: "Mentorado",
+        route: "settings?section=mentor",
+        activePath: "settings",
+        activeSearch: "section=mentor",
+        tag: EModule.Mentored,
+        icon: <FiUsers />,
+      },
+      {
+        nameKey: "sidebar.calendar",
+        fallbackLabel: "Calendário",
+        route: "calendar",
+        tag: EModule.Calendar,
+        icon: <FiCalendar />,
       },
     ],
     []
@@ -220,6 +229,7 @@ const Sidebar = memo(() => {
         fallbackLabel: "Config",
         route: "settings",
         tag: EModule.Settings,
+        activeSearch: "",
         icon: <FiSettings />,
         footer: true,
       },
@@ -261,9 +271,17 @@ const Sidebar = memo(() => {
     setIsMobileOpen(false);
   }, containerRef);
 
-  const isRouteActive = (route: string) =>
-    location.pathname === `/${route}` ||
-    location.pathname.startsWith(`/${route}/`);
+  const isRouteActive = (item: TItemProps) => {
+    const activePath = item.activePath ?? item.route.split("?")[0];
+    const routeIsActive =
+      location.pathname === `/${activePath}` ||
+      location.pathname.startsWith(`/${activePath}/`);
+
+    if (!routeIsActive) return false;
+    if (item.activeSearch === undefined) return true;
+
+    return location.search.replace(/^\?/, "") === item.activeSearch;
+  };
 
   const handleItemClick = (item?: TItemProps) => {
     setIsMobileOpen(false);
@@ -305,7 +323,7 @@ const Sidebar = memo(() => {
                 <SidebarItem
                   key={item.route}
                   item={item}
-                  isActive={isRouteActive(item.route)}
+                  isActive={isRouteActive(item)}
                   collapsed={collapsed}
                   onClick={() => handleItemClick(item)}
                   t={t}
@@ -313,34 +331,17 @@ const Sidebar = memo(() => {
               ))}
             </ul>
 
-            <div className="mt-auto flex w-full flex-col gap-2 pb-1">
+            <div className="mt-2 flex w-full flex-col gap-2 pb-1">
               {filteredFooterItems.map((item) => (
                 <SidebarItem
                   key={item.route}
                   item={item}
-                  isActive={isRouteActive(item.route)}
+                  isActive={isRouteActive(item)}
                   collapsed={collapsed}
                   onClick={() => handleItemClick(item)}
                   t={t}
                 />
               ))}
-
-              <button
-                type="button"
-                onClick={toggleTheme}
-                className={cn(
-                  "flex w-full flex-col items-center justify-center gap-2 rounded-[18px] px-2 py-3",
-                  sidebarTokens.text,
-                  sidebarTokens.hoverBg
-                )}
-                title="Alternar tema"
-              >
-                {theme === "dark" ? (
-                  <FiSun className={cn("text-[20px]", sidebarTokens.icon)} />
-                ) : (
-                  <FiMoon className={cn("text-[20px]", sidebarTokens.icon)} />
-                )}
-              </button>
 
               <button
                 type="button"
@@ -372,18 +373,6 @@ const Sidebar = memo(() => {
             <FiMenu className="text-[22px]" />
           </button>
 
-          <button
-            type="button"
-            onClick={toggleTheme}
-            aria-label="Alternar tema"
-            className="rounded-[12px] p-2 text-[var(--app-mobile-topbar-icon)] hover:bg-[var(--app-mobile-topbar-hover)]"
-          >
-            {theme === "dark" ? (
-              <FiSun className="text-[20px]" />
-            ) : (
-              <FiMoon className="text-[20px]" />
-            )}
-          </button>
         </div>
 
         <div className="flex min-w-0 flex-1 items-center justify-end gap-2">

@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useTransactionsController } from "../transactions/Transactions.controller";
 
 export type TFinanceSummary = {
   incomeFormatted: string;
@@ -96,26 +97,20 @@ const mockCategories: TFinanceCategory[] = [
 
 export const useFinancesController = () => {
   const [selectedRange, setSelectedRange] = useState<TFinancesRange>("monthly");
-  const [selectedHeaderRange, setSelectedHeaderRange] =
-    useState<TFinancesHeaderRange>("week");
+  const transactions = useTransactionsController();
 
   const onRangeChange = (value: TFinancesRange) => {
     setSelectedRange(value);
-  };
-
-  const onHeaderRangeChange = (value: TFinancesHeaderRange) => {
-    setSelectedHeaderRange(value);
   };
 
   return {
     isLoading: false,
     selectedRange,
     onRangeChange,
-    selectedHeaderRange,
-    onHeaderRangeChange,
     summary: mockSummary,
     incomeVsExpenses: mockIncomeVsExpenses,
     expenseTrend: mockExpenseTrend,
     categories: mockCategories,
+    transactions,
   };
 };

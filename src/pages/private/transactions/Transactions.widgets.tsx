@@ -5,6 +5,7 @@ import {
   TTransactionsRange,
   TTransactionStatus,
 } from "./Transactions.controller";
+import { openCreateTransactionModal } from "./createTransactionModal";
 
 export const TransactionsRangeSegmented = ({
   value,
@@ -70,7 +71,11 @@ export const TransactionsToolbar = ({
   return (
     <div className="flex flex-col gap-3">
       <div className="flex items-center justify-end">
-        <button type="button" className={transactionsTokens.primaryButton}>
+        <button
+          type="button"
+          className={transactionsTokens.primaryButton}
+          onClick={openCreateTransactionModal}
+        >
           <FiPlus className="text-[13px]" />
           <span>{"Nova transa\u00E7\u00E3o"}</span>
         </button>
