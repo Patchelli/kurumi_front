@@ -294,7 +294,7 @@ const Sidebar = memo(() => {
     <div ref={containerRef}>
       <aside
         className={cn(
-          "fixed left-0 top-14 z-[998] h-[calc(100%-56px)] w-[100px] flex-col lg:top-0 lg:h-full",
+          "fixed left-0 top-14 z-[998] h-[calc(100%-56px)] w-[100px] overflow-x-hidden flex-col lg:top-0 lg:h-full",
           sidebarTokens.shell,
           isMobileOpen ? "flex" : "hidden",
           "lg:flex"
@@ -302,7 +302,7 @@ const Sidebar = memo(() => {
       >
         <div
           className={cn(
-            "flex h-full flex-col items-center px-3 py-4",
+            "flex h-full w-full flex-col items-center overflow-x-hidden px-3 py-4",
             sidebarTokens.rail
           )}
         >
@@ -317,7 +317,7 @@ const Sidebar = memo(() => {
             </button>
           </div>
 
-          <nav className="flex w-full flex-1 flex-col items-center">
+          <nav className="flex w-full min-w-0 flex-1 flex-col items-center overflow-x-hidden">
             <ul className="m-0 flex w-full list-none flex-col gap-2 p-0">
               {filteredMainItems.map((item) => (
                 <SidebarItem
