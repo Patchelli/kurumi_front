@@ -19,10 +19,10 @@ export const createTransactionModalTokens = {
     "flex flex-col gap-1.5 text-[10px] font-medium text-[var(--md-sys-color-on-surface-variant)]",
 
   fieldInput:
-    "!h-[42px] !w-full rounded-[14px] border border-[var(--md-sys-color-outline-variant)] bg-[var(--md-sys-color-surface-container-high)] px-3 text-[12px] text-[var(--md-sys-color-on-surface)] outline-none shadow-none",
+    "!h-[42px] !w-full rounded-[14px] border border-[var(--md-sys-color-outline-variant)] bg-[var(--md-sys-color-surface-container-high)] px-3 text-[16px] text-[var(--md-sys-color-on-surface)] outline-none shadow-none",
 
   selectInput:
-    "!h-[42px] !w-full rounded-[14px] border border-[var(--md-sys-color-outline-variant)] bg-[var(--md-sys-color-surface-container-high)] px-3 text-[12px] text-[var(--md-sys-color-on-surface)] outline-none shadow-none",
+    "!h-[42px] !w-full rounded-[14px] border border-[var(--md-sys-color-outline-variant)] bg-[var(--md-sys-color-surface-container-high)] px-3 text-[16px] text-[var(--md-sys-color-on-surface)] outline-none shadow-none",
 
   chipGroup: "flex items-center gap-2",
 

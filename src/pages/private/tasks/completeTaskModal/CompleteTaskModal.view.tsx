@@ -1,4 +1,5 @@
 import { FiX } from "react-icons/fi";
+import { useCloseOnEscape } from "@hooks/useCloseOnEscape";
 import { completeTaskModalTokens } from "./CompleteTaskModal.tokens";
 import { TCompleteTaskModalViewProps } from "./CompleteTaskModal.types";
 
@@ -10,6 +11,7 @@ export const CompleteTaskModalView = ({
   onFieldChange,
 }: TCompleteTaskModalViewProps) => {
   const selectedRewardType = (form as any).selectedRewardType ?? "money";
+  useCloseOnEscape(onClose);
 
   return (
     <div className={completeTaskModalTokens.overlay} role="presentation" onClick={onClose}>

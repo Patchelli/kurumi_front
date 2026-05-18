@@ -4,12 +4,14 @@ const DISTRIBUTE_VALUES_MODAL_OPEN_EVENT =
   "finances:distribute-values-modal:open";
 
 type TDistributionKey = "reserve" | "goals" | "leisure";
+type TDistributionMode = "free" | "equal";
 
 export type TDistributionItem = {
   key: TDistributionKey;
   title: string;
   hint: string;
   percent: number;
+  amount?: string;
 };
 
 const initialDistribution: TDistributionItem[] = [
@@ -41,6 +43,8 @@ export const useDistributeValuesModalController = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [amount, setAmount] = useState("3310");
   const [items, setItems] = useState<TDistributionItem[]>(initialDistribution);
+  const [distributionMode, setDistributionMode] =
+    useState<TDistributionMode>("free");
 
   useEffect(() => {
     const handleOpen = () => {
@@ -57,8 +61,23 @@ export const useDistributeValuesModalController = () => {
     [items]
   );
 
+  const amountNumber = useMemo(() => {
+    const parsedAmount = Number(amount.replace(/\./g, "").replace(",", "."));
+    return Number.isFinite(parsedAmount) ? parsedAmount : 0;
+  }, [amount]);
+
+  const distributedItems = useMemo(
+    () =>
+      items.map((item) => ({
+        ...item,
+        amount: ((amountNumber * item.percent) / 100).toFixed(2),
+      })),
+    [amountNumber, items]
+  );
+
   const onChangePercent = (key: TDistributionKey, value: string) => {
     const percent = Number(value);
+    setDistributionMode("free");
 
     setItems((currentItems) =>
       currentItems.map((item) =>
@@ -69,9 +88,26 @@ export const useDistributeValuesModalController = () => {
     );
   };
 
+  const onChangeDistributionMode = (mode: TDistributionMode) => {
+    setDistributionMode(mode);
+
+    if (mode === "equal") {
+      const equalPercent = Number((100 / items.length).toFixed(2));
+      const lastPercent = Number((100 - equalPercent * (items.length - 1)).toFixed(2));
+
+      setItems((currentItems) =>
+        currentItems.map((item, index) => ({
+          ...item,
+          percent: index === currentItems.length - 1 ? lastPercent : equalPercent,
+        }))
+      );
+    }
+  };
+
   const onClose = () => {
     setAmount("3310");
     setItems(initialDistribution);
+    setDistributionMode("free");
     setIsOpen(false);
   };
 
@@ -84,9 +120,11 @@ export const useDistributeValuesModalController = () => {
     isOpen,
     amount,
     setAmount,
-    items,
+    items: distributedItems,
+    distributionMode,
     totalPercent,
     onChangePercent,
+    onChangeDistributionMode,
     onClose,
     onSubmit,
   };

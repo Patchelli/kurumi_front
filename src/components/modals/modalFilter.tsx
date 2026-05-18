@@ -1,6 +1,7 @@
 import React from "react";
 import Button from "@components/button/button";
 import { X } from "lucide-react";
+import { useCloseOnEscape } from "@hooks/useCloseOnEscape";
 
 type ModalFilterProps = {
   isOpen: boolean;
@@ -23,6 +24,8 @@ const ModalFilter: React.FC<ModalFilterProps> = ({
   clearLabel = "Limpar",
   children,
 }) => {
+  useCloseOnEscape(onClose, isOpen);
+
   if (!isOpen) return null;
 
   return (
@@ -72,4 +75,3 @@ const ModalFilter: React.FC<ModalFilterProps> = ({
 };
 
 export default ModalFilter;
-

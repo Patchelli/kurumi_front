@@ -3,6 +3,7 @@ import { X } from "lucide-react";
 import Button from "../../button/button";
 import { Input } from "../../input";
 import { useModalResetPasswordController } from "./modalResetPassword.controller";
+import { useCloseOnEscape } from "@hooks/useCloseOnEscape";
 
 type ModalResetPasswordProps = {
    onClose: () => void;
@@ -11,6 +12,7 @@ type ModalResetPasswordProps = {
 const ModalResetPassword = ({ onClose }: ModalResetPasswordProps) => {
    const { control, errors, handleResetPasswordSubmit, getValues } =
       useModalResetPasswordController();
+   useCloseOnEscape(onClose);
 
    return (
       <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 ">

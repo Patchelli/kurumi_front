@@ -1,5 +1,6 @@
 import { FiX } from "react-icons/fi";
 import { TGoalCategory } from "../Goals.controller";
+import { useCloseOnEscape } from "@hooks/useCloseOnEscape";
 import { createGoalModalTokens } from "./CreateGoalModal.tokens";
 import { TCreateGoalModalViewProps } from "./CreateGoalModal.types";
 
@@ -15,6 +16,7 @@ export const CreateGoalModalView = ({
   onFieldChange,
 }: TCreateGoalModalViewProps) => {
   const valueSuffix = form.category === "financial" ? "R$" : "min";
+  useCloseOnEscape(onClose);
 
   return (
     <div

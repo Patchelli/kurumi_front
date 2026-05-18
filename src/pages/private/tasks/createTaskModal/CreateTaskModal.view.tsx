@@ -1,5 +1,6 @@
 import { FiX } from "react-icons/fi";
 import { TTaskFrequency, TTaskPriority } from "../Tasks.types";
+import { useCloseOnEscape } from "@hooks/useCloseOnEscape";
 import { createTaskModalTokens } from "./CreateTaskModal.tokens";
 import { TCreateTaskModalViewProps } from "./CreateTaskModal.types";
 
@@ -32,6 +33,7 @@ export const CreateTaskModalView = ({
   onFieldChange,
 }: TCreateTaskModalViewProps) => {
   const repeatDays = ((form as any).repeatDays ?? []) as string[];
+  useCloseOnEscape(onClose);
 
   return (
     <div className={createTaskModalTokens.overlay} role="presentation" onClick={onClose}>

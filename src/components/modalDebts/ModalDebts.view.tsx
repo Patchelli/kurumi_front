@@ -6,6 +6,7 @@ import Button from "@src/components/button/button";
 import { FaPlus, FaTimes, FaEdit, FaTrash } from "react-icons/fa";
 import { EMask } from "@business/enum/EMask";
 import Table from "../table/table";
+import { useCloseOnEscape } from "@hooks/useCloseOnEscape";
 
 export const ModalDebtsView: React.FC<IModalDebtsProps> = (props) => {
    const {
@@ -21,6 +22,8 @@ export const ModalDebtsView: React.FC<IModalDebtsProps> = (props) => {
       collumns,
       currentEditingIndex,
    } = useModalDebtsController(props);
+
+   useCloseOnEscape(props.onClose, props.isOpen);
 
    if (!props.isOpen) return null;
 

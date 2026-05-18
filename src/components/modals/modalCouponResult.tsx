@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 import Button from "@components/button/button";
 import { X, Copy, Check } from "lucide-react";
 import { toastMessage } from "@src/utils/toastMessage";
+import { useCloseOnEscape } from "@hooks/useCloseOnEscape";
 
 type ModalCouponResultProps = {
   isOpen: boolean;
@@ -22,6 +23,7 @@ const ModalCouponResult: React.FC<ModalCouponResultProps> = ({
 }) => {
   const [qrCodeDataUrl, setQrCodeDataUrl] = useState<string>('');
   const [copied, setCopied] = useState(false);
+  useCloseOnEscape(onClose, isOpen);
   
   const couponUrl = `https://www.partilhaonline.com/planos?couponCode=${couponCode}`;
 

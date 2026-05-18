@@ -3,6 +3,7 @@ import {
   TCreateTransactionStatus,
   TTransactionKind,
 } from "../Transactions.controller";
+import { useCloseOnEscape } from "@hooks/useCloseOnEscape";
 import { createTransactionModalTokens } from "./CreateTransactionModal.tokens";
 import { TCreateTransactionModalViewProps } from "./CreateTransactionModal.types";
 
@@ -32,6 +33,8 @@ export const CreateTransactionModalView = ({
   onSubmit,
   onFieldChange,
 }: TCreateTransactionModalViewProps) => {
+  useCloseOnEscape(onClose);
+
   return (
     <div
       className={createTransactionModalTokens.overlay}

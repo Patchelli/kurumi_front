@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { X } from "lucide-react";
 import Button from "../button/button";
+import { useCloseOnEscape } from "@hooks/useCloseOnEscape";
 
 interface ModalButton {
    description: string;
@@ -36,6 +37,9 @@ const Modal: React.FC<ModalProps> = ({
    buttons,
 }) => {
    const [isLoading, setIsLoading] = useState(false);
+
+   useCloseOnEscape(onClose, isOpen);
+
    if (!isOpen) return null;
 
    const handleClickButton = async (fn: () => void) => {

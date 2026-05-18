@@ -2,6 +2,7 @@ import { IoIosCloseCircleOutline } from "react-icons/io";
 import IconLogoPartilhaWithText from "@assets/logo-complete.png";
 import { Clock, CopyIcon } from "lucide-react";
 import { useState } from "react";
+import { useCloseOnEscape } from "@hooks/useCloseOnEscape";
 
 export const ModalPix = ({
    qrCode,
@@ -10,6 +11,7 @@ export const ModalPix = ({
    onClose,
 }: any) => {
    const [copied, setCopied] = useState(false);
+   useCloseOnEscape(onClose);
 
    const handleCopy = () => {
       navigator.clipboard.writeText(copyPaste).then(() => {

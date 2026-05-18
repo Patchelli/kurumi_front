@@ -1,5 +1,6 @@
 import React from "react";
 import Button from "../button/button";
+import { useCloseOnEscape } from "@hooks/useCloseOnEscape";
 
 interface PreviousUnionAlertModalProps {
    onClose: () => void;
@@ -8,6 +9,8 @@ interface PreviousUnionAlertModalProps {
 const PreviousUnionAlertModal: React.FC<PreviousUnionAlertModalProps> = ({
    onClose,
 }) => {
+   useCloseOnEscape(onClose);
+
    return (
       <div className="fixed inset-0 z-[99] flex items-center justify-center bg-black/30 px-4">
          <div className="bg-white rounded-lg shadow-xl w-full max-w-[400px] p-4 sm:p-6 flex flex-col gap-4">

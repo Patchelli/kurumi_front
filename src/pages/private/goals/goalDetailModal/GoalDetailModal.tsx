@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { FiX } from "react-icons/fi";
 import { TGoalItem } from "../Goals.controller";
+import { useCloseOnEscape } from "@hooks/useCloseOnEscape";
 import { goalDetailModalTokens } from "./GoalDetailModal.tokens";
 
 type TGoalDetailModalProps = {
@@ -24,6 +25,8 @@ export const GoalDetailModal = ({ goal, onClose }: TGoalDetailModalProps) => {
       setTransactionMode("save");
     }
   }, [goal?.id]);
+
+  useCloseOnEscape(onClose, Boolean(goal));
 
   if (!goal) return null;
 

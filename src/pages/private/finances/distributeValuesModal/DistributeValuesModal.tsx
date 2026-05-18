@@ -1,4 +1,5 @@
 import { FiX } from "react-icons/fi";
+import { useCloseOnEscape } from "@hooks/useCloseOnEscape";
 import { distributeValuesModalTokens } from "./DistributeValuesModal.tokens";
 import { useDistributeValuesModalController } from "./DistributeValuesModal.controller";
 
@@ -16,12 +17,24 @@ export const DistributeValuesModal = () => {
     isOpen,
     amount,
     items,
+    distributionMode,
     onChangePercent,
+    onChangeDistributionMode,
     onClose,
     onSubmit,
   } = useDistributeValuesModalController();
 
+  useCloseOnEscape(onClose, isOpen);
+
   if (!isOpen) return null;
+
+  const segmentedClass = (active: boolean) =>
+    [
+      distributeValuesModalTokens.segmentedItem,
+      active
+        ? distributeValuesModalTokens.segmentedItemActive
+        : distributeValuesModalTokens.segmentedItemInactive,
+    ].join(" ");
 
   return (
     <div
@@ -35,9 +48,7 @@ export const DistributeValuesModal = () => {
         onSubmit={onSubmit}
       >
         <div className={distributeValuesModalTokens.header}>
-          <h2 className={distributeValuesModalTokens.title}>
-            Distribuir saldo
-          </h2>
+          <h2 className={distributeValuesModalTokens.title}>Distribuir saldo</h2>
 
           <button
             type="button"
@@ -50,7 +61,7 @@ export const DistributeValuesModal = () => {
 
         <div className={distributeValuesModalTokens.availableRow}>
           <span className={distributeValuesModalTokens.availableLabel}>
-            Valor disponível para distribuição
+            Valor disponivel para distribuicao
           </span>
 
           <strong className={distributeValuesModalTokens.availableValue}>
@@ -61,20 +72,16 @@ export const DistributeValuesModal = () => {
         <div className={distributeValuesModalTokens.segmentedRoot}>
           <button
             type="button"
-            className={[
-              distributeValuesModalTokens.segmentedItem,
-              distributeValuesModalTokens.segmentedItemActive,
-            ].join(" ")}
+            className={segmentedClass(distributionMode === "free")}
+            onClick={() => onChangeDistributionMode("free")}
           >
-            Distribuição livre
+            Distribuicao livre
           </button>
 
           <button
             type="button"
-            className={[
-              distributeValuesModalTokens.segmentedItem,
-              distributeValuesModalTokens.segmentedItemInactive,
-            ].join(" ")}
+            className={segmentedClass(distributionMode === "equal")}
+            onClick={() => onChangeDistributionMode("equal")}
           >
             Distribuir valor total igualmente
           </button>
@@ -82,17 +89,10 @@ export const DistributeValuesModal = () => {
 
         <div className={distributeValuesModalTokens.content}>
           {items.map((item) => (
-            <div
-              key={item.key}
-              className={distributeValuesModalTokens.fieldLabel}
-            >
+            <div key={item.key} className={distributeValuesModalTokens.fieldLabel}>
               {item.title}
 
-              <div
-                className={
-                  distributeValuesModalTokens.distributionRow
-                }
-              >
+              <div className={distributeValuesModalTokens.distributionRow}>
                 <input
                   type="number"
                   min={0}
@@ -110,12 +110,7 @@ export const DistributeValuesModal = () => {
                     max={100}
                     className={`${distributeValuesModalTokens.percentageInput} pr-6`}
                     value={item.percent}
-                    onChange={(event) =>
-                      onChangePercent(
-                        item.key,
-                        event.target.value
-                      )
-                    }
+                    onChange={(event) => onChangePercent(item.key, event.target.value)}
                     placeholder="0"
                   />
 
@@ -131,20 +126,13 @@ export const DistributeValuesModal = () => {
         <div className={distributeValuesModalTokens.actions}>
           <button
             type="button"
-            className={
-              distributeValuesModalTokens.secondaryButton
-            }
+            className={distributeValuesModalTokens.secondaryButton}
             onClick={onClose}
           >
             Cancelar
           </button>
 
-          <button
-            type="submit"
-            className={
-              distributeValuesModalTokens.primaryButton
-            }
-          >
+          <button type="submit" className={distributeValuesModalTokens.primaryButton}>
             Distribuir
           </button>
         </div>
