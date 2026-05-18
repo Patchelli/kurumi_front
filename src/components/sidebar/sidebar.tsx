@@ -124,7 +124,7 @@ const SidebarItem = memo(
 
     if (item.onClickAction) {
       return (
-        <li className="w-full list-none">
+        <li className="m-0 w-full list-none p-0">
           <button
             type="button"
             title={t(item.nameKey) || item.fallbackLabel}
@@ -139,7 +139,7 @@ const SidebarItem = memo(
     }
 
     return (
-      <li className="w-full list-none">
+      <li className="m-0 w-full list-none p-0">
         <Link
           to={`/${item.route}`}
           title={t(item.nameKey) || item.fallbackLabel}
@@ -318,7 +318,7 @@ const Sidebar = memo(() => {
           </div>
 
           <nav className="flex w-full flex-1 flex-col items-center">
-            <ul className="flex w-full list-none flex-col gap-2">
+            <ul className="m-0 flex w-full list-none flex-col gap-2 p-0">
               {filteredMainItems.map((item) => (
                 <SidebarItem
                   key={item.route}
