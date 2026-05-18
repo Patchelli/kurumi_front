@@ -390,6 +390,23 @@ h1, h2, h3, h4, h5, h6 {
 
 .m3-page-shell {
   background: var(--md-sys-color-surface);
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+@media (min-width: 1024px) {
+  .m3-page-shell {
+    margin-left: 100px;
+    width: calc(100% - 100px);
+    max-width: calc(100% - 100px);
+  }
+}
+
+.m3-sidebar-list,
+.m3-sidebar-list > li,
+.m3-sidebar-list-item {
+  list-style: none;
 }
 
 .m3-surface-card {
