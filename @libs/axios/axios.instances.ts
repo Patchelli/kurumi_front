@@ -23,9 +23,7 @@ const instances: IAxiosInstances = {
   private: AxiosBuilder.build()
     .withUrl(baseUrl)
     .withHeaders({
-      "Content-Type": "application/json",
-      "Access-Control-Allow-Origin": "*",
-      "Access-Control-Allow-Methods": "GET, POST, OPTIONS, PUT, PATCH, DELETE",
+      'Content-Type': 'application/json',
       Authorization: `Bearer ${session}`,
     })
     .haveCredentials()
