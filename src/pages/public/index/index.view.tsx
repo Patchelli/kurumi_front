@@ -22,10 +22,11 @@ import {
 } from "lucide-react";
 import { usePublicIndexController } from "./index.controller";
 import { publicIndexTokens as t } from "./index.tokens";
+import { ConcursosMockup, KurumiMockup, StepCard, TestimonialCard } from "./index.widgets";
 
 type PublicIndexViewProps = ReturnType<typeof usePublicIndexController>;
 
-function useReveal(threshold = 0.12) {
+function useReveal(threshold = 0.1) {
   const ref = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(false);
   useEffect(() => {
@@ -33,10 +34,7 @@ function useReveal(threshold = 0.12) {
     if (!el) return;
     const obs = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting) {
-          setVisible(true);
-          obs.unobserve(el);
-        }
+        if (entry.isIntersecting) { setVisible(true); obs.unobserve(el); }
       },
       { threshold }
     );
@@ -46,33 +44,67 @@ function useReveal(threshold = 0.12) {
   return { ref, visible };
 }
 
+function fadeUp(visible: boolean, delay = 0): React.CSSProperties {
+  return {
+    opacity: visible ? 1 : 0,
+    transform: visible ? "translateY(0)" : "translateY(36px)",
+    transition: `opacity 0.75s ease-out ${delay}ms, transform 0.75s ease-out ${delay}ms`,
+  };
+}
+
+// ─── Data ─────────────────────────────────────────────────────────────────────
+
+const heroBadges = [
+  { label: "Finanças", green: true }, { label: "Tarefas", green: true },
+  { label: "Metas", green: true }, { label: "Recompensas", green: true },
+  { label: "Concursos", green: false }, { label: "Simulados", green: false },
+  { label: "Jornadas", green: false }, { label: "Cápsulas", green: false },
+] as const;
+
+const stats = [
+  { value: "6+", label: "módulos integrados", accent: "green" },
+  { value: "2", label: "plataformas especializadas", accent: "purple" },
+  { value: "3", label: "idiomas disponíveis", accent: "green" },
+  { value: "100%", label: "focado na sua evolução", accent: null },
+  { value: "∞", label: "possibilidades de crescimento", accent: null },
+] as const;
+
 const kurumiFeatures = [
-  { icon: ListTodo, label: "Tarefas inteligentes", desc: "Organize o dia com tarefas simples e seja recompensado por cada conclusão." },
-  { icon: Coins, label: "Controle financeiro", desc: "Receitas, despesas e tendências em gráficos claros e objetivos." },
-  { icon: Target, label: "Metas com progresso", desc: "Defina objetivos financeiros ou de lazer e acompanhe em tempo real." },
-  { icon: Calendar, label: "Calendário integrado", desc: "Eventos e compromissos em um calendário unificado com sua rotina." },
-  { icon: Trophy, label: "Sistema de recompensas", desc: "Acumule saldo em recompensas e troque por o que quiser." },
-  { icon: TrendingUp, label: "Análises e insights", desc: "Alertas personalizados com base nos seus hábitos e padrões." },
+  { icon: ListTodo, label: "Tarefas com recompensa", desc: "Crie tarefas diárias e ganhe saldo real por cada conclusão. O sistema de recompensas transforma disciplina em resultado tangível." },
+  { icon: Coins, label: "Controle financeiro completo", desc: "Registre receitas, despesas e categorize gastos automaticamente. Dashboards em tempo real para decisões mais inteligentes." },
+  { icon: Target, label: "Metas financeiras e de lazer", desc: "Defina objetivos com valor ou tempo, acompanhe o progresso e receba insights sobre quando você chegará lá." },
+  { icon: Calendar, label: "Calendário integrado", desc: "Todos os seus compromissos e eventos em um calendário unificado com sua rotina de tarefas e metas." },
+  { icon: Trophy, label: "Gamificação real", desc: "Sequências, conquistas e ranking pessoal. Engajamento que vai além de notificações — você ganha algo de verdade." },
+  { icon: TrendingUp, label: "Insights personalizados", desc: "A plataforma analisa seus padrões e entrega alertas e sugestões no momento certo, não de forma genérica." },
+] as const;
+
+const kurumiSteps = [
+  { number: "01", title: "Configure em minutos", desc: "Crie suas tarefas, registre suas finanças e defina suas metas. Zero complexidade, máxima clareza desde o primeiro uso." },
+  { number: "02", title: "Acompanhe em tempo real", desc: "Dashboards atualizados instantaneamente mostram onde você está, quanto falta e o que fazer a seguir." },
+  { number: "03", title: "Evolua e seja recompensado", desc: "Complete tarefas, bata metas e acumule saldo. O progresso vira recompensa concreta, não apenas motivação." },
 ] as const;
 
 const concursosFeatures = [
-  { icon: MapPin, label: "Jornada por edital", desc: "Organize cada concurso com matérias, tópicos e progresso detalhado." },
-  { icon: Brain, label: "Plano de estudos", desc: "Cronograma estruturado para seguir até o dia da prova." },
-  { icon: Zap, label: "Simulados práticos", desc: "Questões que replicam as provas reais com estatísticas de desempenho." },
-  { icon: Clock, label: "Cápsulas motivacionais", desc: "Mensagens e vídeos seus, entregues no momento certo da jornada." },
-  { icon: BookOpen, label: "Matérias organizadas", desc: "Hierarquia completa de áreas, tópicos e subtópicos por edital." },
-  { icon: Star, label: "Evolução acompanhada", desc: "Métricas de progresso para saber exatamente onde você está." },
+  { icon: MapPin, label: "Jornadas por edital", desc: "Cada concurso vira uma jornada estruturada — com instituição, cargo, banca e todas as matérias do edital organizadas hierarquicamente." },
+  { icon: Brain, label: "Plano de estudos inteligente", desc: "Cronograma gerado com base no edital e no tempo disponível. Estude com método, não no improviso." },
+  { icon: Zap, label: "Simulados com análise", desc: "Questões que replicam o padrão das bancas, com estatísticas de desempenho por matéria e comparativo histórico." },
+  { icon: Clock, label: "Cápsulas motivacionais", desc: "Grave mensagens e vídeos para si mesmo que serão entregues em datas futuras ou após conquistas — exclusivo no mercado." },
+  { icon: BookOpen, label: "Hierarquia de conteúdo", desc: "Estrutura completa de áreas → tópicos → subtópicos. Saiba exatamente o que já estudou e o que ainda falta." },
+  { icon: Star, label: "Métricas de aprovação", desc: "Indicadores reais de prontidão para a prova: questões respondidas, percentual por área e evolução semanal." },
 ] as const;
 
-const heroBadges = [
-  { label: "Finanças", green: true },
-  { label: "Tarefas", green: true },
-  { label: "Metas", green: true },
-  { label: "Recompensas", green: true },
-  { label: "Concursos", green: false },
-  { label: "Simulados", green: false },
-  { label: "Jornadas", green: false },
-  { label: "Cápsulas", green: false },
+const concursosSteps = [
+  { number: "01", title: "Crie sua jornada", desc: "Importe o edital, informe cargo e banca. A plataforma organiza tudo automaticamente por matéria e tópico." },
+  { number: "02", title: "Execute o plano", desc: "Siga o cronograma, resolva questões e acompanhe o avanço por área em tempo real." },
+  { number: "03", title: "Chegue à aprovação", desc: "Receba cápsulas que você mesmo criou, mantenha o foco e entre no dia da prova com tudo mapeado." },
+] as const;
+
+const darkChecks = [
+  "Interface que não exige manual — intuitiva por design, eficiente desde o primeiro acesso",
+  "Dados em tempo real para decisões mais rápidas e com mais contexto",
+  "Gamificação que cria hábito real, não apenas notificações ignoradas",
+  "Dois produtos que se completam em qualquer fase da sua trajetória",
+  "Evolução contínua da plataforma com foco em quem realmente usa",
 ] as const;
 
 const darkStats = [
@@ -82,26 +114,41 @@ const darkStats = [
   { value: "∞", label: "Possibilidades de crescimento", card: t.darkStatCardWhite, val: t.darkStatValueWhite },
 ] as const;
 
-const darkChecks = [
-  "Interface pensada para o dia a dia, sem curva de aprendizado",
-  "Dados em tempo real para decisões melhores e mais rápidas",
-  "Gamificação que mantém você engajado e motivado",
-  "Dois produtos que se complementam em qualquer fase da sua vida",
+const testimonials = [
+  {
+    quote: "Finalmente entendi para onde ia meu dinheiro. As metas visuais e as recompensas por tarefas me mantêm motivada todo dia — é o único app que continuo usando depois de um mês.",
+    name: "Ana Beatriz M.",
+    meta: "Usuária do Kurumí · São Paulo",
+    initials: "AB",
+    avatarVariant: "green" as const,
+  },
+  {
+    quote: "A jornada por edital do Concursos mudou minha forma de estudar. Cada matéria com progresso visual, tudo estruturado. Passei no meu primeiro concurso federal usando a plataforma.",
+    name: "Carlos Mendes",
+    meta: "Analista no Banco do Brasil",
+    initials: "CM",
+    avatarVariant: "purple" as const,
+  },
+  {
+    quote: "As cápsulas motivacionais são o diferencial que nenhum outro app tem. Recebi a mensagem que gravei para mim mesma exatamente quando estava pensando em desistir. Não desisti.",
+    name: "Fernanda Lima",
+    meta: "Técnica do INSS · Kurumí Concursos",
+    initials: "FL",
+    avatarVariant: "neutral" as const,
+  },
 ] as const;
 
-function fadeUp(visible: boolean, delay = 0): React.CSSProperties {
-  return {
-    opacity: visible ? 1 : 0,
-    transform: visible ? "translateY(0)" : "translateY(36px)",
-    transition: `opacity 0.75s ease-out ${delay}ms, transform 0.75s ease-out ${delay}ms`,
-  };
-}
+// ─── View ─────────────────────────────────────────────────────────────────────
 
 export default function PublicIndexView({ onGoToKurumi, concursosLoginUrl }: PublicIndexViewProps) {
   const [heroVisible, setHeroVisible] = useState(false);
-  const productsReveal = useReveal();
-  const darkReveal = useReveal();
-  const ctaReveal = useReveal();
+  const statsReveal      = useReveal();
+  const kurumiReveal     = useReveal();
+  const concursosReveal  = useReveal();
+  const spotlightReveal  = useReveal();
+  const testimonialsReveal = useReveal();
+  const darkReveal       = useReveal();
+  const ctaReveal        = useReveal();
 
   useEffect(() => {
     const timer = setTimeout(() => setHeroVisible(true), 80);
@@ -118,33 +165,27 @@ export default function PublicIndexView({ onGoToKurumi, concursosLoginUrl }: Pub
       />
 
       <style>{`
-        @keyframes floatA { 0%,100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-28px) scale(1.04); } }
-        @keyframes floatB { 0%,100% { transform: translateY(0) scale(1); } 50% { transform: translateY(22px) scale(0.97); } }
-        @keyframes floatC { 0%,100% { transform: translateX(0); } 50% { transform: translateX(18px); } }
-        @keyframes bobble { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
-        .blob-a { animation: floatA 8s ease-in-out infinite; }
-        .blob-b { animation: floatB 11s ease-in-out infinite; }
-        .blob-c { animation: floatC 13s ease-in-out infinite; }
-        .bobble  { animation: bobble 2.2s ease-in-out infinite; }
-        .gradient-green {
-          background: linear-gradient(135deg, #1d2c16 0%, #3f6b22 45%, #8bd400 100%);
-          -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
-        }
-        .gradient-purple {
-          background: linear-gradient(135deg, #3d2c69 0%, #7742c9 50%, #a78bfa 100%);
-          -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
-        }
-        .card-lift { transition: transform 0.38s cubic-bezier(0.175,0.885,0.32,1.2), box-shadow 0.38s ease; }
-        .card-lift:hover { transform: translateY(-10px); }
-        .feature-row { transition: transform 0.25s ease; }
-        .feature-row:hover { transform: translateX(5px); }
-        .cta-btn { transition: transform 0.3s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.3s ease; }
-        .cta-btn:hover { transform: translateY(-3px) scale(1.02); }
+        @keyframes floatA { 0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-28px) scale(1.04)} }
+        @keyframes floatB { 0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(22px) scale(0.97)} }
+        @keyframes floatC { 0%,100%{transform:translateX(0)}50%{transform:translateX(18px)} }
+        @keyframes bobble { 0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)} }
+        .blob-a{animation:floatA 8s ease-in-out infinite}
+        .blob-b{animation:floatB 11s ease-in-out infinite}
+        .blob-c{animation:floatC 13s ease-in-out infinite}
+        .bobble{animation:bobble 2.2s ease-in-out infinite}
+        .gradient-green{background:linear-gradient(135deg,#1d2c16 0%,#3f6b22 45%,#8bd400 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+        .gradient-purple{background:linear-gradient(135deg,#3d2c69 0%,#7742c9 50%,#a78bfa 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+        .card-lift{transition:transform 0.38s cubic-bezier(0.175,0.885,0.32,1.2),box-shadow 0.38s ease}
+        .card-lift:hover{transform:translateY(-10px)}
+        .feature-row{transition:transform 0.25s ease}
+        .feature-row:hover{transform:translateX(5px)}
+        .cta-btn{transition:transform 0.3s cubic-bezier(0.34,1.56,0.64,1),box-shadow 0.3s ease}
+        .cta-btn:hover{transform:translateY(-3px) scale(1.02)}
       `}</style>
 
       <div className={t.page}>
 
-        {/* ━━━━━━━━━━━━━━━━  HERO  ━━━━━━━━━━━━━━━━ */}
+        {/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━  HERO  ━━━━━━━━━━━━━━━━━━━━━━━━━━━ */}
         <section className={t.heroSection}>
           <div className={t.heroBlobGreen} />
           <div className={t.heroBlobPurple} />
@@ -152,38 +193,29 @@ export default function PublicIndexView({ onGoToKurumi, concursosLoginUrl }: Pub
           <div className={t.heroBlobWhite} />
 
           <div className={t.heroInner}>
-            {/* Brand mark */}
             <div
               className={t.heroBrand}
-              style={{
-                opacity: heroVisible ? 1 : 0,
-                transform: heroVisible ? "scale(1)" : "scale(0.65)",
-                transition: "all 0.65s cubic-bezier(0.34,1.56,0.64,1) 0ms",
-              }}
+              style={{ opacity: heroVisible ? 1 : 0, transform: heroVisible ? "scale(1)" : "scale(0.65)", transition: "all 0.65s cubic-bezier(0.34,1.56,0.64,1)" }}
             >
               <Sparkles className={t.heroBrandIcon} />
             </div>
 
-            {/* Eyebrow */}
             <p className={t.heroEyebrow} style={fadeUp(heroVisible, 120)}>
               Um ecossistema · Duas jornadas
             </p>
 
-            {/* Heading */}
             <h1 className={t.heroHeading} style={fadeUp(heroVisible, 220)}>
-              Onde você{" "}
-              <span className={t.heroHeadingAccent}>quer chegar</span>{" "}
-              hoje?
+              Organize sua vida.{" "}
+              <span className={t.heroHeadingAccent}>Garanta sua aprovação.</span>
             </h1>
 
-            {/* Subtitle */}
             <p className={t.heroSubtitle} style={fadeUp(heroVisible, 340)}>
-              Kurumí reúne finanças, produtividade, metas e preparação para concursos em um só
-              ecossistema — simples, integrado e desenhado para quem quer{" "}
-              <strong className={t.heroSubtitleStrong}>resultado real</strong>.
+              Kurumí é o ecossistema que centraliza finanças, tarefas, metas e preparação para concursos
+              — com{" "}
+              <strong className={t.heroSubtitleStrong}>design que simplifica</strong> e{" "}
+              <strong className={t.heroSubtitleStrong}>tecnologia que entrega resultado</strong>.
             </p>
 
-            {/* CTA Buttons */}
             <div className={t.heroCtas} style={fadeUp(heroVisible, 460)}>
               <button type="button" onClick={onGoToKurumi} className={t.heroCtaGreen}>
                 <Leaf className={t.heroCtaIconGreen} />
@@ -197,131 +229,281 @@ export default function PublicIndexView({ onGoToKurumi, concursosLoginUrl }: Pub
               </a>
             </div>
 
-            {/* Badges */}
             <div className={t.heroBadges} style={{ opacity: heroVisible ? 1 : 0, transition: "opacity 0.8s ease-out 620ms" }}>
               {heroBadges.map(({ label, green }) => (
-                <span key={label} className={green ? t.heroBadgeGreen : t.heroBadgePurple}>
-                  {label}
-                </span>
+                <span key={label} className={green ? t.heroBadgeGreen : t.heroBadgePurple}>{label}</span>
               ))}
             </div>
           </div>
 
-          {/* Scroll cue */}
           <div className={t.heroScrollCue}>
             <span className={t.heroScrollLabel}>Conheça</span>
             <ChevronDown className={t.heroScrollIcon} />
           </div>
         </section>
 
-        {/* ━━━━━━━━━━━━━━━━  PRODUCTS  ━━━━━━━━━━━━━━━━ */}
-        <section ref={productsReveal.ref} className={t.productsSection}>
-          <div className={t.productsInner}>
-
-            {/* Header */}
-            <div className={t.productsHeader} style={fadeUp(productsReveal.visible, 0)}>
-              <p className={t.productsEyebrow}>Dois produtos · Um objetivo</p>
-              <h2 className={t.productsHeading}>
-                Escolha o que combina{" "}
-                <br className={t.productsHeadingBreak} />
-                com o seu momento
-              </h2>
-              <p className={t.productsSubtitle}>
-                Cada plataforma foi construída para uma necessidade específica — mas as duas
-                compartilham a mesma filosofia:{" "}
-                <strong className={t.productsSubtitleStrong}>simplicidade que gera resultado</strong>.
-              </p>
-            </div>
-
-            <div className={t.productsGrid}>
-
-              {/* ── Kurumí card ── */}
-              <div style={fadeUp(productsReveal.visible, 80)}>
-                <button type="button" onClick={onGoToKurumi} className={t.kurumiCard}>
-                  <div className={t.cardHeaderRow}>
-                    <div className={t.kurumiIconBox}><Leaf className={t.kurumiCardIcon} /></div>
-                    <span className={t.kurumiEyebrow}>Organização pessoal</span>
-                  </div>
-
-                  <h3 className={t.kurumiTitle}>Kurumí</h3>
-                  <p className={t.kurumiDescription}>
-                    Sua central de controle pessoal. Organize tarefas, monitore finanças,
-                    defina metas e seja recompensado por cada evolução — tudo integrado e intuitivo.
+        {/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━  STATS  ━━━━━━━━━━━━━━━━━━━━━━━━━━━ */}
+        <div ref={statsReveal.ref} className={t.statsSection}>
+          <div className={t.statsInner}>
+            {stats.map(({ value, label, accent }, i) => (
+              <>
+                <div key={value} className={t.statItem} style={fadeUp(statsReveal.visible, i * 60)}>
+                  <p className={`${t.statValue} ${accent === "green" ? t.statValueGreen : accent === "purple" ? t.statValuePurple : ""}`}>
+                    {value}
                   </p>
+                  <p className={t.statLabel}>{label}</p>
+                </div>
+                {i < stats.length - 1 && <div key={`div-${i}`} className={t.statDivider} />}
+              </>
+            ))}
+          </div>
+        </div>
 
-                  <div className={t.cardFeatureGrid}>
-                    {kurumiFeatures.map(({ icon: Icon, label, desc }) => (
-                      <div key={label} className={t.cardFeatureRow}>
-                        <div className={t.kurumiFeatureIcon}><Icon className={t.cardFeatureIcon} /></div>
-                        <div>
-                          <p className={t.kurumiFeatureLabel}>{label}</p>
-                          <p className={t.cardFeatureDesc}>{desc}</p>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
+        {/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━  KURUMÍ SECTION  ━━━━━━━━━━━━━━━━━━━━━━━━━━━ */}
+        <section ref={kurumiReveal.ref} className={t.sectionOuter}>
+          <div className={t.sectionInner}>
+            <div className={t.kurumiSectionBg}>
 
-                  <div className={t.kurumiIdealBox}>
-                    <p className={t.kurumiIdealEyebrow}>Ideal para</p>
-                    <p className={t.kurumiIdealText}>
-                      Quem quer organizar a vida financeira, criar hábitos saudáveis e
-                      transformar objetivos em ações reais do dia a dia.
-                    </p>
+              {/* Header */}
+              <div style={fadeUp(kurumiReveal.visible, 0)}>
+                <div className={t.sectionEyebrowRow}>
+                  <div className={`${t.sectionEyebrowIcon} ${t.sectionEyebrowIconGreen}`}>
+                    <Leaf className="h-4 w-4" />
                   </div>
-
-                  <div className={t.kurumiCtaBar}>
-                    <span className={t.kurumiCtaLabel}>Começar no Kurumí</span>
-                    <ArrowRight className={t.cardCtaArrow} />
-                  </div>
-                </button>
+                  <span className={`${t.sectionEyebrowText} ${t.sectionEyebrowGreen}`}>
+                    Kurumí · Organização pessoal
+                  </span>
+                </div>
+                <h2 className={t.sectionHeading}>
+                  Organize. Controle.{" "}
+                  <span className="gradient-green">Evolua.</span>
+                </h2>
+                <p className={t.sectionSubtitle}>
+                  Uma plataforma completa que conecta tarefas, finanças e metas em um ciclo virtuoso de
+                  produtividade — onde cada ação gera consequências reais no seu desenvolvimento.
+                </p>
               </div>
 
-              {/* ── Concursos card ── */}
-              <div style={fadeUp(productsReveal.visible, 200)}>
-                <a href={concursosLoginUrl} className={t.concursosCard}>
-                  <div className={t.cardHeaderRow}>
-                    <div className={t.concursosIconBox}><GraduationCap className={t.concursosCardIcon} /></div>
-                    <span className={t.concursosEyebrow}>Preparação para concursos</span>
-                  </div>
-
-                  <h3 className={t.concursosTitle}>Kurumí Concursos</h3>
-                  <p className={t.concursosDescription}>
-                    Sua plataforma completa para a aprovação. Monte jornadas por edital,
-                    planeje estudos, faça simulados e receba cápsulas motivacionais no momento certo.
-                  </p>
-
-                  <div className={t.cardFeatureGrid}>
-                    {concursosFeatures.map(({ icon: Icon, label, desc }) => (
-                      <div key={label} className={t.cardFeatureRow}>
-                        <div className={t.concursosFeatureIcon}><Icon className={t.cardFeatureIcon} /></div>
+              {/* Layout: features + mockup */}
+              <div className={t.kurumiLayout}>
+                <div style={fadeUp(kurumiReveal.visible, 100)}>
+                  <div className={t.kurumiFeatureList}>
+                    {kurumiFeatures.map(({ icon: Icon, label, desc }) => (
+                      <div key={label} className={t.kurumiFeatureItem}>
+                        <div className={t.kurumiFeatureIconBox}>
+                          <Icon className={t.kurumiFeatureIcon} />
+                        </div>
                         <div>
-                          <p className={t.concursosFeatureLabel}>{label}</p>
-                          <p className={t.cardFeatureDesc}>{desc}</p>
+                          <p className={t.kurumiFeatureLabel}>{label}</p>
+                          <p className={t.kurumiFeatureDesc}>{desc}</p>
                         </div>
                       </div>
                     ))}
                   </div>
+                  <button type="button" onClick={onGoToKurumi} className={t.kurumiCtaLink}>
+                    <Leaf className={t.kurumiCtaLinkIcon} />
+                    Começar no Kurumí
+                    <ArrowRight className={t.kurumiCtaLinkArrow} />
+                  </button>
+                </div>
 
-                  <div className={t.concursosIdealBox}>
-                    <p className={t.concursosIdealEyebrow}>Ideal para</p>
-                    <p className={t.concursosIdealText}>
-                      Candidatos a concursos públicos que precisam de organização, método e
-                      motivação para chegar à aprovação com consistência.
-                    </p>
-                  </div>
+                <div style={fadeUp(kurumiReveal.visible, 200)}>
+                  <KurumiMockup />
+                </div>
+              </div>
 
-                  <div className={t.concursosCtaBar}>
-                    <span className={t.concursosCtaLabel}>Começar em Concursos</span>
-                    <ArrowRight className={t.cardCtaArrow} />
-                  </div>
-                </a>
+              {/* Steps */}
+              <div style={fadeUp(kurumiReveal.visible, 300)}>
+                <p className="mt-12 text-[11px] font-black uppercase tracking-[0.25em] text-[#4a6a2a]">
+                  Como funciona
+                </p>
+                <div className={t.stepsWrapper}>
+                  {kurumiSteps.map(({ number, title, desc }) => (
+                    <StepCard key={number} number={number} title={title} desc={desc} variant="green" />
+                  ))}
+                </div>
               </div>
 
             </div>
           </div>
         </section>
 
-        {/* ━━━━━━━━━━━━━━━━  DARK SECTION  ━━━━━━━━━━━━━━━━ */}
+        {/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━  CONCURSOS SECTION  ━━━━━━━━━━━━━━━━━━━━━━━━━━━ */}
+        <section ref={concursosReveal.ref} className={t.sectionOuter}>
+          <div className={t.sectionInner}>
+            <div className={t.concursosSectionBg}>
+
+              {/* Header */}
+              <div style={fadeUp(concursosReveal.visible, 0)}>
+                <div className={t.sectionEyebrowRow}>
+                  <div className={`${t.sectionEyebrowIcon} ${t.sectionEyebrowIconPurple}`}>
+                    <GraduationCap className="h-4 w-4" />
+                  </div>
+                  <span className={`${t.sectionEyebrowText} ${t.sectionEyebrowPurple}`}>
+                    Kurumí Concursos · Preparação para provas
+                  </span>
+                </div>
+                <h2 className={t.sectionHeading}>
+                  Planeje. Estude.{" "}
+                  <span className="gradient-purple">Seja aprovado.</span>
+                </h2>
+                <p className={t.sectionSubtitle}>
+                  A plataforma que transforma a preparação para concursos públicos em uma jornada
+                  estruturada — com método, acompanhamento real e motivação no momento certo.
+                </p>
+              </div>
+
+              {/* Layout: mockup + features (invertido) */}
+              <div className={t.concursosLayout}>
+                <div style={fadeUp(concursosReveal.visible, 100)} className="order-2 lg:order-1">
+                  <ConcursosMockup />
+                </div>
+
+                <div style={fadeUp(concursosReveal.visible, 200)} className="order-1 lg:order-2">
+                  <div className={t.concursosFeatureList}>
+                    {concursosFeatures.map(({ icon: Icon, label, desc }) => (
+                      <div key={label} className={t.concursosFeatureItem}>
+                        <div className={t.concursosFeatureIconBox}>
+                          <Icon className={t.concursosFeatureIcon} />
+                        </div>
+                        <div>
+                          <p className={t.concursosFeatureLabel}>{label}</p>
+                          <p className={t.concursosFeatureDesc}>{desc}</p>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                  <a href={concursosLoginUrl} className={t.concursosCtaLink}>
+                    <GraduationCap className={t.concursosCtaLinkIcon} />
+                    Começar em Concursos
+                    <ArrowRight className={t.concursosCtaLinkArrow} />
+                  </a>
+                </div>
+              </div>
+
+              {/* Steps */}
+              <div style={fadeUp(concursosReveal.visible, 300)}>
+                <p className="mt-12 text-[11px] font-black uppercase tracking-[0.25em] text-[#4a3080]">
+                  Como funciona
+                </p>
+                <div className={t.stepsWrapper}>
+                  {concursosSteps.map(({ number, title, desc }) => (
+                    <StepCard key={number} number={number} title={title} desc={desc} variant="purple" />
+                  ))}
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </section>
+
+        {/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━  SPOTLIGHT  ━━━━━━━━━━━━━━━━━━━━━━━━━━━ */}
+        <section ref={spotlightReveal.ref} className={t.spotlightSection}>
+          <div className={t.spotlightInner}>
+            <div className={t.spotlightHeader} style={fadeUp(spotlightReveal.visible, 0)}>
+              <p className={t.spotlightEyebrow}>Funcionalidades exclusivas</p>
+              <h2 className={t.spotlightHeading}>
+                O que nenhum outro app tem
+              </h2>
+            </div>
+
+            <div className={t.spotlightGrid}>
+
+              {/* Recompensas */}
+              <div style={fadeUp(spotlightReveal.visible, 100)}>
+                <div className={t.spotlightCardGreen}>
+                  <div className={t.spotlightCardIconGreen}>
+                    <Trophy className={t.spotlightCardIcon} />
+                  </div>
+                  <span className={`${t.spotlightCardTag} ${t.spotlightCardTagGreen}`}>
+                    Kurumí · Exclusivo
+                  </span>
+                  <h3 className={`${t.spotlightCardTitle} ${t.spotlightCardTitleGreen}`}>
+                    Sistema de Recompensas Real
+                  </h3>
+                  <p className={t.spotlightCardDesc}>
+                    Não é gamificação superficial com pontos que não valem nada. No Kurumí, você define o
+                    valor de cada tarefa e acumula saldo em dinheiro real para usar como quiser — na sua
+                    própria vida, do jeito que faz sentido para você.
+                  </p>
+                  <ul className={t.spotlightList}>
+                    {[
+                      "Cada tarefa tem um valor monetário definido por você",
+                      "Saldo acumulado visível em tempo real no dashboard",
+                      "Sequências de conclusão geram bônus extras",
+                      "Integrado com suas metas financeiras e de lazer",
+                    ].map((item) => (
+                      <li key={item} className={t.spotlightListItem}>
+                        <span className={t.spotlightListDotGreen} />
+                        <span className={t.spotlightListText}>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+
+              {/* Cápsulas */}
+              <div style={fadeUp(spotlightReveal.visible, 200)}>
+                <div className={t.spotlightCardPurple}>
+                  <div className={t.spotlightCardIconPurple}>
+                    <Clock className={t.spotlightCardIcon} />
+                  </div>
+                  <span className={`${t.spotlightCardTag} ${t.spotlightCardTagPurple}`}>
+                    Concursos · Exclusivo
+                  </span>
+                  <h3 className={`${t.spotlightCardTitle} ${t.spotlightCardTitlePurple}`}>
+                    Cápsulas Motivacionais
+                  </h3>
+                  <p className={t.spotlightCardDesc}>
+                    A funcionalidade mais única do mercado. Grave mensagens de vídeo ou texto para você
+                    mesmo — e escolha quando elas serão entregues: numa data específica, após estudar
+                    1.000 questões, ou ao completar uma matéria inteira.
+                  </p>
+                  <ul className={t.spotlightList}>
+                    {[
+                      "Gatilhos por data, questões respondidas ou matéria concluída",
+                      "Suporte a vídeo e mensagens de texto",
+                      "A cápsula certa no momento exato da jornada",
+                      "Histórico de cápsulas entregues e abertas",
+                    ].map((item) => (
+                      <li key={item} className={t.spotlightListItem}>
+                        <span className={t.spotlightListDotPurple} />
+                        <span className={t.spotlightListText}>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </section>
+
+        {/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━  TESTIMONIALS  ━━━━━━━━━━━━━━━━━━━━━━━━━━━ */}
+        <section ref={testimonialsReveal.ref} className={t.testimonialsSection}>
+          <div className={t.testimonialsInner}>
+            <div className={t.testimonialsHeader} style={fadeUp(testimonialsReveal.visible, 0)}>
+              <p className={t.testimonialsEyebrow}>Quem já usa</p>
+              <h2 className={t.testimonialsHeading}>Resultados reais, de pessoas reais</h2>
+            </div>
+
+            <div className={t.testimonialsGrid}>
+              {testimonials.map(({ quote, name, meta, initials, avatarVariant }, i) => (
+                <div key={name} style={fadeUp(testimonialsReveal.visible, 80 + i * 80)}>
+                  <TestimonialCard
+                    quote={quote}
+                    name={name}
+                    meta={meta}
+                    initials={initials}
+                    avatarVariant={avatarVariant}
+                  />
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━  DARK PANEL  ━━━━━━━━━━━━━━━━━━━━━━━━━━━ */}
         <section ref={darkReveal.ref} className={t.darkSection}>
           <div className={t.darkInner}>
             <div
@@ -333,19 +515,16 @@ export default function PublicIndexView({ onGoToKurumi, concursosLoginUrl }: Pub
               }}
             >
               <div className={t.darkGrid}>
-
-                {/* Copy */}
                 <div>
                   <p className={t.darkEyebrow}>Por que Kurumí?</p>
                   <h2 className={t.darkHeading}>
-                    Ferramentas que geram{" "}
-                    <span className={t.darkHeadingAccent}>resultado real</span>
+                    Tecnologia que respeita{" "}
+                    <span className={t.darkHeadingAccent}>seu tempo</span>
                   </h2>
                   <p className={t.darkSubtitle}>
-                    Construído sobre um princípio simples: você evolui quando tem clareza.
-                    Cada funcionalidade existe para eliminar complexidade e te mostrar o próximo passo.
+                    Num mercado cheio de apps que prometem produtividade e entregam complexidade, o
+                    Kurumí foi projetado ao contrário — simples primeiro, poderoso por baixo.
                   </p>
-
                   <ul className={t.darkList}>
                     {darkChecks.map((item) => (
                       <li key={item} className={t.darkListItem}>
@@ -358,7 +537,6 @@ export default function PublicIndexView({ onGoToKurumi, concursosLoginUrl }: Pub
                   </ul>
                 </div>
 
-                {/* Stats */}
                 <div className={t.darkStatsGrid}>
                   {darkStats.map(({ value, label, card, val }) => (
                     <div key={label} className={`${t.darkStatCard} ${card}`}>
@@ -367,31 +545,27 @@ export default function PublicIndexView({ onGoToKurumi, concursosLoginUrl }: Pub
                     </div>
                   ))}
                 </div>
-
               </div>
             </div>
           </div>
         </section>
 
-        {/* ━━━━━━━━━━━━━━━━  FINAL CTA  ━━━━━━━━━━━━━━━━ */}
+        {/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━  FINAL CTA  ━━━━━━━━━━━━━━━━━━━━━━━━━━━ */}
         <section ref={ctaReveal.ref} className={t.ctaSection}>
           <div className={t.ctaInner}>
             <div style={fadeUp(ctaReveal.visible, 0)}>
-
               <div className={t.ctaBrand}>
                 <Sparkles className={t.ctaBrandIcon} />
               </div>
-
               <h2 className={t.ctaHeading}>
-                Pronto para o{" "}
-                <span className={t.ctaHeadingAccent}>próximo passo?</span>
+                Seu próximo{" "}
+                <span className={t.ctaHeadingAccent}>grande passo</span>{" "}
+                começa aqui.
               </h2>
-
               <p className={t.ctaSubtitle}>
-                Você pode alternar entre as plataformas quando quiser. Comece pelo que faz
-                mais sentido para o seu momento agora.
+                Escolha a plataforma que faz sentido para o seu momento agora. Você pode usar as duas —
+                elas foram feitas para se complementar.
               </p>
-
               <div className={t.ctaButtons}>
                 <button type="button" onClick={onGoToKurumi} className={t.ctaButtonGreen}>
                   <Leaf className={t.ctaButtonGreenIcon} />
@@ -404,14 +578,15 @@ export default function PublicIndexView({ onGoToKurumi, concursosLoginUrl }: Pub
                   <ArrowRight className={t.ctaButtonArrow} />
                 </a>
               </div>
-
             </div>
           </div>
         </section>
 
-        {/* ━━━━━━━━━━━━━━━━  FOOTER  ━━━━━━━━━━━━━━━━ */}
+        {/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━  FOOTER  ━━━━━━━━━━━━━━━━━━━━━━━━━━━ */}
         <footer className={t.footer}>
-          <p className={t.footerText}>Kurumí · Ferramentas para transformar planos em progresso</p>
+          <p className={t.footerText}>
+            Kurumí · Ferramentas para transformar planos em progresso
+          </p>
         </footer>
 
       </div>

@@ -14,19 +14,16 @@ export const publicIndexTokens = {
   heroBlobWhite:
     "pointer-events-none absolute right-1/4 top-1/4 h-[220px] w-[220px] rounded-full bg-white/55 blur-2xl",
   heroInner: "relative z-10 mx-auto max-w-[840px] text-center",
-
   heroBrand:
     "mx-auto mb-9 flex h-[76px] w-[76px] items-center justify-center rounded-[24px] bg-[#1d2c16] text-[#c6ff00] shadow-[0_24px_60px_rgba(29,44,22,0.32)]",
   heroBrandIcon: "h-9 w-9",
-  heroEyebrow:
-    "text-[11px] font-black uppercase tracking-[0.32em] text-[#68705e]",
+  heroEyebrow: "text-[11px] font-black uppercase tracking-[0.32em] text-[#68705e]",
   heroHeading:
     "mt-4 text-[54px] font-black leading-[0.95] tracking-[-0.055em] sm:text-[76px] lg:text-[92px]",
   heroHeadingAccent: "gradient-green",
   heroSubtitle:
     "mx-auto mt-6 max-w-[580px] text-[17px] leading-[1.82] text-[#687064] sm:text-[19px]",
   heroSubtitleStrong: "font-semibold text-[#40473c]",
-
   heroCtas: "mt-11 flex flex-col items-center gap-4 sm:flex-row sm:justify-center",
   heroCtaGreen:
     "cta-btn group flex items-center gap-3 rounded-[18px] bg-[#1d2c16] px-8 py-[15px] text-[15px] font-bold text-white shadow-[0_14px_36px_rgba(29,44,22,0.28)]",
@@ -35,79 +32,211 @@ export const publicIndexTokens = {
   heroCtaIconGreen: "h-5 w-5 text-[#c6ff00]",
   heroCtaIconPurple: "h-5 w-5 text-[#c6ff00]",
   heroCtaArrow: "h-4 w-4 transition-transform duration-200 group-hover:translate-x-1",
-
   heroBadges: "mt-11 flex flex-wrap items-center justify-center gap-2",
   heroBadgeGreen: "rounded-full bg-[#dfff78]/75 px-4 py-[7px] text-[11px] font-bold text-[#2a4010]",
   heroBadgePurple: "rounded-full bg-[#ddd2ff]/75 px-4 py-[7px] text-[11px] font-bold text-[#453274]",
-
   heroScrollCue:
     "bobble absolute bottom-9 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1.5 text-[#8a9185]",
   heroScrollLabel: "text-[10px] font-bold uppercase tracking-widest",
   heroScrollIcon: "h-5 w-5",
 
-  // ─── Products section ──────────────────────────────────────────────────────
-  productsSection: "px-5 py-28 sm:px-8",
-  productsInner: "mx-auto max-w-[1180px]",
-  productsHeader: "mx-auto max-w-[620px] text-center",
-  productsEyebrow: "text-[11px] font-black uppercase tracking-[0.28em] text-[#8a9185]",
-  productsHeadingBreak: "hidden sm:block",
-  productsHeading:
-    "mt-3 text-[40px] font-black leading-[1.03] tracking-[-0.04em] sm:text-[52px]",
-  productsSubtitle: "mt-5 text-[16px] leading-[1.8] text-[#687064]",
-  productsSubtitleStrong: "font-semibold text-[#40473c]",
-  productsGrid: "mt-16 grid gap-8 lg:grid-cols-2",
+  // ─── Stats band ────────────────────────────────────────────────────────────
+  statsSection: "border-y border-[#dde0d8] bg-white/60 px-5 py-8 sm:px-8",
+  statsInner:
+    "mx-auto flex max-w-[1180px] flex-wrap items-center justify-center gap-x-10 gap-y-6 sm:gap-x-14",
+  statItem: "flex flex-col items-center text-center",
+  statValue: "text-[32px] font-black leading-none tracking-[-0.05em] text-[#1d211b]",
+  statValueGreen: "gradient-green",
+  statValuePurple: "gradient-purple",
+  statLabel: "mt-1 text-[11px] font-semibold text-[#8a9185]",
+  statDivider: "hidden h-10 w-px bg-[#dde0d8] sm:block",
 
-  // ─── Kurumí card ──────────────────────────────────────────────────────────
-  kurumiCard:
-    "card-lift group w-full rounded-[34px] border border-[#d8ecaa] bg-gradient-to-br from-white to-[#f2fbda] p-9 text-left shadow-[0_26px_72px_rgba(42,52,35,0.10)] lg:p-11",
-  kurumiIconBox:
-    "flex h-16 w-16 items-center justify-center rounded-[22px] bg-[#dfff78] text-[#29400f] shadow-[0_8px_26px_rgba(198,255,0,0.32)]",
-  kurumiEyebrow:
-    "rounded-full border border-[#b8d46a]/40 bg-[#dfff78]/55 px-4 py-[7px] text-[10px] font-black uppercase tracking-[0.2em] text-[#3a5a1a]",
-  kurumiTitle: "gradient-green mt-7 text-[46px] font-black leading-none tracking-[-0.05em]",
-  kurumiDescription: "mt-3 text-[15px] leading-[1.78] text-[#4a5646]",
-  kurumiFeatureIcon:
-    "mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-[10px] bg-[#dfff78] text-[#29400f]",
-  kurumiFeatureLabel: "text-[13px] font-bold text-[#2a3d1e]",
-  kurumiIdealBox: "mt-9 rounded-[18px] bg-[#1d2c16]/[0.06] px-5 py-4",
-  kurumiIdealEyebrow: "text-[10px] font-black uppercase tracking-[0.22em] text-[#4a6a2a]",
-  kurumiIdealText: "mt-1.5 text-[13px] leading-6 text-[#4a5646]",
-  kurumiCtaBar:
-    "mt-7 flex items-center justify-between rounded-[18px] bg-[#1d2c16] px-6 py-[15px] text-white shadow-[0_14px_32px_rgba(29,44,22,0.26)] transition-all duration-300 group-hover:shadow-[0_20px_44px_rgba(29,44,22,0.38)]",
-  kurumiCtaLabel: "text-[14px] font-extrabold",
-  kurumiCardIcon: "h-8 w-8",
+  // ─── Shared section layout ─────────────────────────────────────────────────
+  sectionOuter: "px-5 py-24 sm:px-8",
+  sectionInner: "mx-auto max-w-[1180px]",
+  sectionEyebrowRow: "flex items-center gap-3",
+  sectionEyebrowIcon:
+    "flex h-8 w-8 items-center justify-center rounded-[10px]",
+  sectionEyebrowIconGreen: "bg-[#dfff78] text-[#29400f]",
+  sectionEyebrowIconPurple: "bg-[#ddd2ff] text-[#453274]",
+  sectionEyebrowText:
+    "text-[11px] font-black uppercase tracking-[0.28em]",
+  sectionEyebrowGreen: "text-[#3a5a1a]",
+  sectionEyebrowPurple: "text-[#4a3080]",
+  sectionHeading:
+    "mt-4 text-[40px] font-black leading-[1.03] tracking-[-0.045em] sm:text-[52px]",
+  sectionSubtitle: "mt-4 max-w-[560px] text-[16px] leading-[1.8] text-[#687064]",
 
-  // ─── Concursos card ───────────────────────────────────────────────────────
-  concursosCard:
-    "card-lift group block rounded-[34px] border border-[#dbd3f2] bg-gradient-to-br from-white to-[#f1eeff] p-9 shadow-[0_26px_72px_rgba(61,44,105,0.10)] lg:p-11",
-  concursosIconBox:
-    "flex h-16 w-16 items-center justify-center rounded-[22px] bg-[#ddd2ff] text-[#453274] shadow-[0_8px_26px_rgba(167,139,250,0.32)]",
-  concursosEyebrow:
-    "rounded-full border border-[#b4a0e8]/40 bg-[#ddd2ff]/55 px-4 py-[7px] text-[10px] font-black uppercase tracking-[0.2em] text-[#4a3080]",
-  concursosTitle:
-    "gradient-purple mt-7 text-[38px] font-black leading-none tracking-[-0.05em] sm:text-[42px]",
-  concursosDescription: "mt-3 text-[15px] leading-[1.78] text-[#47436a]",
-  concursosFeatureIcon:
-    "mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-[10px] bg-[#ddd2ff] text-[#453274]",
-  concursosFeatureLabel: "text-[13px] font-bold text-[#2a1e4a]",
-  concursosIdealBox: "mt-9 rounded-[18px] bg-[#3d2c69]/[0.06] px-5 py-4",
-  concursosIdealEyebrow: "text-[10px] font-black uppercase tracking-[0.22em] text-[#5a3fa0]",
-  concursosIdealText: "mt-1.5 text-[13px] leading-6 text-[#47436a]",
-  concursosCtaBar:
-    "mt-7 flex items-center justify-between rounded-[18px] bg-[#3d2c69] px-6 py-[15px] text-white shadow-[0_14px_32px_rgba(61,44,105,0.26)] transition-all duration-300 group-hover:shadow-[0_20px_44px_rgba(61,44,105,0.38)]",
-  concursosCtaLabel: "text-[14px] font-extrabold",
-  concursosCardIcon: "h-8 w-8",
+  // ─── Kurumí product section ────────────────────────────────────────────────
+  kurumiSectionBg: "rounded-[40px] bg-gradient-to-br from-[#f2fbda] to-[#f9fef2] p-8 sm:p-12 lg:p-16",
+  kurumiLayout: "mt-12 grid items-center gap-12 lg:grid-cols-[1fr_1fr] lg:gap-16",
+  kurumiFeatureList: "flex flex-col gap-5",
+  kurumiFeatureItem: "feature-row flex gap-4",
+  kurumiFeatureIconBox:
+    "mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-[13px] bg-[#dfff78] text-[#29400f]",
+  kurumiFeatureIcon: "h-5 w-5",
+  kurumiFeatureLabel: "text-[15px] font-bold text-[#2a3d1e]",
+  kurumiFeatureDesc: "mt-0.5 text-[13px] leading-[1.6] text-[#687064]",
+  kurumiCtaLink:
+    "cta-btn group mt-8 inline-flex items-center gap-3 rounded-[16px] bg-[#1d2c16] px-7 py-[13px] text-[14px] font-bold text-white shadow-[0_12px_32px_rgba(29,44,22,0.25)]",
+  kurumiCtaLinkIcon: "h-5 w-5 text-[#c6ff00]",
+  kurumiCtaLinkArrow: "h-4 w-4 transition-transform duration-200 group-hover:translate-x-1",
 
-  // ─── Shared card parts ────────────────────────────────────────────────────
-  cardHeaderRow: "flex items-start justify-between gap-3",
-  cardFeatureGrid: "mt-8 grid grid-cols-1 gap-[14px] sm:grid-cols-2",
-  cardFeatureRow: "feature-row flex gap-3",
-  cardFeatureIcon: "h-[15px] w-[15px]",
-  cardFeatureDesc: "mt-0.5 text-[12px] leading-5 text-[#687064]",
-  cardCtaArrow:
-    "h-5 w-5 transition-transform duration-200 group-hover:translate-x-1.5",
+  // ─── Concursos product section ─────────────────────────────────────────────
+  concursosSectionBg: "rounded-[40px] bg-gradient-to-br from-[#f1eeff] to-[#f8f5ff] p-8 sm:p-12 lg:p-16",
+  concursosLayout:
+    "mt-12 grid items-center gap-12 lg:grid-cols-[1fr_1fr] lg:gap-16",
+  concursosFeatureList: "flex flex-col gap-5",
+  concursosFeatureItem: "feature-row flex gap-4",
+  concursosFeatureIconBox:
+    "mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-[13px] bg-[#ddd2ff] text-[#453274]",
+  concursosFeatureIcon: "h-5 w-5",
+  concursosFeatureLabel: "text-[15px] font-bold text-[#2a1e4a]",
+  concursosFeatureDesc: "mt-0.5 text-[13px] leading-[1.6] text-[#687064]",
+  concursosCtaLink:
+    "cta-btn group mt-8 inline-flex items-center gap-3 rounded-[16px] bg-[#3d2c69] px-7 py-[13px] text-[14px] font-bold text-white shadow-[0_12px_32px_rgba(61,44,105,0.25)]",
+  concursosCtaLinkIcon: "h-5 w-5 text-[#a78bfa]",
+  concursosCtaLinkArrow: "h-4 w-4 transition-transform duration-200 group-hover:translate-x-1",
 
-  // ─── Dark section ─────────────────────────────────────────────────────────
+  // ─── "Como funciona" steps ─────────────────────────────────────────────────
+  stepsWrapper: "mt-10 grid gap-4 sm:grid-cols-3",
+  stepCard: "rounded-[20px] p-5",
+  stepCardGreen: "bg-white/70 border border-[#d8ecaa]",
+  stepCardPurple: "bg-white/70 border border-[#dbd3f2]",
+  stepNumber: "text-[32px] font-black leading-none tracking-[-0.05em]",
+  stepNumberGreen: "text-[#c6ff00]",
+  stepNumberPurple: "text-[#a78bfa]",
+  stepTitle: "mt-3 text-[14px] font-bold text-[#1d211b]",
+  stepDesc: "mt-1 text-[12px] leading-5 text-[#687064]",
+
+  // ─── Mockup containers ─────────────────────────────────────────────────────
+  kurumiMockupOuter:
+    "relative w-full max-w-[440px] mx-auto rounded-[28px] border border-[#d0e8a0] bg-gradient-to-br from-white to-[#f4fbdc] p-5 shadow-[0_32px_80px_rgba(29,44,22,0.16)]",
+  concursosMockupOuter:
+    "relative w-full max-w-[440px] mx-auto rounded-[28px] border border-[#d4caf0] bg-gradient-to-br from-white to-[#f1eeff] p-5 shadow-[0_32px_80px_rgba(61,44,105,0.16)]",
+  mockupTopBar: "mb-4 flex items-start justify-between",
+  mockupGreeting: "text-[9px] font-medium text-[#687064]",
+  mockupBalance: "text-[20px] font-black tracking-[-0.04em] text-[#1d211b]",
+  mockupBalanceLabel: "text-[9px] text-[#687064]",
+  mockupDot:
+    "h-7 w-7 rounded-full bg-[#dfff78] flex items-center justify-center",
+  mockupDotInner: "h-3 w-3 rounded-full bg-[#29400f]",
+  mockupGrid2: "mb-3 grid grid-cols-2 gap-2",
+  mockupChipGreen: "rounded-[12px] bg-[#dfff78]/60 p-3",
+  mockupChipNeutral: "rounded-[12px] bg-[#f4f5ef] p-3",
+  mockupChipLabel: "text-[9px] font-medium text-[#687064]",
+  mockupChipGreenLabel: "text-[9px] font-medium text-[#4a6a2a]",
+  mockupChipValue: "text-[16px] font-black text-[#1d211b]",
+  mockupProgressTrack: "mt-1 h-1 w-full rounded-full bg-[#e0e0e0]",
+  mockupProgressBarGreen: "h-1 rounded-full bg-[#c6ff00]",
+  mockupInnerCard: "mb-3 rounded-[16px] bg-[#f4f5ef] p-4",
+  mockupInnerCardPurple: "mb-3 rounded-[16px] bg-[#f1eeff]/80 p-4",
+  mockupInnerLabel: "mb-3 text-[10px] font-bold text-[#687064]",
+  mockupCatRow: "mb-2 last:mb-0",
+  mockupCatHeader: "mb-1 flex justify-between",
+  mockupCatName: "text-[10px] text-[#40473c]",
+  mockupCatValue: "text-[10px] font-medium text-[#40473c]",
+  mockupCatValuePurple: "text-[10px] font-bold text-[#7742c9]",
+  mockupCatTrack: "h-1.5 w-full rounded-full bg-[#e0e5d8]",
+  mockupCatTrackPurple: "h-1.5 w-full rounded-full bg-[#ded8ee]",
+  mockupCatBar: "h-1.5 rounded-full bg-[#9AC300]",
+  mockupCatBarPurple: "h-1.5 rounded-full bg-[#7742c9]",
+  mockupTaskRow:
+    "flex items-center justify-between rounded-[11px] px-3 py-2",
+  mockupTaskRowDone: "bg-[#dfff78]/40",
+  mockupTaskRowPending: "bg-[#f4f5ef]",
+  mockupTaskCheck:
+    "h-4 w-4 rounded-full border-2 flex items-center justify-center flex-shrink-0",
+  mockupTaskCheckDone: "border-[#9AC300] bg-[#9AC300]",
+  mockupTaskCheckPending: "border-[#c0c7b8]",
+  mockupTaskCheckIcon: "h-2.5 w-2.5 text-white",
+  mockupTaskLabel: "text-[10px] font-medium",
+  mockupTaskLabelDone: "line-through text-[#8a9185]",
+  mockupTaskLabelPending: "text-[#40473c]",
+  mockupTaskReward: "text-[9px] font-bold rounded-full px-2 py-0.5",
+  mockupTaskRewardDone: "bg-[#9AC300]/20 text-[#5C7F00]",
+  mockupTaskRewardPending: "bg-[#e0e5d8] text-[#687064]",
+  mockupTaskSpace: "space-y-1.5",
+
+  // concursos mockup specific
+  mockupJourneyBadge: "mb-1 flex items-center gap-2",
+  mockupJourneyIcon:
+    "h-6 w-6 rounded-[8px] bg-[#ddd2ff] flex items-center justify-center",
+  mockupJourneyIconInner: "h-3 w-3 rounded-[3px] bg-[#453274]",
+  mockupJourneyOrg: "text-[10px] font-bold text-[#453274]",
+  mockupJourneyTitle: "text-[20px] font-black tracking-[-0.04em] text-[#1d211b]",
+  mockupJourneyMeta: "text-[9px] text-[#687064]",
+  mockupCapsuleCard:
+    "mb-3 flex items-center gap-3 rounded-[14px] bg-[#3d2c69] p-3 text-white",
+  mockupCapsuleIcon:
+    "h-7 w-7 rounded-full bg-[#a78bfa]/30 flex items-center justify-center text-[13px] flex-shrink-0",
+  mockupCapsuleTitle: "text-[10px] font-bold",
+  mockupCapsuleSub: "text-[9px] text-white/60",
+  mockupNextCard:
+    "flex items-center justify-between rounded-[14px] bg-[#f4f5ef] px-3 py-2.5",
+  mockupNextTitle: "text-[10px] font-bold text-[#3d2c69]",
+  mockupNextSub: "text-[9px] text-[#687064]",
+  mockupNextArrow:
+    "h-7 w-7 rounded-full bg-[#ddd2ff] flex items-center justify-center flex-shrink-0",
+  mockupNextArrowIcon: "h-3.5 w-3.5 text-[#453274]",
+
+  // ─── Spotlight (unique features) ───────────────────────────────────────────
+  spotlightSection: "px-5 py-20 sm:px-8",
+  spotlightInner: "mx-auto max-w-[1180px]",
+  spotlightHeader: "mb-10 text-center",
+  spotlightEyebrow: "text-[11px] font-black uppercase tracking-[0.28em] text-[#8a9185]",
+  spotlightHeading:
+    "mt-3 text-[36px] font-black tracking-[-0.04em] sm:text-[44px]",
+  spotlightGrid: "grid gap-6 sm:grid-cols-2",
+  spotlightCardGreen:
+    "rounded-[32px] border border-[#d8ecaa] bg-gradient-to-br from-white to-[#f2fbda] p-8 lg:p-10",
+  spotlightCardPurple:
+    "rounded-[32px] border border-[#dbd3f2] bg-gradient-to-br from-white to-[#f1eeff] p-8 lg:p-10",
+  spotlightCardIconGreen:
+    "flex h-14 w-14 items-center justify-center rounded-[18px] bg-[#dfff78] text-[#29400f] shadow-[0_8px_24px_rgba(198,255,0,0.3)]",
+  spotlightCardIconPurple:
+    "flex h-14 w-14 items-center justify-center rounded-[18px] bg-[#ddd2ff] text-[#453274] shadow-[0_8px_24px_rgba(167,139,250,0.3)]",
+  spotlightCardIcon: "h-7 w-7",
+  spotlightCardTag:
+    "mt-4 inline-block rounded-full px-3 py-1 text-[10px] font-black uppercase tracking-[0.18em]",
+  spotlightCardTagGreen: "bg-[#dfff78]/60 text-[#3a5a1a]",
+  spotlightCardTagPurple: "bg-[#ddd2ff]/60 text-[#4a3080]",
+  spotlightCardTitle:
+    "mt-3 text-[24px] font-black tracking-[-0.04em]",
+  spotlightCardTitleGreen: "gradient-green",
+  spotlightCardTitlePurple: "gradient-purple",
+  spotlightCardDesc: "mt-3 text-[14px] leading-[1.75] text-[#687064]",
+  spotlightList: "mt-6 space-y-2.5",
+  spotlightListItem: "flex items-start gap-3",
+  spotlightListDotGreen:
+    "mt-1.5 h-2 w-2 shrink-0 rounded-full bg-[#9AC300]",
+  spotlightListDotPurple:
+    "mt-1.5 h-2 w-2 shrink-0 rounded-full bg-[#7742c9]",
+  spotlightListText: "text-[13px] leading-[1.65] text-[#40473c]",
+
+  // ─── Testimonials ──────────────────────────────────────────────────────────
+  testimonialsSection: "px-5 py-20 sm:px-8",
+  testimonialsInner: "mx-auto max-w-[1180px]",
+  testimonialsHeader: "mb-10 text-center",
+  testimonialsEyebrow: "text-[11px] font-black uppercase tracking-[0.28em] text-[#8a9185]",
+  testimonialsHeading:
+    "mt-3 text-[36px] font-black tracking-[-0.04em] sm:text-[44px]",
+  testimonialsGrid: "grid gap-5 sm:grid-cols-3",
+  testimonialCard:
+    "flex flex-col justify-between rounded-[24px] border border-[#dde0d8] bg-white p-7 shadow-[0_8px_30px_rgba(29,44,22,0.07)]",
+  testimonialQuote: "text-[14px] leading-7 text-[#40473c]",
+  testimonialFooter: "mt-6 flex items-center gap-3",
+  testimonialAvatar:
+    "flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-[14px] font-black text-white",
+  testimonialAvatarGreen: "bg-[#4a7c2f]",
+  testimonialAvatarPurple: "bg-[#5a3fa0]",
+  testimonialAvatarNeutral: "bg-[#3d5a3a]",
+  testimonialName: "text-[13px] font-bold text-[#1d211b]",
+  testimonialMeta: "text-[11px] text-[#8a9185]",
+  testimonialStars: "mb-4 flex gap-0.5",
+  testimonialStar: "h-3.5 w-3.5 text-[#f59e0b] fill-[#f59e0b]",
+
+  // ─── Dark panel ────────────────────────────────────────────────────────────
   darkSection: "px-5 py-8 sm:px-8",
   darkInner: "mx-auto max-w-[1180px]",
   darkPanel:
@@ -124,7 +253,6 @@ export const publicIndexTokens = {
     "mt-1 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#c6ff00] text-[#1d2c16]",
   darkListCheckIcon: "h-3 w-3",
   darkListText: "text-[14px] leading-6 text-white/72",
-
   darkStatsGrid: "grid grid-cols-2 content-start gap-4",
   darkStatCard: "rounded-[24px] border p-7",
   darkStatCardGreen: "bg-[#c6ff00]/10 border-[#c6ff00]/18",
