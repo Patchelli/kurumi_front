@@ -26,7 +26,7 @@ import {
 } from "lucide-react";
 import { usePublicIndexController } from "./index.controller";
 import { publicIndexTokens as t } from "./index.tokens";
-import { ConcursosMockup, KurumiMockup, StepCard, TestimonialCard } from "./index.widgets";
+import { ConcursosMockup, KurumiMockup, StepCard } from "./index.widgets";
 
 type PublicIndexViewProps = ReturnType<typeof usePublicIndexController>;
 
@@ -118,30 +118,6 @@ const darkStats = [
   { value: "∞", label: "Possibilidades de crescimento", card: t.darkStatCardWhite, val: t.darkStatValueWhite },
 ] as const;
 
-const testimonials = [
-  {
-    quote: "Finalmente entendi para onde ia meu dinheiro. As metas visuais e as recompensas por tarefas me mantêm motivada todo dia — é o único app que continuo usando depois de um mês.",
-    name: "Ana Beatriz M.",
-    meta: "Usuária do Kurumí · São Paulo",
-    initials: "AB",
-    avatarVariant: "green" as const,
-  },
-  {
-    quote: "A jornada por edital do Concursos mudou minha forma de estudar. Cada matéria com progresso visual, tudo estruturado. Passei no meu primeiro concurso federal usando a plataforma.",
-    name: "Carlos Mendes",
-    meta: "Analista no Banco do Brasil",
-    initials: "CM",
-    avatarVariant: "purple" as const,
-  },
-  {
-    quote: "Os flashcards integrados nas matérias do edital mudaram tudo. Antes eu perdia tempo alternando entre apps. Agora estudo, crio flashcard e já reviso — tudo no mesmo lugar, sem dispersão.",
-    name: "Fernanda Lima",
-    meta: "Técnica do INSS · Kurumí Concursos",
-    initials: "FL",
-    avatarVariant: "neutral" as const,
-  },
-] as const;
-
 // ─── View ─────────────────────────────────────────────────────────────────────
 
 export default function PublicIndexView({ onGoToKurumi, concursosLoginUrl }: PublicIndexViewProps) {
@@ -150,7 +126,7 @@ export default function PublicIndexView({ onGoToKurumi, concursosLoginUrl }: Pub
   const kurumiReveal     = useReveal();
   const concursosReveal  = useReveal();
   const spotlightReveal  = useReveal();
-  const testimonialsReveal = useReveal();
+  const forYouReveal = useReveal();
   const darkReveal       = useReveal();
   const ctaReveal        = useReveal();
 
@@ -490,26 +466,65 @@ export default function PublicIndexView({ onGoToKurumi, concursosLoginUrl }: Pub
           </div>
         </section>
 
-        {/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━  TESTIMONIALS  ━━━━━━━━━━━━━━━━━━━━━━━━━━━ */}
-        <section ref={testimonialsReveal.ref} className={t.testimonialsSection}>
-          <div className={t.testimonialsInner}>
-            <div className={t.testimonialsHeader} style={fadeUp(testimonialsReveal.visible, 0)}>
-              <p className={t.testimonialsEyebrow}>Quem já usa</p>
-              <h2 className={t.testimonialsHeading}>Resultados reais, de pessoas reais</h2>
+        {/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━  FOR YOU  ━━━━━━━━━━━━━━━━━━━━━━━━━━━ */}
+        <section ref={forYouReveal.ref} className={t.forYouSection}>
+          <div className={t.forYouInner}>
+
+            <div className={t.forYouHeader} style={fadeUp(forYouReveal.visible, 0)}>
+              <p className={t.forYouEyebrow}>Você se reconhece aqui?</p>
+              <h2 className={t.forYouHeading}>
+                Feito para quem quer<br className="hidden sm:block" /> resultado de verdade
+              </h2>
             </div>
 
-            <div className={t.testimonialsGrid}>
-              {testimonials.map(({ quote, name, meta, initials, avatarVariant }, i) => (
-                <div key={name} style={fadeUp(testimonialsReveal.visible, 80 + i * 80)}>
-                  <TestimonialCard
-                    quote={quote}
-                    name={name}
-                    meta={meta}
-                    initials={initials}
-                    avatarVariant={avatarVariant}
-                  />
+            <div className={t.forYouGrid}>
+
+              {/* Kurumí persona */}
+              <div style={fadeUp(forYouReveal.visible, 100)}>
+                <div className={t.forYouCardGreen}>
+                  <p className={t.forYouQuoteGreen}>
+                    "Ganho razoavelmente bem, mas nunca sei para onde o dinheiro foi.
+                    Começo metas com energia, mas perco o ritmo em uma semana.
+                    Tenho objetivos — de viagem, de reserva, de qualidade de vida —
+                    mas eles ficam na cabeça e não viram plano. Quero organização
+                    sem precisar de cinco apps diferentes para isso."
+                  </p>
+                  <div className={t.forYouDividerGreen} />
+                  <div className={t.forYouCtaRowGreen}>
+                    <p className={t.forYouCtaLabelGreen}>
+                      O Kurumí foi feito para você.
+                    </p>
+                    <button type="button" onClick={onGoToKurumi} className={t.forYouCtaButtonGreen}>
+                      Começar
+                      <ArrowRight className={t.forYouCtaArrow} />
+                    </button>
+                  </div>
                 </div>
-              ))}
+              </div>
+
+              {/* Concursos persona */}
+              <div style={fadeUp(forYouReveal.visible, 200)}>
+                <div className={t.forYouCardPurple}>
+                  <p className={t.forYouQuotePurple}>
+                    "Estudo horas por dia, mas saio da sessão sem saber se aprendi
+                    de verdade. Tenho planilha, caderno, flashcard em um app, planner
+                    em outro — e nenhum deles conversa entre si. Na semana da prova
+                    não sei o que revisar. Preciso de método, não de mais uma
+                    ferramenta para aprender a usar."
+                  </p>
+                  <div className={t.forYouDividerPurple} />
+                  <div className={t.forYouCtaRowPurple}>
+                    <p className={t.forYouCtaLabelPurple}>
+                      O Kurumí Concursos foi feito para você.
+                    </p>
+                    <a href={concursosLoginUrl} className={t.forYouCtaButtonPurple}>
+                      Começar
+                      <ArrowRight className={t.forYouCtaArrow} />
+                    </a>
+                  </div>
+                </div>
+              </div>
+
             </div>
           </div>
         </section>

@@ -214,27 +214,40 @@ export const publicIndexTokens = {
     "mt-1.5 h-2 w-2 shrink-0 rounded-full bg-[#7742c9]",
   spotlightListText: "text-[13px] leading-[1.65] text-[#40473c]",
 
-  // ─── Testimonials ──────────────────────────────────────────────────────────
-  testimonialsSection: "px-4 py-12 sm:px-8 sm:py-20",
-  testimonialsInner: "mx-auto max-w-[1180px]",
-  testimonialsHeader: "mb-10 text-center",
-  testimonialsEyebrow: "text-[11px] font-black uppercase tracking-[0.28em] text-[#8a9185]",
-  testimonialsHeading:
-    "mt-3 text-[36px] font-black tracking-[-0.04em] sm:text-[44px]",
-  testimonialsGrid: "grid gap-4 sm:grid-cols-3",
-  testimonialCard:
-    "flex flex-col justify-between rounded-[24px] border border-[#dde0d8] bg-white p-7 shadow-[0_8px_30px_rgba(29,44,22,0.07)]",
-  testimonialQuote: "text-[14px] leading-7 text-[#40473c]",
-  testimonialFooter: "mt-6 flex items-center gap-3",
-  testimonialAvatar:
-    "flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-[14px] font-black text-white",
-  testimonialAvatarGreen: "bg-[#4a7c2f]",
-  testimonialAvatarPurple: "bg-[#5a3fa0]",
-  testimonialAvatarNeutral: "bg-[#3d5a3a]",
-  testimonialName: "text-[13px] font-bold text-[#1d211b]",
-  testimonialMeta: "text-[11px] text-[#8a9185]",
-  testimonialStars: "mb-4 flex gap-0.5",
-  testimonialStar: "h-3.5 w-3.5 text-[#f59e0b] fill-[#f59e0b]",
+  // ─── For you section ──────────────────────────────────────────────────────
+  forYouSection: "px-4 py-12 sm:px-8 sm:py-20",
+  forYouInner: "mx-auto max-w-[1180px]",
+  forYouHeader: "mb-12 text-center",
+  forYouEyebrow: "text-[11px] font-black uppercase tracking-[0.28em] text-[#8a9185]",
+  forYouHeading:
+    "mt-3 text-[32px] font-black leading-[1.05] tracking-[-0.04em] sm:text-[44px]",
+  forYouGrid: "grid gap-6 lg:grid-cols-2",
+
+  forYouCardGreen:
+    "flex flex-col rounded-[28px] border border-[#d8ecaa] bg-gradient-to-br from-white to-[#f4fbdc] p-8 lg:p-10",
+  forYouCardPurple:
+    "flex flex-col rounded-[28px] border border-[#dbd3f2] bg-gradient-to-br from-white to-[#f1eeff] p-8 lg:p-10",
+
+  forYouQuoteGreen:
+    "text-[17px] font-medium leading-[1.75] tracking-[-0.01em] text-[#2a3d1e] sm:text-[18px]",
+  forYouQuotePurple:
+    "text-[17px] font-medium leading-[1.75] tracking-[-0.01em] text-[#2a1e4a] sm:text-[18px]",
+
+  forYouDividerGreen: "my-7 h-px bg-[#c8e88a]",
+  forYouDividerPurple: "my-7 h-px bg-[#c4b4f0]",
+
+  forYouCtaRowGreen: "flex items-center justify-between",
+  forYouCtaRowPurple: "flex items-center justify-between",
+  forYouCtaLabelGreen:
+    "text-[14px] font-black tracking-[-0.01em] text-[#29400f]",
+  forYouCtaLabelPurple:
+    "text-[14px] font-black tracking-[-0.01em] text-[#3d2c69]",
+  forYouCtaButtonGreen:
+    "cta-btn group flex items-center gap-2 rounded-[14px] bg-[#1d2c16] px-5 py-3 text-[13px] font-bold text-white",
+  forYouCtaButtonPurple:
+    "cta-btn group flex items-center gap-2 rounded-[14px] bg-[#3d2c69] px-5 py-3 text-[13px] font-bold text-white",
+  forYouCtaArrow:
+    "h-4 w-4 transition-transform duration-200 group-hover:translate-x-1",
 
   // ─── Dark panel ────────────────────────────────────────────────────────────
   darkSection: "px-4 py-8 sm:px-8",
