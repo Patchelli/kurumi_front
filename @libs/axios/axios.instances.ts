@@ -26,28 +26,22 @@ const instances: IAxiosInstances = {
       'Content-Type': 'application/json',
       Authorization: `Bearer ${session}`,
     })
-    .haveCredentials()
     .toDomain()
     .initInstance(),
   privateFile: AxiosBuilder.build()
     .withUrl(baseUrl)
     .withHeaders({
       "Content-Type": "multipart/form-data",
-      "Access-Control-Allow-Origin": "*",
       Authorization: `Bearer ${session}`,
     })
-    .haveCredentials()
     .toDomain()
     .initInstance(),
   privateGateway: AxiosBuilder.build()
     .withUrl(baseUrlGateway)
     .withHeaders({
       "Content-Type": "application/json",
-      "Access-Control-Allow-Origin": "*",
-      "Access-Control-Allow-Methods": "GET, POST, OPTIONS, PUT, PATCH, DELETE",
       Authorization: `Bearer ${session}`,
     })
-    .haveCredentials()
     .toDomain()
     .initInstance(),
 };
