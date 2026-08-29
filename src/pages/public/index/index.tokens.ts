@@ -260,9 +260,9 @@ export const publicIndexTokens = {
   communitySubLabel: "mt-0.5 text-[11px] leading-4 text-[#8a9185]",
 
   communityCtaGreen:
-    "cta-btn group mt-8 inline-flex items-center gap-2 rounded-[14px] bg-[#1d2c16] px-6 py-3 text-[13px] font-bold text-white",
+    "cta-btn group mt-auto pt-8 inline-flex items-center gap-2 rounded-[14px] bg-[#1d2c16] px-6 py-3 text-[13px] font-bold text-white",
   communityCtaPurple:
-    "cta-btn group mt-8 inline-flex items-center gap-2 rounded-[14px] bg-[#3d2c69] px-6 py-3 text-[13px] font-bold text-white",
+    "cta-btn group mt-auto pt-8 inline-flex items-center gap-2 rounded-[14px] bg-[#3d2c69] px-6 py-3 text-[13px] font-bold text-white",
   communityCtaIcon: "h-4 w-4",
   communityCtaIconGreen: "text-[#c6ff00]",
   communityCtaIconPurple: "text-[#a78bfa]",
