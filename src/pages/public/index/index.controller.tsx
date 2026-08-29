@@ -1,18 +1,12 @@
 import { useNavigate } from "react-router-dom";
 
+const CONCURSOS_LOGIN_URL = "https://concursos.okurumi.com.br/entrar";
+
 export const usePublicIndexController = () => {
   const navigate = useNavigate();
 
-  const onGoToLogin = () => {
-    navigate("/login");
-  };
-
-  const onGoToRegister = () => {
-    navigate("/register");
-  };
-
   return {
-    onGoToLogin,
-    onGoToRegister,
+    onGoToKurumi: () => navigate("/login"),
+    concursosLoginUrl: CONCURSOS_LOGIN_URL,
   };
 };
