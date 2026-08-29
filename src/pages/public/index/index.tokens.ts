@@ -187,11 +187,12 @@ export const publicIndexTokens = {
   spotlightEyebrow: "text-[11px] font-black uppercase tracking-[0.28em] text-[#8a9185]",
   spotlightHeading:
     "mt-3 text-[36px] font-black tracking-[-0.04em] sm:text-[44px]",
-  spotlightGrid: "grid gap-6 sm:grid-cols-2",
+  spotlightGrid: "grid items-stretch gap-6 sm:grid-cols-2",
+  spotlightRevealWrapper: "h-full",
   spotlightCardGreen:
-    "rounded-[32px] border border-[#d8ecaa] bg-gradient-to-br from-white to-[#f2fbda] p-8 lg:p-10",
+    "flex h-full flex-col rounded-[32px] border border-[#d8ecaa] bg-gradient-to-br from-white to-[#f2fbda] p-8 lg:p-10",
   spotlightCardPurple:
-    "rounded-[32px] border border-[#dbd3f2] bg-gradient-to-br from-white to-[#f1eeff] p-8 lg:p-10",
+    "flex h-full flex-col rounded-[32px] border border-[#dbd3f2] bg-gradient-to-br from-white to-[#f1eeff] p-8 lg:p-10",
   spotlightCardIconGreen:
     "flex h-14 w-14 items-center justify-center rounded-[18px] bg-[#dfff78] text-[#29400f] shadow-[0_8px_24px_rgba(198,255,0,0.3)]",
   spotlightCardIconPurple:
@@ -221,12 +222,13 @@ export const publicIndexTokens = {
   communityEyebrow: "text-[11px] font-black uppercase tracking-[0.28em] text-[#8a9185]",
   communityHeading:
     "mt-3 text-[32px] font-black leading-[1.05] tracking-[-0.04em] sm:text-[44px]",
-  communityGrid: "grid gap-6 lg:grid-cols-2",
+  communityGrid: "grid items-stretch gap-6 lg:grid-cols-2",
+  communityRevealWrapper: "h-full",
 
   communityCardGreen:
-    "flex flex-col rounded-[28px] border border-[#d8ecaa] bg-gradient-to-br from-white to-[#f2fbda] p-8 lg:p-10",
+    "flex h-full flex-col rounded-[28px] border border-[#d8ecaa] bg-gradient-to-br from-white to-[#f2fbda] p-8 lg:p-10",
   communityCardPurple:
-    "flex flex-col rounded-[28px] border border-[#dbd3f2] bg-gradient-to-br from-white to-[#f1eeff] p-8 lg:p-10",
+    "flex h-full flex-col rounded-[28px] border border-[#dbd3f2] bg-gradient-to-br from-white to-[#f1eeff] p-8 lg:p-10",
 
   communityCardHeader: "flex items-center gap-3 mb-6",
   communityCardIconGreen:

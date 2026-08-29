@@ -467,7 +467,7 @@ export default function PublicIndexView({ onGoToKurumi, concursosLoginUrl }: Pub
             <div className={t.spotlightGrid}>
 
               {/* Kurumí posicionamento */}
-              <div style={fadeUp(spotlightReveal.visible, 100)}>
+              <div className={t.spotlightRevealWrapper} style={fadeUp(spotlightReveal.visible, 100)}>
                 <div className={t.spotlightCardGreen}>
                   <div className={t.spotlightCardIconGreen}>
                     <Leaf className={t.spotlightCardIcon} />
@@ -500,7 +500,7 @@ export default function PublicIndexView({ onGoToKurumi, concursosLoginUrl }: Pub
               </div>
 
               {/* Concursos posicionamento */}
-              <div style={fadeUp(spotlightReveal.visible, 200)}>
+              <div className={t.spotlightRevealWrapper} style={fadeUp(spotlightReveal.visible, 200)}>
                 <div className={t.spotlightCardPurple}>
                   <div className={t.spotlightCardIconPurple}>
                     <GraduationCap className={t.spotlightCardIcon} />
@@ -551,7 +551,7 @@ export default function PublicIndexView({ onGoToKurumi, concursosLoginUrl }: Pub
             <div className={t.communityGrid}>
 
               {/* Kurumí numbers */}
-              <div style={fadeUp(forYouReveal.visible, 100)}>
+              <div className={t.communityRevealWrapper} style={fadeUp(forYouReveal.visible, 100)}>
                 <div className={t.communityCardGreen}>
                   <div className={t.communityCardHeader}>
                     <div className={t.communityCardIconGreen}>
@@ -593,7 +593,7 @@ export default function PublicIndexView({ onGoToKurumi, concursosLoginUrl }: Pub
               </div>
 
               {/* Concursos numbers */}
-              <div style={fadeUp(forYouReveal.visible, 200)}>
+              <div className={t.communityRevealWrapper} style={fadeUp(forYouReveal.visible, 200)}>
                 <div className={t.communityCardPurple}>
                   <div className={t.communityCardHeader}>
                     <div className={t.communityCardIconPurple}>
