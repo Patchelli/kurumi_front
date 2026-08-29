@@ -214,39 +214,57 @@ export const publicIndexTokens = {
     "mt-1.5 h-2 w-2 shrink-0 rounded-full bg-[#7742c9]",
   spotlightListText: "text-[13px] leading-[1.65] text-[#40473c]",
 
-  // ─── For you section ──────────────────────────────────────────────────────
-  forYouSection: "px-4 py-12 sm:px-8 sm:py-20",
-  forYouInner: "mx-auto max-w-[1180px]",
-  forYouHeader: "mb-12 text-center",
-  forYouEyebrow: "text-[11px] font-black uppercase tracking-[0.28em] text-[#8a9185]",
-  forYouHeading:
+  // ─── Community / numbers section ──────────────────────────────────────────
+  communitySection: "px-4 py-12 sm:px-8 sm:py-20",
+  communityInner: "mx-auto max-w-[1180px]",
+  communityHeader: "mb-12 text-center",
+  communityEyebrow: "text-[11px] font-black uppercase tracking-[0.28em] text-[#8a9185]",
+  communityHeading:
     "mt-3 text-[32px] font-black leading-[1.05] tracking-[-0.04em] sm:text-[44px]",
-  forYouGrid: "grid gap-6 lg:grid-cols-2",
+  communityGrid: "grid gap-6 lg:grid-cols-2",
 
-  forYouCardGreen:
-    "flex flex-col rounded-[28px] border border-[#d8ecaa] bg-gradient-to-br from-white to-[#f4fbdc] p-8 lg:p-10",
-  forYouCardPurple:
+  communityCardGreen:
+    "flex flex-col rounded-[28px] border border-[#d8ecaa] bg-gradient-to-br from-white to-[#f2fbda] p-8 lg:p-10",
+  communityCardPurple:
     "flex flex-col rounded-[28px] border border-[#dbd3f2] bg-gradient-to-br from-white to-[#f1eeff] p-8 lg:p-10",
 
-  forYouQuoteGreen:
-    "text-[17px] font-medium leading-[1.75] tracking-[-0.01em] text-[#2a3d1e] sm:text-[18px]",
-  forYouQuotePurple:
-    "text-[17px] font-medium leading-[1.75] tracking-[-0.01em] text-[#2a1e4a] sm:text-[18px]",
+  communityCardHeader: "flex items-center gap-3 mb-6",
+  communityCardIconGreen:
+    "flex h-10 w-10 items-center justify-center rounded-[13px] bg-[#dfff78] text-[#29400f]",
+  communityCardIconPurple:
+    "flex h-10 w-10 items-center justify-center rounded-[13px] bg-[#ddd2ff] text-[#453274]",
+  communityCardIconSize: "h-5 w-5",
+  communityCardProduct: "text-[13px] font-black uppercase tracking-[0.18em]",
+  communityCardProductGreen: "text-[#3a5a1a]",
+  communityCardProductPurple: "text-[#4a3080]",
 
-  forYouDividerGreen: "my-7 h-px bg-[#c8e88a]",
-  forYouDividerPurple: "my-7 h-px bg-[#c4b4f0]",
+  communityBigNumber:
+    "text-[72px] font-black leading-none tracking-[-0.06em] sm:text-[88px]",
+  communityBigNumberGreen: "gradient-green",
+  communityBigNumberPurple: "gradient-purple",
+  communityBigLabel:
+    "mt-3 text-[16px] font-medium leading-[1.6] text-[#4a5646]",
+  communityBigLabelPurple:
+    "mt-3 text-[16px] font-medium leading-[1.6] text-[#47436a]",
 
-  forYouCtaRowGreen: "flex items-center justify-between",
-  forYouCtaRowPurple: "flex items-center justify-between",
-  forYouCtaLabelGreen:
-    "text-[14px] font-black tracking-[-0.01em] text-[#29400f]",
-  forYouCtaLabelPurple:
-    "text-[14px] font-black tracking-[-0.01em] text-[#3d2c69]",
-  forYouCtaButtonGreen:
-    "cta-btn group flex items-center gap-2 rounded-[14px] bg-[#1d2c16] px-5 py-3 text-[13px] font-bold text-white",
-  forYouCtaButtonPurple:
-    "cta-btn group flex items-center gap-2 rounded-[14px] bg-[#3d2c69] px-5 py-3 text-[13px] font-bold text-white",
-  forYouCtaArrow:
+  communityDividerGreen: "my-7 h-px bg-[#c8e88a]",
+  communityDividerPurple: "my-7 h-px bg-[#c4b4f0]",
+
+  communitySubgrid: "grid grid-cols-3 gap-3",
+  communitySubItem: "flex flex-col",
+  communitySubValue: "text-[20px] font-black tracking-[-0.04em]",
+  communitySubValueGreen: "text-[#3a5a1a]",
+  communitySubValuePurple: "text-[#4a3080]",
+  communitySubLabel: "mt-0.5 text-[11px] leading-4 text-[#8a9185]",
+
+  communityCtaGreen:
+    "cta-btn group mt-8 inline-flex items-center gap-2 rounded-[14px] bg-[#1d2c16] px-6 py-3 text-[13px] font-bold text-white",
+  communityCtaPurple:
+    "cta-btn group mt-8 inline-flex items-center gap-2 rounded-[14px] bg-[#3d2c69] px-6 py-3 text-[13px] font-bold text-white",
+  communityCtaIcon: "h-4 w-4",
+  communityCtaIconGreen: "text-[#c6ff00]",
+  communityCtaIconPurple: "text-[#a78bfa]",
+  communityCtaArrow:
     "h-4 w-4 transition-transform duration-200 group-hover:translate-x-1",
 
   // ─── Dark panel ────────────────────────────────────────────────────────────

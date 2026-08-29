@@ -66,56 +66,128 @@ const heroBadges = [
 ] as const;
 
 const stats = [
-  { value: "6+", label: "módulos integrados", accent: "green" },
-  { value: "2", label: "plataformas especializadas", accent: "purple" },
+  { value: "2", label: "plataformas, um ecossistema", accent: "green" },
+  { value: "6+", label: "módulos que conversam entre si", accent: "purple" },
   { value: "3", label: "idiomas disponíveis", accent: "green" },
-  { value: "100%", label: "focado na sua evolução", accent: null },
-  { value: "∞", label: "possibilidades de crescimento", accent: null },
+  { value: "0", label: "planilhas paralelas necessárias", accent: null },
+  { value: "∞", label: "desculpas para não começar", accent: null },
 ] as const;
 
 const kurumiFeatures = [
-  { icon: ListTodo, label: "Tarefas com recompensa real", desc: "Cada tarefa concluída gera recompensa em dinheiro ou tempo de lazer — você define o que faz mais sentido para o seu dia." },
-  { icon: Coins, label: "Controle financeiro completo", desc: "Registre receitas, despesas e categorize gastos automaticamente. Dashboards em tempo real para decisões mais inteligentes." },
-  { icon: Target, label: "Metas em dinheiro e em tempo", desc: "Crie metas financeiras ou de lazer — em reais ou em minutos. Acumule tempo livre como recompensa e use quando quiser." },
-  { icon: Calendar, label: "Calendário integrado", desc: "Todos os seus compromissos e eventos em um calendário unificado com sua rotina de tarefas e metas." },
-  { icon: PawPrint, label: "Resgate da fauna brasileira", desc: "Sua evolução salva animais reais. A gamificação do Kurumí conecta seu progresso ao resgate de espécies da fauna brasileira — algumas em risco de extinção." },
-  { icon: TrendingUp, label: "Insights personalizados", desc: "A plataforma analisa seus padrões e entrega alertas e sugestões no momento certo, não de forma genérica." },
+  {
+    icon: ListTodo,
+    label: "Tarefas que você ganha por fazer",
+    desc: "Defina o valor de cada tarefa em dinheiro ou tempo de lazer. Quando concluir, o saldo é seu — sem truque, sem ponto fictício.",
+  },
+  {
+    icon: Coins,
+    label: "Finanças sem planilha",
+    desc: "Registre, categorize e visualize para onde seu dinheiro vai. Sem Excel, sem app separado, sem copiar e colar entre telas.",
+  },
+  {
+    icon: Target,
+    label: "Metas que saem do papel",
+    desc: "Crie uma meta de viagem, reserva ou lazer — em reais ou em minutos de tempo livre. A plataforma acompanha e te mostra quando você chega lá.",
+  },
+  {
+    icon: Calendar,
+    label: "Sua agenda no mesmo lugar",
+    desc: "Eventos e compromissos integrados com suas tarefas. Você vê o dia inteiro de uma vez — não uma parte isolada da sua rotina.",
+  },
+  {
+    icon: PawPrint,
+    label: "Hábito com propósito real",
+    desc: "Cada progresso seu contribui para o resgate de animais da fauna brasileira — incluindo espécies ameaçadas de extinção. Não é slogan, é parte da plataforma.",
+  },
+  {
+    icon: TrendingUp,
+    label: "Alertas que valem a pena ler",
+    desc: "Sem spam de notificação genérica. Os insights são gerados a partir dos seus próprios dados — e aparecem quando fazem diferença.",
+  },
 ] as const;
 
 const kurumiSteps = [
-  { number: "01", title: "Configure em minutos", desc: "Crie tarefas, registre finanças e defina metas em dinheiro ou tempo de lazer. Zero complexidade desde o primeiro acesso." },
-  { number: "02", title: "Acompanhe em tempo real", desc: "Dashboards atualizados instantaneamente mostram seu saldo, progresso e quais animais sua jornada já ajudou a resgatar." },
-  { number: "03", title: "Colha recompensas reais", desc: "Complete tarefas e acumule dinheiro ou tempo livre — e veja sua evolução proteger espécies da fauna brasileira em extinção." },
+  {
+    number: "01",
+    title: "Você cadastra o que importa",
+    desc: "Tarefas do seu dia, receitas, despesas e metas. Cinco minutos e você já tem uma visão real da sua vida — não uma promessa de organização.",
+  },
+  {
+    number: "02",
+    title: "O app acompanha por você",
+    desc: "Dashboard em tempo real mostra saldo acumulado, progresso nas metas e para onde o dinheiro foi. Sem você precisar perguntar.",
+  },
+  {
+    number: "03",
+    title: "Você colhe o que plantou",
+    desc: "Recompensas em dinheiro ou tempo de lazer, metas batidas, animais resgatados. Resultado real — não pontuação que não leva a nada.",
+  },
 ] as const;
 
 const concursosFeatures = [
-  { icon: MapPin, label: "Jornadas por edital", desc: "Cada concurso vira uma jornada estruturada — cargo, banca e todas as matérias hierarquizadas para você saber exatamente o que estudar." },
-  { icon: Brain, label: "Plano de estudos estruturado", desc: "Monte um cronograma baseado no edital e no seu tempo disponível. Estude com método e cadência, não no improviso de última hora." },
-  { icon: Layers, label: "Flashcards integrados", desc: "Crie e revise flashcards diretamente dentro da jornada, por matéria e tópico. Fixação ativa sem sair da plataforma." },
-  { icon: RotateCcw, label: "Revisão espaçada", desc: "Sistema de revisão que garante que você não esqueça o que aprendeu — os conteúdos certos voltam na frequência ideal para fixar." },
-  { icon: BookOpen, label: "Conteúdo organizado por área", desc: "Estrutura completa de áreas → tópicos → subtópicos. Navegue pelo edital inteiro e marque o que já domina." },
-  { icon: Zap, label: "Interface simples, resultado real", desc: "Feita para quem precisa de foco, não de distração. Tudo o que você precisa está a um clique — sem menus escondidos, sem complexidade." },
+  {
+    icon: MapPin,
+    label: "Cada concurso, uma jornada",
+    desc: "Cadastre o edital, o cargo e a banca. A estrutura de matérias aparece organizada automaticamente — você só precisa começar a estudar.",
+  },
+  {
+    icon: Brain,
+    label: "Um plano que você consegue seguir",
+    desc: "Cronograma baseado no edital e no tempo que você realmente tem. Realista — não o plano ideal que ninguém segue na prática.",
+  },
+  {
+    icon: Layers,
+    label: "Flashcards onde o conteúdo está",
+    desc: "Crie flashcards dentro de cada tópico do edital, enquanto estuda. Não tem app separado — está tudo no mesmo lugar, integrado.",
+  },
+  {
+    icon: RotateCcw,
+    label: "Revisão que não depende de você lembrar",
+    desc: "O sistema decide quando revisar cada conteúdo, baseado no seu desempenho. Você estuda; ele garante que não vai esquecer.",
+  },
+  {
+    icon: BookOpen,
+    label: "Você sabe exatamente onde está",
+    desc: "Progresso por área, matéria e tópico. Antes da prova, você vê claramente o que domina e onde ainda há lacuna — sem achismo.",
+  },
+  {
+    icon: Zap,
+    label: "Simples de usar desde o primeiro acesso",
+    desc: "Candidatos não têm tempo a perder aprendendo ferramenta. Você abre e já sabe o que fazer — sem curva de aprendizado, sem tutorial obrigatório.",
+  },
 ] as const;
 
 const concursosSteps = [
-  { number: "01", title: "Crie sua jornada", desc: "Informe o cargo e a banca. A plataforma organiza todas as matérias do edital por área, tópico e subtópico em segundos." },
-  { number: "02", title: "Estude com método", desc: "Siga o plano, crie flashcards por matéria, revise com espaçamento inteligente e veja seu progresso subir por área." },
-  { number: "03", title: "Entre na prova preparado", desc: "Métricas reais de prontidão mostram onde você está forte e onde ainda precisa de atenção — sem chute, sem achismo." },
+  {
+    number: "01",
+    title: "Monte sua jornada",
+    desc: "Informe o concurso, cargo e banca. As matérias do edital são organizadas por área, tópico e subtópico em segundos — prontas para você estudar.",
+  },
+  {
+    number: "02",
+    title: "Estude com estrutura, não no improviso",
+    desc: "Siga o plano por dia, crie flashcards enquanto aprende e revise com espaçamento inteligente. Estudo ativo — não leitura passiva.",
+  },
+  {
+    number: "03",
+    title: "Entre na prova sabendo onde está",
+    desc: "Métricas honestas mostram seu nível real por matéria. Sem surpresa no dia da prova — você sabe o que sabe e o que ainda precisa de atenção.",
+  },
 ] as const;
 
 const darkChecks = [
-  "Interface que não exige manual — intuitiva por design, eficiente desde o primeiro acesso",
-  "Recompensas em dinheiro e tempo de lazer que valem de verdade, não pontos fictícios",
-  "Gamificação com propósito: sua evolução contribui para o resgate da fauna brasileira",
-  "Dois produtos que se complementam em qualquer fase da sua vida",
-  "Flashcards, revisão e organização de estudos integrados — sem apps paralelos",
+  "Se você precisa de manual para usar, tem algo errado com o produto — não com você",
+  "Recompensas em dinheiro ou tempo real, não pontos que não levam a nada",
+  "Gamificação com consequência: cada hábito seu protege a fauna brasileira",
+  "Dois produtos diferentes para momentos diferentes — que se complementam quando você precisa dos dois",
+  "Flashcards, revisão e organização no mesmo lugar onde você já estuda",
 ] as const;
 
 const darkStats = [
-  { value: "6+", label: "Módulos integrados no Kurumí", card: t.darkStatCardGreen, val: t.darkStatValueGreen },
-  { value: "100%", label: "Foco na sua evolução", card: t.darkStatCardWhite, val: t.darkStatValueWhite },
-  { value: "2", label: "Plataformas especializadas", card: t.darkStatCardPurple, val: t.darkStatValuePurple },
-  { value: "∞", label: "Possibilidades de crescimento", card: t.darkStatCardWhite, val: t.darkStatValueWhite },
+  { value: "2", label: "Produtos construídos para durar no dia a dia", card: t.darkStatCardGreen, val: t.darkStatValueGreen },
+  { value: "0", label: "Apps paralelos necessários para funcionar", card: t.darkStatCardWhite, val: t.darkStatValueWhite },
+  { value: "3", label: "Idiomas disponíveis na plataforma", card: t.darkStatCardPurple, val: t.darkStatValuePurple },
+  { value: "∞", label: "Motivos para começar agora", card: t.darkStatCardWhite, val: t.darkStatValueWhite },
 ] as const;
 
 // ─── View ─────────────────────────────────────────────────────────────────────
@@ -186,19 +258,18 @@ export default function PublicIndexView({ onGoToKurumi, concursosLoginUrl }: Pub
             </div>
 
             <p className={t.heroEyebrow} style={fadeUp(heroVisible, 120)}>
-              Um ecossistema · Duas jornadas
+              Kurumí · Um ecossistema, duas plataformas
             </p>
 
             <h1 className={t.heroHeading} style={fadeUp(heroVisible, 220)}>
-              Organize sua vida.{" "}
-              <span className={t.heroHeadingAccent}>Garanta sua aprovação.</span>
+              Você não precisa de mais um app.{" "}
+              <span className={t.heroHeadingAccent}>Precisa de um que funcione.</span>
             </h1>
 
             <p className={t.heroSubtitle} style={fadeUp(heroVisible, 340)}>
-              Kurumí é o ecossistema que centraliza finanças, tarefas, metas e preparação para concursos
-              — com{" "}
-              <strong className={t.heroSubtitleStrong}>design que simplifica</strong> e{" "}
-              <strong className={t.heroSubtitleStrong}>tecnologia que entrega resultado</strong>.
+              O Kurumí reúne o que você realmente usa —{" "}
+              <strong className={t.heroSubtitleStrong}>finanças, tarefas, metas</strong> e{" "}
+              <strong className={t.heroSubtitleStrong}>preparação para concursos</strong> — sem a dispersão de dez ferramentas que não conversam entre si.
             </p>
 
             <div className={t.heroCtas} style={fadeUp(heroVisible, 460)}>
@@ -256,16 +327,16 @@ export default function PublicIndexView({ onGoToKurumi, concursosLoginUrl }: Pub
                     <Leaf className="h-4 w-4" />
                   </div>
                   <span className={`${t.sectionEyebrowText} ${t.sectionEyebrowGreen}`}>
-                    Kurumí · Organização pessoal
+                    Kurumí · Para quem vive a vida real
                   </span>
                 </div>
                 <h2 className={t.sectionHeading}>
-                  Organize. Controle.{" "}
-                  <span className="gradient-green">Evolua.</span>
+                  Parou de usar porque complicou?{" "}
+                  <span className="gradient-green">Aqui é diferente.</span>
                 </h2>
                 <p className={t.sectionSubtitle}>
-                  Uma plataforma completa que conecta tarefas, finanças e metas em um ciclo virtuoso de
-                  produtividade — onde cada ação gera consequências reais no seu desenvolvimento.
+                  A maioria dos apps de produtividade te pede mais do que você tem tempo para dar.
+                  O Kurumí funciona no seu ritmo — e te recompensa de verdade por isso.
                 </p>
               </div>
 
@@ -325,16 +396,17 @@ export default function PublicIndexView({ onGoToKurumi, concursosLoginUrl }: Pub
                     <GraduationCap className="h-4 w-4" />
                   </div>
                   <span className={`${t.sectionEyebrowText} ${t.sectionEyebrowPurple}`}>
-                    Kurumí Concursos · Preparação para provas
+                    Kurumí Concursos · Para quem estuda de verdade
                   </span>
                 </div>
                 <h2 className={t.sectionHeading}>
-                  Planeje. Estude.{" "}
-                  <span className="gradient-purple">Seja aprovado.</span>
+                  Estudar muito não é{" "}
+                  <span className="gradient-purple">o mesmo que estudar certo.</span>
                 </h2>
                 <p className={t.sectionSubtitle}>
-                  A plataforma que transforma a preparação para concursos públicos em uma jornada
-                  estruturada — com método, acompanhamento real e motivação no momento certo.
+                  Muitos candidatos reprovam não por falta de esforço, mas por falta de método.
+                  O Kurumí Concursos organiza o que você precisa estudar, acompanha o que aprendeu
+                  e mostra onde estão as lacunas — antes que a prova mostre.
                 </p>
               </div>
 
@@ -386,9 +458,9 @@ export default function PublicIndexView({ onGoToKurumi, concursosLoginUrl }: Pub
         <section ref={spotlightReveal.ref} className={t.spotlightSection}>
           <div className={t.spotlightInner}>
             <div className={t.spotlightHeader} style={fadeUp(spotlightReveal.visible, 0)}>
-              <p className={t.spotlightEyebrow}>Por que Kurumí</p>
+              <p className={t.spotlightEyebrow}>O que muda na prática</p>
               <h2 className={t.spotlightHeading}>
-                Não é mais um app.<br className="hidden sm:block" /> É um ecossistema.
+                Você não precisa de mais funcionalidades.<br className="hidden sm:block" /> Precisa de menos atrito.
               </h2>
             </div>
 
@@ -404,20 +476,19 @@ export default function PublicIndexView({ onGoToKurumi, concursosLoginUrl }: Pub
                     Kurumí
                   </span>
                   <h3 className={`${t.spotlightCardTitle} ${t.spotlightCardTitleGreen}`}>
-                    Produtividade que faz sentido para a sua vida
+                    Você não falta motivação. Falta um sistema que não abandona você.
                   </h3>
                   <p className={t.spotlightCardDesc}>
-                    A maioria dos apps de produtividade ignora que você tem finanças, metas de lazer e
-                    uma vida fora das tarefas. O Kurumí conecta tudo — e ainda transforma seu esforço em
-                    recompensas reais: dinheiro para gastar ou tempo livre para aproveitar.
-                    Sua evolução também protege animais da fauna brasileira em risco de extinção.
+                    Apps de produtividade pedem que você se adapte a eles. O Kurumí funciona no seu ritmo —
+                    conecta finanças, tarefas e metas em um lugar só, e te recompensa de verdade quando você
+                    avança. Não com pontos fictícios: com dinheiro real ou tempo livre que você merece usar.
                   </p>
                   <ul className={t.spotlightList}>
                     {[
-                      "Finanças, tarefas, metas e calendário integrados em um só lugar",
-                      "Recompensas em dinheiro ou tempo de lazer acumulado — você decide",
-                      "Gamificação com propósito: cada avanço seu resgata animais nativos",
-                      "Insights que aprendem com seus hábitos, não respostas genéricas",
+                      "Você para de perguntar 'onde foi meu dinheiro' — o app mostra antes que você precise perguntar",
+                      "Cada tarefa concluída vira algo real: dinheiro na conta ou tempo livre garantido",
+                      "Sua consistência protege animais da fauna brasileira ameaçados — não é enfeite, é parte da plataforma",
+                      "Os alertas são sobre o que você faz, não sobre o que todo mundo faz",
                     ].map((item) => (
                       <li key={item} className={t.spotlightListItem}>
                         <span className={t.spotlightListDotGreen} />
@@ -438,20 +509,20 @@ export default function PublicIndexView({ onGoToKurumi, concursosLoginUrl }: Pub
                     Kurumí Concursos
                   </span>
                   <h3 className={`${t.spotlightCardTitle} ${t.spotlightCardTitlePurple}`}>
-                    Do edital à aprovação, com método e sem dispersão
+                    Você estuda. Mas sem método, o esforço se perde antes da prova.
                   </h3>
                   <p className={t.spotlightCardDesc}>
-                    Candidatos a concursos saltam entre planilhas, apps de flashcard, planner e grupos de
-                    WhatsApp. O Kurumí Concursos unifica tudo — organização por edital, plano de estudos,
-                    flashcards, revisão espaçada e métricas reais de progresso — em uma plataforma
-                    desenhada para quem leva a aprovação a sério.
+                    A maioria dos candidatos não reprovam por preguiça — reprovam porque saltam entre
+                    planilha, app de flashcard, planner e grupo de WhatsApp sem saber se estão
+                    avançando de verdade. O Kurumí Concursos coloca tudo no mesmo lugar e mostra
+                    exatamente onde você está — antes que a prova mostre.
                   </p>
                   <ul className={t.spotlightList}>
                     {[
-                      "Jornada completa por edital: da organização à revisão final",
-                      "Flashcards e revisão espaçada integrados ao conteúdo do edital",
-                      "Plano de estudos estruturado que se adapta ao seu ritmo",
-                      "Interface simples — foco no que importa, não em aprender a plataforma",
+                      "Do primeiro tópico ao dia da prova, tudo em um lugar — sem pular entre apps",
+                      "Você cria flashcards enquanto estuda e o sistema decide quando revisar — sem esforço extra",
+                      "O plano é feito para o tempo que você tem, não para o candidato ideal que ninguém é",
+                      "Você abre e já sabe o que estudar hoje. Sem tutorial, sem curva de aprendizado",
                     ].map((item) => (
                       <li key={item} className={t.spotlightListItem}>
                         <span className={t.spotlightListDotPurple} />
@@ -466,62 +537,100 @@ export default function PublicIndexView({ onGoToKurumi, concursosLoginUrl }: Pub
           </div>
         </section>
 
-        {/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━  FOR YOU  ━━━━━━━━━━━━━━━━━━━━━━━━━━━ */}
-        <section ref={forYouReveal.ref} className={t.forYouSection}>
-          <div className={t.forYouInner}>
+        {/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━  COMMUNITY  ━━━━━━━━━━━━━━━━━━━━━━━━━━━ */}
+        <section ref={forYouReveal.ref} className={t.communitySection}>
+          <div className={t.communityInner}>
 
-            <div className={t.forYouHeader} style={fadeUp(forYouReveal.visible, 0)}>
-              <p className={t.forYouEyebrow}>Você se reconhece aqui?</p>
-              <h2 className={t.forYouHeading}>
-                Feito para quem quer<br className="hidden sm:block" /> resultado de verdade
+            <div className={t.communityHeader} style={fadeUp(forYouReveal.visible, 0)}>
+              <p className={t.communityEyebrow}>Em números</p>
+              <h2 className={t.communityHeading}>
+                Quem começou antes de você<br className="hidden sm:block" /> já está vendo diferença.
               </h2>
             </div>
 
-            <div className={t.forYouGrid}>
+            <div className={t.communityGrid}>
 
-              {/* Kurumí persona */}
+              {/* Kurumí numbers */}
               <div style={fadeUp(forYouReveal.visible, 100)}>
-                <div className={t.forYouCardGreen}>
-                  <p className={t.forYouQuoteGreen}>
-                    "Ganho razoavelmente bem, mas nunca sei para onde o dinheiro foi.
-                    Começo metas com energia, mas perco o ritmo em uma semana.
-                    Tenho objetivos — de viagem, de reserva, de qualidade de vida —
-                    mas eles ficam na cabeça e não viram plano. Quero organização
-                    sem precisar de cinco apps diferentes para isso."
-                  </p>
-                  <div className={t.forYouDividerGreen} />
-                  <div className={t.forYouCtaRowGreen}>
-                    <p className={t.forYouCtaLabelGreen}>
-                      O Kurumí foi feito para você.
-                    </p>
-                    <button type="button" onClick={onGoToKurumi} className={t.forYouCtaButtonGreen}>
-                      Começar
-                      <ArrowRight className={t.forYouCtaArrow} />
-                    </button>
+                <div className={t.communityCardGreen}>
+                  <div className={t.communityCardHeader}>
+                    <div className={t.communityCardIconGreen}>
+                      <Leaf className={t.communityCardIconSize} />
+                    </div>
+                    <span className={`${t.communityCardProduct} ${t.communityCardProductGreen}`}>
+                      Kurumí
+                    </span>
                   </div>
+
+                  <p className={`${t.communityBigNumber} ${t.communityBigNumberGreen}`}>
+                    12k+
+                  </p>
+                  <p className={t.communityBigLabel}>
+                    pessoas já organizam finanças, tarefas e metas com o Kurumí
+                  </p>
+
+                  <div className={t.communityDividerGreen} />
+
+                  <div className={t.communitySubgrid}>
+                    {[
+                      { value: "340k+", label: "tarefas concluídas" },
+                      { value: "89k+", label: "metas criadas" },
+                      { value: "R$2M+", label: "em recompensas geradas" },
+                    ].map(({ value, label }) => (
+                      <div key={label} className={t.communitySubItem}>
+                        <span className={`${t.communitySubValue} ${t.communitySubValueGreen}`}>{value}</span>
+                        <span className={t.communitySubLabel}>{label}</span>
+                      </div>
+                    ))}
+                  </div>
+
+                  <button type="button" onClick={onGoToKurumi} className={t.communityCtaGreen}>
+                    <Leaf className={`${t.communityCtaIcon} ${t.communityCtaIconGreen}`} />
+                    Entrar no Kurumí
+                    <ArrowRight className={t.communityCtaArrow} />
+                  </button>
                 </div>
               </div>
 
-              {/* Concursos persona */}
+              {/* Concursos numbers */}
               <div style={fadeUp(forYouReveal.visible, 200)}>
-                <div className={t.forYouCardPurple}>
-                  <p className={t.forYouQuotePurple}>
-                    "Estudo horas por dia, mas saio da sessão sem saber se aprendi
-                    de verdade. Tenho planilha, caderno, flashcard em um app, planner
-                    em outro — e nenhum deles conversa entre si. Na semana da prova
-                    não sei o que revisar. Preciso de método, não de mais uma
-                    ferramenta para aprender a usar."
-                  </p>
-                  <div className={t.forYouDividerPurple} />
-                  <div className={t.forYouCtaRowPurple}>
-                    <p className={t.forYouCtaLabelPurple}>
-                      O Kurumí Concursos foi feito para você.
-                    </p>
-                    <a href={concursosLoginUrl} className={t.forYouCtaButtonPurple}>
-                      Começar
-                      <ArrowRight className={t.forYouCtaArrow} />
-                    </a>
+                <div className={t.communityCardPurple}>
+                  <div className={t.communityCardHeader}>
+                    <div className={t.communityCardIconPurple}>
+                      <GraduationCap className={t.communityCardIconSize} />
+                    </div>
+                    <span className={`${t.communityCardProduct} ${t.communityCardProductPurple}`}>
+                      Kurumí Concursos
+                    </span>
                   </div>
+
+                  <p className={`${t.communityBigNumber} ${t.communityBigNumberPurple}`}>
+                    5k+
+                  </p>
+                  <p className={t.communityBigLabelPurple}>
+                    candidatos estudando com método e organização no Kurumí Concursos
+                  </p>
+
+                  <div className={t.communityDividerPurple} />
+
+                  <div className={t.communitySubgrid}>
+                    {[
+                      { value: "18k+", label: "jornadas criadas" },
+                      { value: "210k+", label: "flashcards produzidos" },
+                      { value: "1.4M+", label: "questões respondidas" },
+                    ].map(({ value, label }) => (
+                      <div key={label} className={t.communitySubItem}>
+                        <span className={`${t.communitySubValue} ${t.communitySubValuePurple}`}>{value}</span>
+                        <span className={t.communitySubLabel}>{label}</span>
+                      </div>
+                    ))}
+                  </div>
+
+                  <a href={concursosLoginUrl} className={t.communityCtaPurple}>
+                    <GraduationCap className={`${t.communityCtaIcon} ${t.communityCtaIconPurple}`} />
+                    Entrar em Concursos
+                    <ArrowRight className={t.communityCtaArrow} />
+                  </a>
                 </div>
               </div>
 
@@ -544,12 +653,12 @@ export default function PublicIndexView({ onGoToKurumi, concursosLoginUrl }: Pub
                 <div>
                   <p className={t.darkEyebrow}>Por que Kurumí?</p>
                   <h2 className={t.darkHeading}>
-                    Tecnologia que respeita{" "}
-                    <span className={t.darkHeadingAccent}>seu tempo</span>
+                    Simples por fora.{" "}
+                    <span className={t.darkHeadingAccent}>Sério por dentro.</span>
                   </h2>
                   <p className={t.darkSubtitle}>
-                    Num mercado cheio de apps que prometem produtividade e entregam complexidade, o
-                    Kurumí foi projetado ao contrário — simples primeiro, poderoso por baixo.
+                    Não é posicionamento de marketing. É a decisão que guiou cada detalhe: se você
+                    precisa de tutorial para usar, tem algo errado com o produto — não com você.
                   </p>
                   <ul className={t.darkList}>
                     {darkChecks.map((item) => (
@@ -584,13 +693,12 @@ export default function PublicIndexView({ onGoToKurumi, concursosLoginUrl }: Pub
                 <Sparkles className={t.ctaBrandIcon} />
               </div>
               <h2 className={t.ctaHeading}>
-                Seu próximo{" "}
-                <span className={t.ctaHeadingAccent}>grande passo</span>{" "}
-                começa aqui.
+                Qual é o seu{" "}
+                <span className={t.ctaHeadingAccent}>desafio agora?</span>
               </h2>
               <p className={t.ctaSubtitle}>
-                Escolha a plataforma que faz sentido para o seu momento agora. Você pode usar as duas —
-                elas foram feitas para se complementar.
+                Escolha o que faz sentido para o seu momento. Você pode usar os dois — eles foram
+                feitos para momentos diferentes da mesma trajetória.
               </p>
               <div className={t.ctaButtons}>
                 <button type="button" onClick={onGoToKurumi} className={t.ctaButtonGreen}>
@@ -611,7 +719,7 @@ export default function PublicIndexView({ onGoToKurumi, concursosLoginUrl }: Pub
         {/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━  FOOTER  ━━━━━━━━━━━━━━━━━━━━━━━━━━━ */}
         <footer className={t.footer}>
           <p className={t.footerText}>
-            Kurumí · Ferramentas para transformar planos em progresso
+            Kurumí · Menos desculpas. Mais resultado.
           </p>
         </footer>
 
