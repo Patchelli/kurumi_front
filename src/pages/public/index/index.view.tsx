@@ -410,37 +410,38 @@ export default function PublicIndexView({ onGoToKurumi, concursosLoginUrl }: Pub
         <section ref={spotlightReveal.ref} className={t.spotlightSection}>
           <div className={t.spotlightInner}>
             <div className={t.spotlightHeader} style={fadeUp(spotlightReveal.visible, 0)}>
-              <p className={t.spotlightEyebrow}>Diferenciais que importam</p>
+              <p className={t.spotlightEyebrow}>Por que Kurumí</p>
               <h2 className={t.spotlightHeading}>
-                Pensado diferente.<br className="hidden sm:block" /> Feito para durar.
+                Não é mais um app.<br className="hidden sm:block" /> É um ecossistema.
               </h2>
             </div>
 
             <div className={t.spotlightGrid}>
 
-              {/* Fauna brasileira */}
+              {/* Kurumí posicionamento */}
               <div style={fadeUp(spotlightReveal.visible, 100)}>
                 <div className={t.spotlightCardGreen}>
                   <div className={t.spotlightCardIconGreen}>
-                    <PawPrint className={t.spotlightCardIcon} />
+                    <Leaf className={t.spotlightCardIcon} />
                   </div>
                   <span className={`${t.spotlightCardTag} ${t.spotlightCardTagGreen}`}>
-                    Kurumí · Gamificação com propósito
+                    Kurumí
                   </span>
                   <h3 className={`${t.spotlightCardTitle} ${t.spotlightCardTitleGreen}`}>
-                    Sua evolução salva a fauna brasileira
+                    Produtividade que faz sentido para a sua vida
                   </h3>
                   <p className={t.spotlightCardDesc}>
-                    No Kurumí, evoluir vai além de você. Cada tarefa concluída contribui para o resgate
-                    de animais da fauna brasileira — inclusive espécies ameaçadas de extinção. Produtividade
-                    com propósito real, não pontos vazios.
+                    A maioria dos apps de produtividade ignora que você tem finanças, metas de lazer e
+                    uma vida fora das tarefas. O Kurumí conecta tudo — e ainda transforma seu esforço em
+                    recompensas reais: dinheiro para gastar ou tempo livre para aproveitar.
+                    Sua evolução também protege animais da fauna brasileira em risco de extinção.
                   </p>
                   <ul className={t.spotlightList}>
                     {[
-                      "Recompensas em dinheiro ou tempo de lazer — você escolhe",
-                      "Progresso vinculado ao resgate de animais nativos",
-                      "Espécies em risco de extinção fazem parte da jornada",
-                      "Gamificação que conecta hábito ao impacto positivo",
+                      "Finanças, tarefas, metas e calendário integrados em um só lugar",
+                      "Recompensas em dinheiro ou tempo de lazer acumulado — você decide",
+                      "Gamificação com propósito: cada avanço seu resgata animais nativos",
+                      "Insights que aprendem com seus hábitos, não respostas genéricas",
                     ].map((item) => (
                       <li key={item} className={t.spotlightListItem}>
                         <span className={t.spotlightListDotGreen} />
@@ -451,29 +452,30 @@ export default function PublicIndexView({ onGoToKurumi, concursosLoginUrl }: Pub
                 </div>
               </div>
 
-              {/* Flashcards + revisão */}
+              {/* Concursos posicionamento */}
               <div style={fadeUp(spotlightReveal.visible, 200)}>
                 <div className={t.spotlightCardPurple}>
                   <div className={t.spotlightCardIconPurple}>
-                    <Layers className={t.spotlightCardIcon} />
+                    <GraduationCap className={t.spotlightCardIcon} />
                   </div>
                   <span className={`${t.spotlightCardTag} ${t.spotlightCardTagPurple}`}>
-                    Concursos · Estudo eficiente
+                    Kurumí Concursos
                   </span>
                   <h3 className={`${t.spotlightCardTitle} ${t.spotlightCardTitlePurple}`}>
-                    Flashcards e revisão integrados
+                    Do edital à aprovação, sem trocar de app
                   </h3>
                   <p className={t.spotlightCardDesc}>
-                    Estude e revise sem sair da jornada. Crie flashcards por matéria e tópico, e deixe
-                    o sistema de revisão espaçada garantir que o conteúdo realmente fica — na frequência
-                    certa, no momento certo.
+                    Candidatos a concursos saltam entre planilhas, apps de flashcard, planner e grupos de
+                    WhatsApp. O Kurumí Concursos unifica tudo — organização por edital, plano de estudos,
+                    flashcards, revisão espaçada e métricas reais de progresso — em uma plataforma
+                    desenhada para quem leva a aprovação a sério.
                   </p>
                   <ul className={t.spotlightList}>
                     {[
-                      "Flashcards criados diretamente dentro de cada tópico do edital",
-                      "Revisão espaçada automática baseada no seu desempenho",
-                      "Estudo ativo que fixa mais que ler passivamente",
-                      "Tudo organizado por matéria, sem dispersão",
+                      "Jornada completa por edital: da organização à revisão final",
+                      "Flashcards e revisão espaçada integrados ao conteúdo do edital",
+                      "Plano de estudos estruturado que se adapta ao seu ritmo",
+                      "Interface simples — foco no que importa, não em aprender a plataforma",
                     ].map((item) => (
                       <li key={item} className={t.spotlightListItem}>
                         <span className={t.spotlightListDotPurple} />
