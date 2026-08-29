@@ -462,7 +462,7 @@ export default function PublicIndexView({ onGoToKurumi, concursosLoginUrl }: Pub
                     Kurumí Concursos
                   </span>
                   <h3 className={`${t.spotlightCardTitle} ${t.spotlightCardTitlePurple}`}>
-                    Do edital à aprovação, sem trocar de app
+                    Do edital à aprovação, com método e sem dispersão
                   </h3>
                   <p className={t.spotlightCardDesc}>
                     Candidatos a concursos saltam entre planilhas, apps de flashcard, planner e grupos de
