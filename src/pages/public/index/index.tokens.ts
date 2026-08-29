@@ -6,20 +6,20 @@ export const publicIndexTokens = {
   heroSection:
     "relative flex min-h-screen flex-col items-center justify-center overflow-hidden px-5 py-24",
   heroBlobGreen:
-    "blob-a pointer-events-none absolute -left-40 -top-20 h-[520px] w-[520px] rounded-full bg-[#c6ff00]/22 blur-3xl",
+    "blob-a pointer-events-none absolute -left-24 -top-16 h-[300px] w-[300px] rounded-full bg-[#c6ff00]/22 blur-3xl sm:-left-40 sm:-top-20 sm:h-[520px] sm:w-[520px]",
   heroBlobPurple:
-    "blob-b pointer-events-none absolute -right-48 top-1/3 h-[640px] w-[640px] rounded-full bg-[#a78bfa]/16 blur-3xl",
+    "blob-b pointer-events-none absolute -right-24 top-1/3 h-[320px] w-[320px] rounded-full bg-[#a78bfa]/16 blur-3xl sm:-right-48 sm:h-[640px] sm:w-[640px]",
   heroBlobGreenSoft:
-    "blob-c pointer-events-none absolute -bottom-20 left-1/3 h-[420px] w-[420px] rounded-full bg-[#c6ff00]/10 blur-3xl",
+    "blob-c pointer-events-none absolute -bottom-16 left-1/4 h-[240px] w-[240px] rounded-full bg-[#c6ff00]/10 blur-3xl sm:left-1/3 sm:h-[420px] sm:w-[420px]",
   heroBlobWhite:
-    "pointer-events-none absolute right-1/4 top-1/4 h-[220px] w-[220px] rounded-full bg-white/55 blur-2xl",
+    "pointer-events-none absolute right-1/4 top-1/4 h-[140px] w-[140px] rounded-full bg-white/55 blur-2xl sm:h-[220px] sm:w-[220px]",
   heroInner: "relative z-10 mx-auto max-w-[840px] text-center",
   heroBrand:
     "mx-auto mb-9 flex h-[76px] w-[76px] items-center justify-center rounded-[24px] bg-[#1d2c16] text-[#c6ff00] shadow-[0_24px_60px_rgba(29,44,22,0.32)]",
   heroBrandIcon: "h-9 w-9",
   heroEyebrow: "text-[11px] font-black uppercase tracking-[0.32em] text-[#68705e]",
   heroHeading:
-    "mt-4 text-[54px] font-black leading-[0.95] tracking-[-0.055em] sm:text-[76px] lg:text-[92px]",
+    "mt-4 text-[40px] font-black leading-[0.97] tracking-[-0.05em] sm:text-[64px] lg:text-[84px]",
   heroHeadingAccent: "gradient-green",
   heroSubtitle:
     "mx-auto mt-6 max-w-[580px] text-[17px] leading-[1.82] text-[#687064] sm:text-[19px]",
@@ -52,7 +52,7 @@ export const publicIndexTokens = {
   statDivider: "hidden h-10 w-px bg-[#dde0d8] sm:block",
 
   // ─── Shared section layout ─────────────────────────────────────────────────
-  sectionOuter: "px-5 py-24 sm:px-8",
+  sectionOuter: "px-4 py-12 sm:px-8 sm:py-24",
   sectionInner: "mx-auto max-w-[1180px]",
   sectionEyebrowRow: "flex items-center gap-3",
   sectionEyebrowIcon:
@@ -64,11 +64,11 @@ export const publicIndexTokens = {
   sectionEyebrowGreen: "text-[#3a5a1a]",
   sectionEyebrowPurple: "text-[#4a3080]",
   sectionHeading:
-    "mt-4 text-[40px] font-black leading-[1.03] tracking-[-0.045em] sm:text-[52px]",
+    "mt-4 text-[32px] font-black leading-[1.05] tracking-[-0.04em] sm:text-[44px] lg:text-[52px]",
   sectionSubtitle: "mt-4 max-w-[560px] text-[16px] leading-[1.8] text-[#687064]",
 
   // ─── Kurumí product section ────────────────────────────────────────────────
-  kurumiSectionBg: "rounded-[40px] bg-gradient-to-br from-[#f2fbda] to-[#f9fef2] p-8 sm:p-12 lg:p-16",
+  kurumiSectionBg: "rounded-[24px] bg-gradient-to-br from-[#f2fbda] to-[#f9fef2] p-5 sm:rounded-[40px] sm:p-12 lg:p-16",
   kurumiLayout: "mt-12 grid items-center gap-12 lg:grid-cols-[1fr_1fr] lg:gap-16",
   kurumiFeatureList: "flex flex-col gap-5",
   kurumiFeatureItem: "feature-row flex gap-4",
@@ -83,7 +83,7 @@ export const publicIndexTokens = {
   kurumiCtaLinkArrow: "h-4 w-4 transition-transform duration-200 group-hover:translate-x-1",
 
   // ─── Concursos product section ─────────────────────────────────────────────
-  concursosSectionBg: "rounded-[40px] bg-gradient-to-br from-[#f1eeff] to-[#f8f5ff] p-8 sm:p-12 lg:p-16",
+  concursosSectionBg: "rounded-[24px] bg-gradient-to-br from-[#f1eeff] to-[#f8f5ff] p-5 sm:rounded-[40px] sm:p-12 lg:p-16",
   concursosLayout:
     "mt-12 grid items-center gap-12 lg:grid-cols-[1fr_1fr] lg:gap-16",
   concursosFeatureList: "flex flex-col gap-5",
@@ -111,9 +111,9 @@ export const publicIndexTokens = {
 
   // ─── Mockup containers ─────────────────────────────────────────────────────
   kurumiMockupOuter:
-    "relative w-full max-w-[440px] mx-auto rounded-[28px] border border-[#d0e8a0] bg-gradient-to-br from-white to-[#f4fbdc] p-5 shadow-[0_32px_80px_rgba(29,44,22,0.16)]",
+    "relative w-full max-w-full mx-auto rounded-[22px] border border-[#d0e8a0] bg-gradient-to-br from-white to-[#f4fbdc] p-4 shadow-[0_24px_60px_rgba(29,44,22,0.14)] sm:max-w-[440px] sm:rounded-[28px] sm:p-5",
   concursosMockupOuter:
-    "relative w-full max-w-[440px] mx-auto rounded-[28px] border border-[#d4caf0] bg-gradient-to-br from-white to-[#f1eeff] p-5 shadow-[0_32px_80px_rgba(61,44,105,0.16)]",
+    "relative w-full max-w-full mx-auto rounded-[22px] border border-[#d4caf0] bg-gradient-to-br from-white to-[#f1eeff] p-4 shadow-[0_24px_60px_rgba(61,44,105,0.14)] sm:max-w-[440px] sm:rounded-[28px] sm:p-5",
   mockupTopBar: "mb-4 flex items-start justify-between",
   mockupGreeting: "text-[9px] font-medium text-[#687064]",
   mockupBalance: "text-[20px] font-black tracking-[-0.04em] text-[#1d211b]",
@@ -181,7 +181,7 @@ export const publicIndexTokens = {
   mockupNextArrowIcon: "h-3.5 w-3.5 text-[#453274]",
 
   // ─── Spotlight (unique features) ───────────────────────────────────────────
-  spotlightSection: "px-5 py-20 sm:px-8",
+  spotlightSection: "px-4 py-12 sm:px-8 sm:py-20",
   spotlightInner: "mx-auto max-w-[1180px]",
   spotlightHeader: "mb-10 text-center",
   spotlightEyebrow: "text-[11px] font-black uppercase tracking-[0.28em] text-[#8a9185]",
@@ -215,13 +215,13 @@ export const publicIndexTokens = {
   spotlightListText: "text-[13px] leading-[1.65] text-[#40473c]",
 
   // ─── Testimonials ──────────────────────────────────────────────────────────
-  testimonialsSection: "px-5 py-20 sm:px-8",
+  testimonialsSection: "px-4 py-12 sm:px-8 sm:py-20",
   testimonialsInner: "mx-auto max-w-[1180px]",
   testimonialsHeader: "mb-10 text-center",
   testimonialsEyebrow: "text-[11px] font-black uppercase tracking-[0.28em] text-[#8a9185]",
   testimonialsHeading:
     "mt-3 text-[36px] font-black tracking-[-0.04em] sm:text-[44px]",
-  testimonialsGrid: "grid gap-5 sm:grid-cols-3",
+  testimonialsGrid: "grid gap-4 sm:grid-cols-3",
   testimonialCard:
     "flex flex-col justify-between rounded-[24px] border border-[#dde0d8] bg-white p-7 shadow-[0_8px_30px_rgba(29,44,22,0.07)]",
   testimonialQuote: "text-[14px] leading-7 text-[#40473c]",
@@ -237,10 +237,10 @@ export const publicIndexTokens = {
   testimonialStar: "h-3.5 w-3.5 text-[#f59e0b] fill-[#f59e0b]",
 
   // ─── Dark panel ────────────────────────────────────────────────────────────
-  darkSection: "px-5 py-8 sm:px-8",
+  darkSection: "px-4 py-8 sm:px-8",
   darkInner: "mx-auto max-w-[1180px]",
   darkPanel:
-    "overflow-hidden rounded-[42px] bg-[#1d2c16] p-10 text-white sm:p-14 lg:p-16",
+    "overflow-hidden rounded-[24px] bg-[#1d2c16] p-6 text-white sm:rounded-[42px] sm:p-14 lg:p-16",
   darkGrid: "relative grid gap-14 lg:grid-cols-[1fr_1fr] lg:gap-20",
   darkEyebrow: "text-[10px] font-black uppercase tracking-[0.28em] text-[#c6ff00]/65",
   darkHeading:
@@ -265,7 +265,7 @@ export const publicIndexTokens = {
   darkStatLabel: "mt-2 text-[12px] font-semibold leading-[1.5] text-white/45",
 
   // ─── Final CTA ────────────────────────────────────────────────────────────
-  ctaSection: "px-5 py-28 sm:px-8",
+  ctaSection: "px-4 py-16 sm:px-8 sm:py-28",
   ctaInner: "mx-auto max-w-[700px] text-center",
   ctaBrand:
     "mx-auto mb-8 flex h-[72px] w-[72px] items-center justify-center rounded-[22px] bg-[#1d2c16] text-[#c6ff00] shadow-[0_20px_50px_rgba(29,44,22,0.22)]",

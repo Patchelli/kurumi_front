@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import {
   ArrowRight,
   BookOpen,
+  BookMarked,
   Brain,
   Calendar,
   ChevronDown,
@@ -10,9 +11,12 @@ import {
   Clock,
   Coins,
   GraduationCap,
+  Layers,
   Leaf,
   ListTodo,
   MapPin,
+  PawPrint,
+  RotateCcw,
   Sparkles,
   Star,
   Target,
@@ -57,8 +61,8 @@ function fadeUp(visible: boolean, delay = 0): React.CSSProperties {
 const heroBadges = [
   { label: "Finanças", green: true }, { label: "Tarefas", green: true },
   { label: "Metas", green: true }, { label: "Recompensas", green: true },
-  { label: "Concursos", green: false }, { label: "Simulados", green: false },
-  { label: "Jornadas", green: false }, { label: "Cápsulas", green: false },
+  { label: "Concursos", green: false }, { label: "Flashcards", green: false },
+  { label: "Jornadas", green: false }, { label: "Revisão", green: false },
 ] as const;
 
 const stats = [
@@ -70,41 +74,41 @@ const stats = [
 ] as const;
 
 const kurumiFeatures = [
-  { icon: ListTodo, label: "Tarefas com recompensa", desc: "Crie tarefas diárias e ganhe saldo real por cada conclusão. O sistema de recompensas transforma disciplina em resultado tangível." },
+  { icon: ListTodo, label: "Tarefas com recompensa real", desc: "Cada tarefa concluída gera recompensa em dinheiro ou tempo de lazer — você define o que faz mais sentido para o seu dia." },
   { icon: Coins, label: "Controle financeiro completo", desc: "Registre receitas, despesas e categorize gastos automaticamente. Dashboards em tempo real para decisões mais inteligentes." },
-  { icon: Target, label: "Metas financeiras e de lazer", desc: "Defina objetivos com valor ou tempo, acompanhe o progresso e receba insights sobre quando você chegará lá." },
+  { icon: Target, label: "Metas em dinheiro e em tempo", desc: "Crie metas financeiras ou de lazer — em reais ou em minutos. Acumule tempo livre como recompensa e use quando quiser." },
   { icon: Calendar, label: "Calendário integrado", desc: "Todos os seus compromissos e eventos em um calendário unificado com sua rotina de tarefas e metas." },
-  { icon: Trophy, label: "Gamificação real", desc: "Sequências, conquistas e ranking pessoal. Engajamento que vai além de notificações — você ganha algo de verdade." },
+  { icon: PawPrint, label: "Resgate da fauna brasileira", desc: "Sua evolução salva animais reais. A gamificação do Kurumí conecta seu progresso ao resgate de espécies da fauna brasileira — algumas em risco de extinção." },
   { icon: TrendingUp, label: "Insights personalizados", desc: "A plataforma analisa seus padrões e entrega alertas e sugestões no momento certo, não de forma genérica." },
 ] as const;
 
 const kurumiSteps = [
-  { number: "01", title: "Configure em minutos", desc: "Crie suas tarefas, registre suas finanças e defina suas metas. Zero complexidade, máxima clareza desde o primeiro uso." },
-  { number: "02", title: "Acompanhe em tempo real", desc: "Dashboards atualizados instantaneamente mostram onde você está, quanto falta e o que fazer a seguir." },
-  { number: "03", title: "Evolua e seja recompensado", desc: "Complete tarefas, bata metas e acumule saldo. O progresso vira recompensa concreta, não apenas motivação." },
+  { number: "01", title: "Configure em minutos", desc: "Crie tarefas, registre finanças e defina metas em dinheiro ou tempo de lazer. Zero complexidade desde o primeiro acesso." },
+  { number: "02", title: "Acompanhe em tempo real", desc: "Dashboards atualizados instantaneamente mostram seu saldo, progresso e quais animais sua jornada já ajudou a resgatar." },
+  { number: "03", title: "Colha recompensas reais", desc: "Complete tarefas e acumule dinheiro ou tempo livre — e veja sua evolução proteger espécies da fauna brasileira em extinção." },
 ] as const;
 
 const concursosFeatures = [
-  { icon: MapPin, label: "Jornadas por edital", desc: "Cada concurso vira uma jornada estruturada — com instituição, cargo, banca e todas as matérias do edital organizadas hierarquicamente." },
-  { icon: Brain, label: "Plano de estudos inteligente", desc: "Cronograma gerado com base no edital e no tempo disponível. Estude com método, não no improviso." },
-  { icon: Zap, label: "Simulados com análise", desc: "Questões que replicam o padrão das bancas, com estatísticas de desempenho por matéria e comparativo histórico." },
-  { icon: Clock, label: "Cápsulas motivacionais", desc: "Grave mensagens e vídeos para si mesmo que serão entregues em datas futuras ou após conquistas — exclusivo no mercado." },
-  { icon: BookOpen, label: "Hierarquia de conteúdo", desc: "Estrutura completa de áreas → tópicos → subtópicos. Saiba exatamente o que já estudou e o que ainda falta." },
-  { icon: Star, label: "Métricas de aprovação", desc: "Indicadores reais de prontidão para a prova: questões respondidas, percentual por área e evolução semanal." },
+  { icon: MapPin, label: "Jornadas por edital", desc: "Cada concurso vira uma jornada estruturada — cargo, banca e todas as matérias hierarquizadas para você saber exatamente o que estudar." },
+  { icon: Brain, label: "Plano de estudos estruturado", desc: "Monte um cronograma baseado no edital e no seu tempo disponível. Estude com método e cadência, não no improviso de última hora." },
+  { icon: Layers, label: "Flashcards integrados", desc: "Crie e revise flashcards diretamente dentro da jornada, por matéria e tópico. Fixação ativa sem sair da plataforma." },
+  { icon: RotateCcw, label: "Revisão espaçada", desc: "Sistema de revisão que garante que você não esqueça o que aprendeu — os conteúdos certos voltam na frequência ideal para fixar." },
+  { icon: BookOpen, label: "Conteúdo organizado por área", desc: "Estrutura completa de áreas → tópicos → subtópicos. Navegue pelo edital inteiro e marque o que já domina." },
+  { icon: Zap, label: "Interface simples, resultado real", desc: "Feita para quem precisa de foco, não de distração. Tudo o que você precisa está a um clique — sem menus escondidos, sem complexidade." },
 ] as const;
 
 const concursosSteps = [
-  { number: "01", title: "Crie sua jornada", desc: "Importe o edital, informe cargo e banca. A plataforma organiza tudo automaticamente por matéria e tópico." },
-  { number: "02", title: "Execute o plano", desc: "Siga o cronograma, resolva questões e acompanhe o avanço por área em tempo real." },
-  { number: "03", title: "Chegue à aprovação", desc: "Receba cápsulas que você mesmo criou, mantenha o foco e entre no dia da prova com tudo mapeado." },
+  { number: "01", title: "Crie sua jornada", desc: "Informe o cargo e a banca. A plataforma organiza todas as matérias do edital por área, tópico e subtópico em segundos." },
+  { number: "02", title: "Estude com método", desc: "Siga o plano, crie flashcards por matéria, revise com espaçamento inteligente e veja seu progresso subir por área." },
+  { number: "03", title: "Entre na prova preparado", desc: "Métricas reais de prontidão mostram onde você está forte e onde ainda precisa de atenção — sem chute, sem achismo." },
 ] as const;
 
 const darkChecks = [
   "Interface que não exige manual — intuitiva por design, eficiente desde o primeiro acesso",
-  "Dados em tempo real para decisões mais rápidas e com mais contexto",
-  "Gamificação que cria hábito real, não apenas notificações ignoradas",
-  "Dois produtos que se completam em qualquer fase da sua trajetória",
-  "Evolução contínua da plataforma com foco em quem realmente usa",
+  "Recompensas em dinheiro e tempo de lazer que valem de verdade, não pontos fictícios",
+  "Gamificação com propósito: sua evolução contribui para o resgate da fauna brasileira",
+  "Dois produtos que se complementam em qualquer fase da sua vida",
+  "Flashcards, revisão e organização de estudos integrados — sem apps paralelos",
 ] as const;
 
 const darkStats = [
@@ -130,7 +134,7 @@ const testimonials = [
     avatarVariant: "purple" as const,
   },
   {
-    quote: "As cápsulas motivacionais são o diferencial que nenhum outro app tem. Recebi a mensagem que gravei para mim mesma exatamente quando estava pensando em desistir. Não desisti.",
+    quote: "Os flashcards integrados nas matérias do edital mudaram tudo. Antes eu perdia tempo alternando entre apps. Agora estudo, crio flashcard e já reviso — tudo no mesmo lugar, sem dispersão.",
     name: "Fernanda Lima",
     meta: "Técnica do INSS · Kurumí Concursos",
     initials: "FL",
@@ -181,6 +185,11 @@ export default function PublicIndexView({ onGoToKurumi, concursosLoginUrl }: Pub
         .feature-row:hover{transform:translateX(5px)}
         .cta-btn{transition:transform 0.3s cubic-bezier(0.34,1.56,0.64,1),box-shadow 0.3s ease}
         .cta-btn:hover{transform:translateY(-3px) scale(1.02)}
+        @media(max-width:639px){
+          .card-lift:hover{transform:none}
+          .feature-row:hover{transform:none}
+          .cta-btn:hover{transform:none}
+        }
       `}</style>
 
       <div className={t.page}>
@@ -401,37 +410,37 @@ export default function PublicIndexView({ onGoToKurumi, concursosLoginUrl }: Pub
         <section ref={spotlightReveal.ref} className={t.spotlightSection}>
           <div className={t.spotlightInner}>
             <div className={t.spotlightHeader} style={fadeUp(spotlightReveal.visible, 0)}>
-              <p className={t.spotlightEyebrow}>Funcionalidades exclusivas</p>
+              <p className={t.spotlightEyebrow}>Diferenciais que importam</p>
               <h2 className={t.spotlightHeading}>
-                O que nenhum outro app tem
+                Pensado diferente.<br className="hidden sm:block" /> Feito para durar.
               </h2>
             </div>
 
             <div className={t.spotlightGrid}>
 
-              {/* Recompensas */}
+              {/* Fauna brasileira */}
               <div style={fadeUp(spotlightReveal.visible, 100)}>
                 <div className={t.spotlightCardGreen}>
                   <div className={t.spotlightCardIconGreen}>
-                    <Trophy className={t.spotlightCardIcon} />
+                    <PawPrint className={t.spotlightCardIcon} />
                   </div>
                   <span className={`${t.spotlightCardTag} ${t.spotlightCardTagGreen}`}>
-                    Kurumí · Exclusivo
+                    Kurumí · Gamificação com propósito
                   </span>
                   <h3 className={`${t.spotlightCardTitle} ${t.spotlightCardTitleGreen}`}>
-                    Sistema de Recompensas Real
+                    Sua evolução salva a fauna brasileira
                   </h3>
                   <p className={t.spotlightCardDesc}>
-                    Não é gamificação superficial com pontos que não valem nada. No Kurumí, você define o
-                    valor de cada tarefa e acumula saldo em dinheiro real para usar como quiser — na sua
-                    própria vida, do jeito que faz sentido para você.
+                    No Kurumí, evoluir vai além de você. Cada tarefa concluída contribui para o resgate
+                    de animais da fauna brasileira — inclusive espécies ameaçadas de extinção. Produtividade
+                    com propósito real, não pontos vazios.
                   </p>
                   <ul className={t.spotlightList}>
                     {[
-                      "Cada tarefa tem um valor monetário definido por você",
-                      "Saldo acumulado visível em tempo real no dashboard",
-                      "Sequências de conclusão geram bônus extras",
-                      "Integrado com suas metas financeiras e de lazer",
+                      "Recompensas em dinheiro ou tempo de lazer — você escolhe",
+                      "Progresso vinculado ao resgate de animais nativos",
+                      "Espécies em risco de extinção fazem parte da jornada",
+                      "Gamificação que conecta hábito ao impacto positivo",
                     ].map((item) => (
                       <li key={item} className={t.spotlightListItem}>
                         <span className={t.spotlightListDotGreen} />
@@ -442,29 +451,29 @@ export default function PublicIndexView({ onGoToKurumi, concursosLoginUrl }: Pub
                 </div>
               </div>
 
-              {/* Cápsulas */}
+              {/* Flashcards + revisão */}
               <div style={fadeUp(spotlightReveal.visible, 200)}>
                 <div className={t.spotlightCardPurple}>
                   <div className={t.spotlightCardIconPurple}>
-                    <Clock className={t.spotlightCardIcon} />
+                    <Layers className={t.spotlightCardIcon} />
                   </div>
                   <span className={`${t.spotlightCardTag} ${t.spotlightCardTagPurple}`}>
-                    Concursos · Exclusivo
+                    Concursos · Estudo eficiente
                   </span>
                   <h3 className={`${t.spotlightCardTitle} ${t.spotlightCardTitlePurple}`}>
-                    Cápsulas Motivacionais
+                    Flashcards e revisão integrados
                   </h3>
                   <p className={t.spotlightCardDesc}>
-                    A funcionalidade mais única do mercado. Grave mensagens de vídeo ou texto para você
-                    mesmo — e escolha quando elas serão entregues: numa data específica, após estudar
-                    1.000 questões, ou ao completar uma matéria inteira.
+                    Estude e revise sem sair da jornada. Crie flashcards por matéria e tópico, e deixe
+                    o sistema de revisão espaçada garantir que o conteúdo realmente fica — na frequência
+                    certa, no momento certo.
                   </p>
                   <ul className={t.spotlightList}>
                     {[
-                      "Gatilhos por data, questões respondidas ou matéria concluída",
-                      "Suporte a vídeo e mensagens de texto",
-                      "A cápsula certa no momento exato da jornada",
-                      "Histórico de cápsulas entregues e abertas",
+                      "Flashcards criados diretamente dentro de cada tópico do edital",
+                      "Revisão espaçada automática baseada no seu desempenho",
+                      "Estudo ativo que fixa mais que ler passivamente",
+                      "Tudo organizado por matéria, sem dispersão",
                     ].map((item) => (
                       <li key={item} className={t.spotlightListItem}>
                         <span className={t.spotlightListDotPurple} />
