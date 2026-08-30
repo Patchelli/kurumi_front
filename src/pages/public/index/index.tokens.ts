@@ -252,6 +252,7 @@ export const publicIndexTokens = {
   communityDividerGreen: "my-7 h-px bg-[#c8e88a]",
   communityDividerPurple: "my-7 h-px bg-[#c4b4f0]",
 
+  communityBottomGroup: "mt-auto",
   communitySubgrid: "grid grid-cols-3 gap-3 mb-8",
   communitySubItem: "flex flex-col",
   communitySubValue: "text-[20px] font-black tracking-[-0.04em]",
@@ -260,9 +261,9 @@ export const publicIndexTokens = {
   communitySubLabel: "mt-0.5 text-[11px] leading-4 text-[#8a9185]",
 
   communityCtaGreen:
-    "cta-btn group mt-auto inline-flex items-center gap-2 rounded-[14px] bg-[#1d2c16] px-6 py-3 text-[13px] font-bold text-white",
+    "cta-btn group inline-flex items-center gap-2 rounded-[14px] bg-[#1d2c16] px-6 py-3 text-[13px] font-bold text-white",
   communityCtaPurple:
-    "cta-btn group mt-auto inline-flex items-center gap-2 rounded-[14px] bg-[#3d2c69] px-6 py-3 text-[13px] font-bold text-white",
+    "cta-btn group inline-flex items-center gap-2 rounded-[14px] bg-[#3d2c69] px-6 py-3 text-[13px] font-bold text-white",
   communityCtaIcon: "h-4 w-4",
   communityCtaIconGreen: "text-[#c6ff00]",
   communityCtaIconPurple: "text-[#a78bfa]",

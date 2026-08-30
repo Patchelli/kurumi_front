@@ -569,26 +569,28 @@ export default function PublicIndexView({ onGoToKurumi, concursosLoginUrl }: Pub
                     pessoas já organizam finanças, tarefas e metas com o Kurumí
                   </p>
 
-                  <div className={t.communityDividerGreen} />
+                  <div className={t.communityBottomGroup}>
+                    <div className={t.communityDividerGreen} />
 
-                  <div className={t.communitySubgrid}>
-                    {[
-                      { value: "340k+", label: "tarefas concluídas" },
-                      { value: "89k+", label: "metas criadas" },
-                      { value: "R$2M+", label: "em recompensas geradas" },
-                    ].map(({ value, label }) => (
-                      <div key={label} className={t.communitySubItem}>
-                        <span className={`${t.communitySubValue} ${t.communitySubValueGreen}`}>{value}</span>
-                        <span className={t.communitySubLabel}>{label}</span>
-                      </div>
-                    ))}
+                    <div className={t.communitySubgrid}>
+                      {[
+                        { value: "340k+", label: "tarefas concluídas" },
+                        { value: "89k+", label: "metas criadas" },
+                        { value: "R$2M+", label: "em recompensas geradas" },
+                      ].map(({ value, label }) => (
+                        <div key={label} className={t.communitySubItem}>
+                          <span className={`${t.communitySubValue} ${t.communitySubValueGreen}`}>{value}</span>
+                          <span className={t.communitySubLabel}>{label}</span>
+                        </div>
+                      ))}
+                    </div>
+
+                    <button type="button" onClick={onGoToKurumi} className={t.communityCtaGreen}>
+                      <Leaf className={`${t.communityCtaIcon} ${t.communityCtaIconGreen}`} />
+                      Entrar no Kurumí
+                      <ArrowRight className={t.communityCtaArrow} />
+                    </button>
                   </div>
-
-                  <button type="button" onClick={onGoToKurumi} className={t.communityCtaGreen}>
-                    <Leaf className={`${t.communityCtaIcon} ${t.communityCtaIconGreen}`} />
-                    Entrar no Kurumí
-                    <ArrowRight className={t.communityCtaArrow} />
-                  </button>
                 </div>
               </div>
 
@@ -611,26 +613,28 @@ export default function PublicIndexView({ onGoToKurumi, concursosLoginUrl }: Pub
                     candidatos estudando com método e organização no Kurumí Concursos
                   </p>
 
-                  <div className={t.communityDividerPurple} />
+                  <div className={t.communityBottomGroup}>
+                    <div className={t.communityDividerPurple} />
 
-                  <div className={t.communitySubgrid}>
-                    {[
-                      { value: "18k+", label: "jornadas criadas" },
-                      { value: "210k+", label: "flashcards produzidos" },
-                      { value: "1.4M+", label: "questões respondidas" },
-                    ].map(({ value, label }) => (
-                      <div key={label} className={t.communitySubItem}>
-                        <span className={`${t.communitySubValue} ${t.communitySubValuePurple}`}>{value}</span>
-                        <span className={t.communitySubLabel}>{label}</span>
-                      </div>
-                    ))}
+                    <div className={t.communitySubgrid}>
+                      {[
+                        { value: "18k+", label: "jornadas criadas" },
+                        { value: "210k+", label: "flashcards produzidos" },
+                        { value: "1.4M+", label: "questões respondidas" },
+                      ].map(({ value, label }) => (
+                        <div key={label} className={t.communitySubItem}>
+                          <span className={`${t.communitySubValue} ${t.communitySubValuePurple}`}>{value}</span>
+                          <span className={t.communitySubLabel}>{label}</span>
+                        </div>
+                      ))}
+                    </div>
+
+                    <a href={concursosLoginUrl} className={t.communityCtaPurple}>
+                      <GraduationCap className={`${t.communityCtaIcon} ${t.communityCtaIconPurple}`} />
+                      Entrar em Concursos
+                      <ArrowRight className={t.communityCtaArrow} />
+                    </a>
                   </div>
-
-                  <a href={concursosLoginUrl} className={t.communityCtaPurple}>
-                    <GraduationCap className={`${t.communityCtaIcon} ${t.communityCtaIconPurple}`} />
-                    Entrar em Concursos
-                    <ArrowRight className={t.communityCtaArrow} />
-                  </a>
                 </div>
               </div>
 
