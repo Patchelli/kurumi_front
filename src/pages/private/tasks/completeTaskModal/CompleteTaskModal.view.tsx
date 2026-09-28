@@ -9,8 +9,10 @@ export const CompleteTaskModalView = ({
   onClose,
   onSubmit,
   onFieldChange,
+  isSubmitting,
+  error,
 }: TCompleteTaskModalViewProps) => {
-  const selectedRewardType = (form as any).selectedRewardType ?? "money";
+  const selectedRewardType = form.selectedRewardType;
   useCloseOnEscape(onClose);
 
   return (
@@ -38,7 +40,7 @@ export const CompleteTaskModalView = ({
             Escolha sua recompensa
 
             <div className={completeTaskModalTokens.chipGroup}>
-              <button
+              {task.canChooseMoney && <button
                 type="button"
                 className={[
                   completeTaskModalTokens.chip,
@@ -46,12 +48,13 @@ export const CompleteTaskModalView = ({
                     ? completeTaskModalTokens.chipActive
                     : completeTaskModalTokens.chipInactive,
                 ].join(" ")}
-                onClick={() => onFieldChange("selectedRewardType" as any, "money" as any)}
+                onClick={() => onFieldChange("selectedRewardType", "money")}
               >
-                {form.rewardLabel || "R$ 0,00"}
+                {task.moneyLabel}
               </button>
+              }
 
-              <button
+              {task.canChooseTime && <button
                 type="button"
                 className={[
                   completeTaskModalTokens.chip,
@@ -59,11 +62,13 @@ export const CompleteTaskModalView = ({
                     ? completeTaskModalTokens.chipActive
                     : completeTaskModalTokens.chipInactive,
                 ].join(" ")}
-                onClick={() => onFieldChange("selectedRewardType" as any, "time" as any)}
+                onClick={() => onFieldChange("selectedRewardType", "time")}
               >
-                {form.durationLabel || "0 min"}
+                {task.durationLabel}
               </button>
+              }
             </div>
+            {error && <span className="text-[12px] text-[var(--md-sys-color-error)]">{error}</span>}
           </div>
         </div>
 
@@ -76,8 +81,8 @@ export const CompleteTaskModalView = ({
             Enviar para meta
           </button>
 
-          <button type="submit" className={completeTaskModalTokens.primaryButton}>
-            Receber recompensa
+          <button type="submit" className={completeTaskModalTokens.primaryButton} disabled={isSubmitting}>
+            {isSubmitting ? "Registrando..." : "Receber recompensa"}
           </button>
         </div>
       </form>

@@ -8,8 +8,10 @@ import {
   FiTrash2,
 } from "react-icons/fi";
 import { openCompleteTaskModal } from "./completeTaskModal";
+import { openEditTaskModal } from "./createTaskModal/CreateTaskModal.controller";
 import { tasksTokens } from "./Tasks.tokens";
 import { TTaskItem, TTaskPriority, TTasksFilter } from "./Tasks.types";
+import { getTokenProperty } from "@src/utils/localStorageProperty";
 
 export const HeaderRangeSegmented = ({
   value,
@@ -150,20 +152,30 @@ const priorityGroupDot: Record<TTaskPriority, string> = {
   low: tasksTokens.groupDotLow,
 };
 
-const frequencyLabel: Record<TTaskItem["frequency"], string> = {
+const frequencyLabel: Record<NonNullable<TTaskItem["frequency"]>, string> = {
   daily: "Diário",
   weekly: "Semanal",
   monthly: "Mensal",
+};
+
+const statusLabel: Partial<Record<TTaskItem["status"], string>> = {
+  awaiting: "Aguardando aprovações",
+  completed: "Concluída",
+  canceled: "Cancelada",
 };
 
 export const TaskPriorityGroup = ({
   priority,
   items,
   onDeleteTask,
+  onUndoCompleteTask,
+  onApproveTask,
 }: {
   priority: TTaskPriority;
   items: TTaskItem[];
-  onDeleteTask: (taskId: string) => void;
+  onDeleteTask: (task: TTaskItem) => Promise<void>;
+  onUndoCompleteTask: (task: TTaskItem) => Promise<void>;
+  onApproveTask: (task: TTaskItem) => Promise<void>;
 }) => {
   if (!items.length) return null;
 
@@ -178,7 +190,7 @@ export const TaskPriorityGroup = ({
 
       <div className="flex flex-col gap-2.5">
         {items.map((task) => (
-          <TaskRow key={task.id} task={task} onDeleteTask={onDeleteTask} />
+          <TaskRow key={task.id} task={task} onDeleteTask={onDeleteTask} onUndoCompleteTask={onUndoCompleteTask} onApproveTask={onApproveTask} />
         ))}
       </div>
     </div>
@@ -188,14 +200,27 @@ export const TaskPriorityGroup = ({
 export const TaskRow = ({
   task,
   onDeleteTask,
+  onUndoCompleteTask,
+  onApproveTask,
 }: {
   task: TTaskItem;
-  onDeleteTask: (taskId: string) => void;
+  onDeleteTask: (task: TTaskItem) => Promise<void>;
+  onUndoCompleteTask: (task: TTaskItem) => Promise<void>;
+  onApproveTask: (task: TTaskItem) => Promise<void>;
 }) => {
+  const rawCurrentUserId = getTokenProperty("nameid");
+  const currentUserId = typeof rawCurrentUserId === "string" ? rawCurrentUserId : "";
+  const canComplete = !task.completed && !["canceled", "awaiting"].includes(task.status);
+  const canUndoComplete = task.completed;
+  const canDelete = currentUserId !== "" && task.mentorId === currentUserId;
+  const canEdit = canDelete && !task.completed;
+  const canApprove = task.status === "awaiting"
+    && task.approvals.some((approval) => approval.approverId === currentUserId && approval.status === "pending");
+  const completedApprovals = task.approvals.filter((approval) => approval.status === "approved").length;
   return (
     <div
       className={
-        task.disabled
+        !canComplete && !canUndoComplete
           ? `${tasksTokens.rowMuted} px-4 py-3.5`
           : `${tasksTokens.row} px-4 py-3.5`
       }
@@ -208,9 +233,11 @@ export const TaskRow = ({
         <button
           type="button"
           className="text-[18px] text-[var(--md-sys-color-on-surface-variant)]"
-          aria-label={task.completed ? "Tarefa concluida" : "Concluir tarefa"}
-          disabled={task.completed}
-          onClick={() => openCompleteTaskModal(task)}
+          aria-label={task.completed ? "Desfazer conclusão" : "Concluir tarefa"}
+          disabled={!canComplete && !canUndoComplete}
+          onClick={() => task.completed
+            ? void onUndoCompleteTask(task)
+            : openCompleteTaskModal(task)}
         >
           {task.completed ? <FiCheckCircle /> : <FiCircle />}
         </button>
@@ -230,26 +257,43 @@ export const TaskRow = ({
             <span className={`${tasksTokens.badgeBase} ${priorityBadgeClass[task.priority]}`}>
               {priorityLabel[task.priority]}
             </span>
-            <span className={tasksTokens.freqText}>{frequencyLabel[task.frequency]}</span>
+            <span className={tasksTokens.freqText}>
+              {task.type === "routine" && task.frequency ? frequencyLabel[task.frequency] : "Eventual"}
+            </span>
+            {statusLabel[task.status] && <span className={tasksTokens.freqText}>{statusLabel[task.status]}</span>}
+            {task.status === "awaiting" && <span className={tasksTokens.freqText}>{completedApprovals}/{task.approvals.length} aprovações</span>}
           </div>
         </div>
 
         <div className="flex shrink-0 items-center gap-3">
-          <span className={tasksTokens.rewardPill}>{task.rewardLabel}</span>
-          {!!task.durationLabel && (
+          {task.canChooseMoney && <span className={tasksTokens.rewardPill}>{task.moneyLabel}</span>}
+          {task.canChooseTime && (
             <span className={tasksTokens.taskMeta}>{task.durationLabel}</span>
           )}
-          <button type="button" className={tasksTokens.taskAction} aria-label="Editar tarefa">
+          {canApprove && <button
+            type="button"
+            className={tasksTokens.taskAction}
+            aria-label="Aprovar conclusão"
+            onClick={() => void onApproveTask(task)}
+          >
+            <FiCheckCircle />
+          </button>}
+          {canEdit && <button
+            type="button"
+            className={tasksTokens.taskAction}
+            aria-label="Editar tarefa"
+            onClick={() => openEditTaskModal(task)}
+          >
             <FiEdit2 />
-          </button>
-          <button
+          </button>}
+          {canDelete && <button
             type="button"
             className={tasksTokens.taskDeleteAction}
             aria-label="Excluir tarefa"
-            onClick={() => onDeleteTask(task.id)}
+            onClick={() => void onDeleteTask(task)}
           >
             <FiTrash2 />
-          </button>
+          </button>}
         </div>
       </div>
     </div>

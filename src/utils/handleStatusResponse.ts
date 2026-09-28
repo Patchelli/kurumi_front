@@ -2,11 +2,17 @@ import { logoutMethod } from "./logoutMethod";
 import { toastMessage } from "./toastMessage";
 
 export const handleStatusHttpResponse = (response: any) => {
+  if (!response) {
+    toastMessage("Não foi possível conectar à API. Verifique a conexão e tente novamente.", "error");
+    return;
+  }
   const status = response.status;
 
   switch (status) {
     case 400:
-      toastMessage(response.data[0].value, "error");
+      toastMessage(
+        Array.isArray(response.data) ? response.data[0]?.value ?? "Confira os dados informados."
+          : response.data?.title ?? "Confira os dados informados.", "error");
       break;
     case 401:
       logoutMethod();

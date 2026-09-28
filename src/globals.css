@@ -60,8 +60,8 @@
   --app-muted-badge-fg: #7a7a74;
   --app-income-bg: #eaf7e7;
   --app-income-fg: #4e944a;
-  --app-expense-bg: #f1f1ec;
-  --app-expense-fg: #7a7a74;
+  --app-expense-bg: #fdebed;
+  --app-expense-fg: #c65361;
 
   --primary-100: #f5f9de;
   --primary-200: #eef5d2;
@@ -219,8 +219,8 @@
   --app-muted-badge-fg: #c6cdc2;
   --app-income-bg: #1f3d1d;
   --app-income-fg: #b9df9f;
-  --app-expense-bg: #252c25;
-  --app-expense-fg: #d7ddd2;
+  --app-expense-bg: #3b2428;
+  --app-expense-fg: #ffb7c0;
 }
 
 @theme default {

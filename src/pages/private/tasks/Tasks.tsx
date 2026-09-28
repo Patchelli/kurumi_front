@@ -8,7 +8,7 @@ export const Tasks = () => {
   return (
     <>
       <TasksView {...props} />
-      <CreateTaskModal onCreate={props.onCreateTask} />
+      <CreateTaskModal onCreate={props.onCreateTask} onUpdate={props.onUpdateTask} loadPartners={props.loadPartners} />
       <CompleteTaskModal onComplete={props.onCompleteTask} />
     </>
   );

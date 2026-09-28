@@ -14,6 +14,8 @@ export const CompleteTaskModal = (props: TCompleteTaskModalProps) => {
       onClose={controller.onClose}
       onSubmit={controller.onSubmit}
       onFieldChange={controller.onFieldChange}
+      isSubmitting={controller.isSubmitting}
+      error={controller.error}
     />
   );
 };

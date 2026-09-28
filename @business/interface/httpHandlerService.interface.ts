@@ -6,7 +6,7 @@ export interface IClientRequest {
    body?: unknown;
    method: Method;
    instanceType?: keyof IAxiosInstances;
-   sucessAlert?: booleanean;
+   sucessAlert?: boolean;
    textAlert?: string;
    axiosConfig?: AxiosRequestConfig;
 }

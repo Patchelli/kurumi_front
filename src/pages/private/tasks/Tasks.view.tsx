@@ -19,6 +19,10 @@ export const TasksView = ({
   summary,
   groupedTasks,
   onDeleteTask,
+  onUndoCompleteTask,
+  onApproveTask,
+  isLoading,
+  error,
 }: ReturnType<typeof useTasksController>) => {
   return (
     <div className={tasksTokens.pageBackground}>
@@ -34,7 +38,7 @@ export const TasksView = ({
               <div className="flex flex-col gap-4">
                 <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between sm:gap-6">
                   <div className="min-w-0">
-                    <div className={tasksTokens.title}>Tarefas & Hábitos</div>
+                    <div className={tasksTokens.title}>Tarefas</div>
                     <div className={`mt-1 ${tasksTokens.subtitle}`}>
                       Conclua tarefas e ganhe recompensas
                     </div>
@@ -63,9 +67,13 @@ export const TasksView = ({
                     priority={group.priority}
                     items={group.items}
                     onDeleteTask={onDeleteTask}
+                    onUndoCompleteTask={onUndoCompleteTask}
+                    onApproveTask={onApproveTask}
                   />
                 ))}
               </div>
+              {isLoading && <div className={tasksTokens.subtitle}>Carregando tarefas...</div>}
+              {!isLoading && error && <div className="text-sm text-[var(--md-sys-color-error)]">{error}</div>}
           </PageContentShell>
         </Content>
 

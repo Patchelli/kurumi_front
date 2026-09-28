@@ -1,192 +1,91 @@
-﻿import { useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { financialTransactionService } from "@business/service/FinancialTransaction.service";
+import { financialTransactionMapper } from "@business/mappers/financialTransaction.mapper";
+import { TFinancialKind, TFinancialStatus } from "@business/dto/request/financialTransaction.request";
+import { TFinancialTransactionResponse } from "@business/dto/response/financialTransaction.response";
+import { toastMessage } from "@src/utils/toastMessage";
 
 export type TTransactionsRange = "today" | "week" | "month";
-export type TTransactionStatus = "all" | "to_pay" | "paid" | "late";
-export type TTransactionKind = "income" | "expense";
-export type TCreateTransactionStatus = "to_pay" | "paid" | "late";
-
+export type TTransactionStatus = "all" | TFinancialStatus;
+export type TTransactionKind = TFinancialKind;
+export type TCreateTransactionStatus = TFinancialStatus;
 export type TTransactionItem = {
-  id: string;
-  title: string;
-  description: string;
-  dateLabel: string;
-  status: "paid" | "to_pay" | "late";
-  recurring?: boolean;
-  kind: TTransactionKind;
-  amountFormatted: string;
+  id: string; title: string; description: string; dateLabel: string;
+  status: TFinancialStatus; recurring: boolean; kind: TFinancialKind;
+  amountFormatted: string; category: string;
 };
-
 export type TCreateTransactionForm = {
-  title: string;
-  description: string;
-  amount: string;
-  date: string;
-  status: TCreateTransactionStatus;
-  kind: TTransactionKind;
-  category: string;
-  recurring: boolean;
+  title: string; description: string; amount: string; date: string;
+  status: TFinancialStatus; kind: TFinancialKind; category: string; recurring: boolean;
 };
-
-const mockTransactions: TTransactionItem[] = [
-  {
-    id: "tx-1",
-    title: "Salário",
-    description: "Salário mensal",
-    dateLabel: "28/02/2026",
-    status: "paid",
-    recurring: true,
-    kind: "income",
-    amountFormatted: "+R$ 5.500,00",
-  },
-  {
-    id: "tx-2",
-    title: "Aluguel",
-    description: "Aluguel mensal",
-    dateLabel: "04/03/2026",
-    status: "paid",
-    recurring: true,
-    kind: "expense",
-    amountFormatted: "-R$ 1.800,00",
-  },
-  {
-    id: "tx-3",
-    title: "Alimentação",
-    description: "Supermercado",
-    dateLabel: "02/03/2026",
-    status: "paid",
-    kind: "expense",
-    amountFormatted: "-R$ 320,00",
-  },
-  {
-    id: "tx-4",
-    title: "Transporte",
-    description: "Uber e ônibus",
-    dateLabel: "06/03/2026",
-    status: "paid",
-    kind: "expense",
-    amountFormatted: "-R$ 150,00",
-  },
-  {
-    id: "tx-5",
-    title: "Plano de Saúde",
-    description: "Mensal",
-    dateLabel: "09/03/2026",
-    status: "late",
-    recurring: true,
-    kind: "expense",
-    amountFormatted: "-R$ 450,00",
-  },
-  {
-    id: "tx-6",
-    title: "Farmácia",
-    description: "Medicamentos",
-    dateLabel: "07/03/2026",
-    status: "paid",
-    kind: "expense",
-    amountFormatted: "-R$ 85,00",
-  },
-  {
-    id: "tx-7",
-    title: "Renda Extra",
-    description: "Freelance",
-    dateLabel: "08/03/2026",
-    status: "paid",
-    kind: "income",
-    amountFormatted: "+R$ 800,00",
-  },
-  {
-    id: "tx-8",
-    title: "Internet",
-    description: "Internet fibra",
-    dateLabel: "14/03/2026",
-    status: "to_pay",
-    recurring: true,
-    kind: "expense",
-    amountFormatted: "-R$ 120,00",
-  },
-  {
-    id: "tx-9",
-    title: "Alimentação",
-    description: "Restaurante",
-    dateLabel: "11/03/2026",
-    status: "paid",
-    kind: "expense",
-    amountFormatted: "-R$ 65,00",
-  },
-];
-
-const formatCurrency = (value: string, kind: TTransactionKind) => {
-  const amount = Number(value.replace(/\./g, "").replace(",", "."));
-  const formatted = new Intl.NumberFormat("pt-BR", {
-    style: "currency",
-    currency: "BRL",
-  }).format(Number.isFinite(amount) ? amount : 0);
-
-  return `${kind === "income" ? "+" : "-"}${formatted}`;
-};
-
-const formatDateLabel = (value: string) => {
-  if (!value) return "";
-
-  const [year, month, day] = value.split("-");
-  if (!year || !month || !day) return value;
-
-  return `${day}/${month}/${year}`;
-};
+export const FINANCES_CHANGED_EVENT = "finances:changed";
+export const TRANSACTION_MODAL_EVENT = "transactions:create-transaction-modal:open";
+export const notifyFinancesChanged = () => window.dispatchEvent(new Event(FINANCES_CHANGED_EVENT));
 
 export const useTransactionsController = () => {
-  const [selectedRange, setSelectedRange] = useState<TTransactionsRange>("week");
   const [search, setSearch] = useState("");
   const [selectedStatus, setSelectedStatus] = useState<TTransactionStatus>("all");
-  const [transactions, setTransactions] =
-    useState<TTransactionItem[]>(mockTransactions);
-
-  const filteredTransactions = useMemo(() => {
-    return transactions.filter((item) => {
-      const normalizedSearch = search.toLowerCase();
-      const matchesSearch =
-        !search ||
-        item.title.toLowerCase().includes(normalizedSearch) ||
-        item.description.toLowerCase().includes(normalizedSearch) ||
-        item.dateLabel.includes(search);
-
-      const matchesStatus =
-        selectedStatus === "all"
-          ? true
-          : selectedStatus === "paid"
-            ? item.status === "paid"
-            : selectedStatus === "to_pay"
-              ? item.status === "to_pay"
-              : item.status === "late";
-
-      return matchesSearch && matchesStatus;
-    });
-  }, [search, selectedStatus, transactions]);
-
-  const onCreateTransaction = (data: TCreateTransactionForm) => {
-    setTransactions((currentTransactions) => [
-      {
-        id: `tx-${Date.now()}`,
-        title: data.title.trim(),
-        description: data.description.trim() || data.category,
-        dateLabel: formatDateLabel(data.date),
-        status: data.status,
-        recurring: data.recurring,
-        kind: data.kind,
-        amountFormatted: formatCurrency(data.amount, data.kind),
-      },
-      ...currentTransactions,
-    ]);
+  const [selectedCategory, setSelectedCategory] = useState("");
+  const [records, setRecords] = useState<TFinancialTransactionResponse[]>([]);
+  const [isLoading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+  const [isDeleting, setDeleting] = useState(false);
+  const deleting = useRef(false);
+  const requestVersion = useRef(0);
+  const refresh = useCallback(async () => {
+    const version = ++requestVersion.current;
+    setLoading(true);
+    setError("");
+    try {
+      const result = await financialTransactionService.findAll();
+      if (version === requestVersion.current) setRecords(result);
+    } catch {
+      if (version === requestVersion.current) setError("Não foi possível carregar as transações.");
+    } finally {
+      if (version === requestVersion.current) setLoading(false);
+    }
+  }, []);
+  useEffect(() => {
+    void refresh();
+    const onChange = () => { void refresh(); };
+    window.addEventListener(FINANCES_CHANGED_EVENT, onChange);
+    return () => { ++requestVersion.current; window.removeEventListener(FINANCES_CHANGED_EVENT, onChange); };
+  }, [refresh]);
+  const categories = useMemo(() => [...new Set(records.map(x => x.category))].sort(), [records]);
+  const transactions = useMemo(() => records
+    .filter(x => (selectedStatus === "all" || x.status === selectedStatus)
+      && (!selectedCategory || x.category === selectedCategory))
+    .map(financialTransactionMapper.toItem)
+    .filter(x => `${x.title} ${x.description} ${x.category} ${x.dateLabel}`.toLocaleLowerCase("pt-BR")
+      .includes(search.toLocaleLowerCase("pt-BR")))
+    .sort((a, b) => Number(b.id) - Number(a.id)), [records, search, selectedStatus, selectedCategory]);
+  const onCreateTransaction = async (form: TCreateTransactionForm, id?: number) => {
+    const request = financialTransactionMapper.toRequest(form);
+    const result = id === undefined ? await financialTransactionService.register(request)
+      : await financialTransactionService.update(id, request);
+    if (result <= 0) throw new Error("A transação não foi salva.");
+    notifyFinancesChanged();
+    toastMessage("Transação salva.", "success");
   };
-
-  return {
-    selectedRange,
-    setSelectedRange,
-    search,
-    setSearch,
-    selectedStatus,
-    setSelectedStatus,
-    transactions: filteredTransactions,
-    onCreateTransaction,
+  const onEdit = (item: TTransactionItem) => {
+    const record = records.find(x => String(x.id) === item.id);
+    if (record) window.dispatchEvent(new CustomEvent(TRANSACTION_MODAL_EVENT, { detail: record }));
   };
+  const onDelete = async (item: TTransactionItem) => {
+    if (deleting.current) return;
+    const message = item.recurring
+      ? "Interromper esta recorrência? Os lançamentos já registrados serão mantidos."
+      : `Excluir a transação “${item.title}”?`;
+    if (!window.confirm(message)) return;
+    deleting.current = true; setDeleting(true);
+    try {
+      const result = await financialTransactionService.remove(Number(item.id));
+      if (result <= 0) throw new Error("Operação não concluída.");
+      notifyFinancesChanged();
+      toastMessage(item.recurring ? "Recorrência interrompida." : "Transação excluída.", "success");
+    } catch { setError("Não foi possível concluir a operação. Atualize a lista e tente novamente."); }
+    finally { deleting.current = false; setDeleting(false); }
+  };
+  return { search, setSearch, selectedStatus, setSelectedStatus, selectedCategory, setSelectedCategory,
+    categories, transactions, records, isLoading, error, refresh, onCreateTransaction, onEdit, onDelete, isDeleting };
 };

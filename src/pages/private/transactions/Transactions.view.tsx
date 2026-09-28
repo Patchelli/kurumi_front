@@ -15,7 +15,7 @@ export const TransactionsView = ({
   setSearch,
   selectedStatus,
   setSelectedStatus,
-  transactions,
+  transactions, categories, selectedCategory, setSelectedCategory, isLoading, error, refresh, onEdit, onDelete, isDeleting,
 }: ReturnType<typeof useTransactionsController>) => {
   return (
     <div className={transactionsTokens.pageBackground}>
@@ -26,7 +26,7 @@ export const TransactionsView = ({
           rightExtras={<HeaderTopActions />}
         />
 
-        <Content>
+        <Content isLoading={isLoading}>
           <PageContentShell contentClassName="max-w-[1180px] gap-5">
             <div className="pt-0.5">
               <div className={transactionsTokens.title}>{"Transa\u00E7\u00F5es"}</div>
@@ -35,14 +35,16 @@ export const TransactionsView = ({
               </div>
             </div>
 
+            {error && <p role="alert">{error} <button onClick={() => void refresh()}>Tentar novamente</button></p>}
             <TransactionsToolbar
+              categories={categories} selectedCategory={selectedCategory} onCategoryChange={setSelectedCategory}
               search={search}
               onSearchChange={setSearch}
               selectedStatus={selectedStatus}
               onStatusChange={setSelectedStatus}
             />
 
-            <TransactionsList transactions={transactions} />
+            <TransactionsList transactions={transactions} onEdit={onEdit} onDelete={onDelete} isDeleting={isDeleting} />
           </PageContentShell>
         </Content>
       </Container>

@@ -1,87 +1,65 @@
-import { useMemo, useState } from "react";
-import {
-  TCompleteTaskForm,
-  TCreateTaskForm,
-  TTaskItem,
-  TTaskPriority,
-  TTasksFilter,
-  TTasksSummary,
-} from "./Tasks.types";
-
-const mockTasks: TTaskItem[] = [
-  {
-    id: "task-1",
-    title: "Fazer exercícios 30min",
-    rewardLabel: "R$ 10,00",
-    durationLabel: "+20min",
-    priority: "high",
-    frequency: "daily",
-  },
-  {
-    id: "task-2",
-    title: "Revisar finanças da semana",
-    rewardLabel: "R$ 25,00",
-    durationLabel: "",
-    priority: "high",
-    frequency: "weekly",
-  },
-  {
-    id: "task-3",
-    title: "Ler 20 páginas",
-    rewardLabel: "R$ 8,00",
-    durationLabel: "+15min",
-    priority: "medium",
-    frequency: "daily",
-  },
-  {
-    id: "task-4",
-    title: "Meditar 15 minutos",
-    rewardLabel: "R$ 5,00",
-    durationLabel: "+10min",
-    priority: "medium",
-    frequency: "daily",
-    completed: true,
-    disabled: true,
-  },
-  {
-    id: "task-5",
-    title: "Preparar refeições da semana",
-    rewardLabel: "R$ 30,00",
-    durationLabel: "+60min",
-    priority: "medium",
-    frequency: "weekly",
-  },
-  {
-    id: "task-6",
-    title: "Estudar React por 1h",
-    rewardLabel: "R$ 0,00",
-    durationLabel: "+30min",
-    priority: "low",
-    frequency: "monthly",
-  },
-  {
-    id: "task-7",
-    title: "Organizar escritório",
-    rewardLabel: "R$ 20,00",
-    durationLabel: "+45min",
-    priority: "low",
-    frequency: "weekly",
-  },
-];
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { activityMapper } from "@business/mappers/activity.mapper";
+import { formatFinancialCurrency } from "@business/mappers/financialTransaction.mapper";
+import { activityService } from "@business/service/Activity.service";
+import { toastMessage } from "@src/utils/toastMessage";
+import type { TCompleteTaskForm, TCreateTaskForm, TTaskItem, TTaskPriority, TTasksFilter, TPartnerResponse } from "./Tasks.types";
 
 const priorityOrder: TTaskPriority[] = ["high", "medium", "low"];
 
 export const useTasksController = () => {
   const [selectedFilter, setSelectedFilter] = useState<TTasksFilter>("all");
-  const [tasks, setTasks] = useState<TTaskItem[]>(mockTasks);
+  const [tasks, setTasks] = useState<TTaskItem[]>([]);
+  const [partners, setPartners] = useState<TPartnerResponse[]>([]);
+  const [isLoading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+  const requestVersion = useRef(0);
 
-  const summary: TTasksSummary = useMemo(
-    () => ({
-      earnedLabel: "R$ 5,00",
-      pendingLabel: "R$ 93,00",
-    }),
-    []
-  );
+  const refresh = useCallback(async () => {
+    const version = ++requestVersion.current;
+    setLoading(true);
+    setError("");
+    try {
+      const activities = await activityService.findAll();
+      let activePartners: TPartnerResponse[] = [];
+      try {
+        activePartners = [];
+      } catch {
+        // Parceiros sÃ³o necessÃ¡rios para criar tarefas com aprovaÃ§Ã£o.
+        // A listagem de tarefas continua disponÃ­vel para quem nÃ£o tem esse acesso.
+      }
+      if (version !== requestVersion.current) return;
+      setTasks(activities.map(activityMapper.toItem));
+      setPartners(activePartners);
+    } catch {
+      if (version === requestVersion.current)
+        setError("Não foi possível carregar as tarefas.");
+    } finally {
+      if (version === requestVersion.current) setLoading(false);
+    }
+  }, []);
+
+  const loadPartners = useCallback(async (): Promise<TPartnerResponse[]> => {
+    try {
+      return await activityService.findPartners();
+    } catch {
+      return [];
+    }
+  }, []);
+
+  useEffect(() => {
+    void refresh();
+    return () => { ++requestVersion.current; };
+  }, [refresh]);
+
+  const summary = useMemo(() => {
+    const valueOf = (task: TTaskItem) => Number(task.moneyLabel.replace(/\D/g, "")) / 100;
+    const earned = tasks.filter(task => task.status === "completed").reduce((total, task) => total + valueOf(task), 0);
+    const pending = tasks
+      .filter(task => !["completed", "canceled"].includes(task.status))
+      .reduce((total, task) => total + valueOf(task), 0);
+    return { earnedLabel: formatFinancialCurrency(earned), pendingLabel: formatFinancialCurrency(pending) };
+  }, [tasks]);
 
   const filteredTasks = useMemo(() => {
     if (selectedFilter === "all") return tasks;
@@ -95,34 +73,63 @@ export const useTasksController = () => {
     }));
   }, [filteredTasks]);
 
-  const onCreateTask = (data: TCreateTaskForm) => {
-    setTasks((currentTasks) => [
-      {
-        id: `task-${Date.now()}`,
-        ...data,
-      },
-      ...currentTasks,
-    ]);
+  const onCreateTask = async (form: TCreateTaskForm) => {
+    const saved = await activityService.register(activityMapper.toRequest(form));
+    if (saved <= 0) throw new Error("A tarefa não foi salva.");
+    await refresh();
+    toastMessage("Tarefa criada.", "success");
   };
 
-  const onDeleteTask = (taskId: string) => {
-    setTasks((currentTasks) => currentTasks.filter((task) => task.id !== taskId));
+  const onUpdateTask = async (task: TTaskItem, form: TCreateTaskForm) => {
+    const updated = await activityService.update(task.id, activityMapper.toRequest(form));
+    if (updated <= 0) throw new Error("A tarefa não foi atualizada.");
+    await refresh();
+    toastMessage("Tarefa atualizada.", "success");
   };
 
-  const onCompleteTask = (data: TCompleteTaskForm) => {
-    setTasks((currentTasks) =>
-      currentTasks.map((task) =>
-        task.id === data.taskId
-          ? {
-              ...task,
-              rewardLabel: data.rewardLabel,
-              durationLabel: data.durationLabel,
-              completed: true,
-              disabled: true,
-            }
-          : task
-      )
-    );
+  const onDeleteTask = async (task: TTaskItem) => {
+    if (!window.confirm(task.recurring
+      ? "Interromper esta rotina? As ocorrências já registradas serão mantidas."
+      : `Excluir a tarefa “${task.title}”?`)) return;
+    try {
+      const deleted = await activityService.remove(task.id);
+      if (deleted <= 0) throw new Error("A tarefa não foi excluída.");
+      await refresh();
+      toastMessage(task.recurring ? "Rotina interrompida." : "Tarefa excluída.", "success");
+    } catch {
+      toastMessage("Não foi possível excluir a tarefa.", "error");
+    }
+  };
+
+  const onCompleteTask = async (form: TCompleteTaskForm) => {
+    const completed = await activityService.complete(form.taskId, form.selectedRewardType);
+    if (!completed) throw new Error("A tarefa não foi concluída.");
+    await refresh();
+    toastMessage("Conclusão registrada.", "success");
+  };
+
+  const onUndoCompleteTask = async (task: TTaskItem) => {
+    if (!window.confirm(`Desfazer a conclusão de “${task.title}”? A recompensa será devolvida.`)) return;
+
+    try {
+      const undone = await activityService.undoComplete(task.id);
+      if (!undone) throw new Error("A conclusão não foi desfeita.");
+      await refresh();
+      toastMessage("Conclusão desfeita.", "success");
+    } catch {
+      toastMessage("Não foi possível desfazer a conclusão.", "error");
+    }
+  };
+
+  const onApproveTask = async (task: TTaskItem) => {
+    try {
+      const approved = await activityService.approve(task.id);
+      if (!approved) throw new Error("A aprovação não foi registrada.");
+      await refresh();
+      toastMessage("Aprovação registrada.", "success");
+    } catch {
+      toastMessage("Não foi possível registrar a aprovação.", "error");
+    }
   };
 
   return {
@@ -130,8 +137,16 @@ export const useTasksController = () => {
     setSelectedFilter,
     summary,
     groupedTasks,
+    partners,
+    loadPartners,
+    isLoading,
+    error,
+    refresh,
     onCreateTask,
+    onUpdateTask,
     onDeleteTask,
     onCompleteTask,
+    onUndoCompleteTask,
+    onApproveTask,
   };
 };

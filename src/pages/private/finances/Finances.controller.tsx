@@ -1,116 +1,42 @@
-import { useState } from "react";
-import { useTransactionsController } from "../transactions/Transactions.controller";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { FINANCES_CHANGED_EVENT, useTransactionsController } from "../transactions/Transactions.controller";
+import { financialTransactionService } from "@business/service/FinancialTransaction.service";
+import { TFinancialSummaryResponse } from "@business/dto/response/financialTransaction.response";
+import { formatFinancialCurrency } from "@business/mappers/financialTransaction.mapper";
 
-export type TFinanceSummary = {
-  incomeFormatted: string;
-  expensesFormatted: string;
-  balanceFormatted: string;
-};
-
-export type TFinanceBarPoint = {
-  label: string;
-  value: number;
-};
-
-export type TFinanceLinePoint = {
-  label: string;
-  value: number;
-};
-
-export type TFinanceCategory = {
-  id: string;
-  name: string;
-  amountFormatted: string;
-  percentLabel: string;
-  color: string;
-};
-
-export type TFinancesRange = "monthly" | "quarterly" | "yearly";
-export type TFinancesHeaderRange = "today" | "week" | "month";
-
-const mockSummary: TFinanceSummary = {
-  incomeFormatted: "R$ 6.300,00",
-  expensesFormatted: "R$ 2.990,00",
-  balanceFormatted: "R$ 3.310,00",
-};
-
-const mockIncomeVsExpenses: TFinanceBarPoint[] = [
-  { label: "Out", value: 68 },
-  { label: "Nov", value: 78 },
-  { label: "Dez", value: 67 },
-  { label: "Jan", value: 67 },
-  { label: "Fev", value: 74 },
-  { label: "Mar", value: 78 },
-];
-
-const mockExpenseTrend: TFinanceLinePoint[] = [
-  { label: "S1", value: 44 },
-  { label: "S2", value: 55 },
-  { label: "S3", value: 39 },
-  { label: "S4", value: 66 },
-];
-
-const mockCategories: TFinanceCategory[] = [
-  {
-    id: "rent",
-    name: "Aluguel",
-    amountFormatted: "R$ 1.800,00",
-    percentLabel: "60% do total",
-    color: "#7CB342",
-  },
-  {
-    id: "food",
-    name: "Alimentação",
-    amountFormatted: "R$ 385,00",
-    percentLabel: "13% do total",
-    color: "#C6FF00",
-  },
-  {
-    id: "transport",
-    name: "Transporte",
-    amountFormatted: "R$ 150,00",
-    percentLabel: "5% do total",
-    color: "#4CAF50",
-  },
-  {
-    id: "health",
-    name: "Plano de Saúde",
-    amountFormatted: "R$ 450,00",
-    percentLabel: "15% do total",
-    color: "#F4B400",
-  },
-  {
-    id: "pharmacy",
-    name: "Farmácia",
-    amountFormatted: "R$ 85,00",
-    percentLabel: "3% do total",
-    color: "#FF7043",
-  },
-  {
-    id: "internet",
-    name: "Internet",
-    amountFormatted: "R$ 120,00",
-    percentLabel: "4% do total",
-    color: "#42A5F5",
-  },
-];
-
+export type TFinanceCategory = { id: string; name: string; amountFormatted: string; percentLabel: string; color: string };
 export const useFinancesController = () => {
-  const [selectedRange, setSelectedRange] = useState<TFinancesRange>("monthly");
   const transactions = useTransactionsController();
-
-  const onRangeChange = (value: TFinancesRange) => {
-    setSelectedRange(value);
-  };
-
-  return {
-    isLoading: false,
-    selectedRange,
-    onRangeChange,
-    summary: mockSummary,
-    incomeVsExpenses: mockIncomeVsExpenses,
-    expenseTrend: mockExpenseTrend,
-    categories: mockCategories,
-    transactions,
-  };
+  const [summary, setSummary] = useState<TFinancialSummaryResponse>();
+  const [loadingSummary, setLoading] = useState(true);
+  const [error, setError] = useState("");
+  const version = useRef(0);
+  const refreshSummary = useCallback(async () => {
+    const request = ++version.current;
+    setLoading(true); setError("");
+    try {
+      const result = await financialTransactionService.summary();
+      if (request === version.current) setSummary(result);
+    } catch { if (request === version.current) { setSummary(undefined); setError("Não foi possível carregar o resumo financeiro."); } }
+    finally { if (request === version.current) setLoading(false); }
+  }, []);
+  useEffect(() => {
+    void refreshSummary();
+    const changed = () => { void refreshSummary(); };
+    window.addEventListener(FINANCES_CHANGED_EVENT, changed);
+    return () => { ++version.current; window.removeEventListener(FINANCES_CHANGED_EVENT, changed); };
+  }, [refreshSummary]);
+  const categories = useMemo<TFinanceCategory[]>(() => {
+    const totals = new Map<string, number>();
+    for (const record of transactions.records) {
+      if (record.kind === "expense") totals.set(record.category, (totals.get(record.category) ?? 0) + record.amount);
+    }
+    const total = [...totals.values()].reduce((sum, value) => sum + value, 0);
+    const colors = ["#7CB342", "#42A5F5", "#F4B400", "#FF7043", "#4CAF50"];
+    return [...totals.entries()].sort((a, b) => b[1] - a[1]).map(([name, value], index) => ({
+      id: name, name, amountFormatted: formatFinancialCurrency(value),
+      percentLabel: `${total > 0 ? (value / total * 100).toFixed(1) : 0}% do total`, color: colors[index % colors.length]
+    }));
+  }, [transactions.records]);
+  return { isLoading: loadingSummary || transactions.isLoading, summary, categories, transactions, error, refreshSummary };
 };

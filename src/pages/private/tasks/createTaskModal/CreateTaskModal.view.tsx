@@ -1,6 +1,7 @@
 import { FiX } from "react-icons/fi";
-import { TTaskFrequency, TTaskPriority } from "../Tasks.types";
+import { TTaskFrequency, TTaskPriority, TTaskType } from "../Tasks.types";
 import { useCloseOnEscape } from "@hooks/useCloseOnEscape";
+import { formatFinancialAmountInput } from "@business/mappers/financialTransaction.mapper";
 import { createTaskModalTokens } from "./CreateTaskModal.tokens";
 import { TCreateTaskModalViewProps } from "./CreateTaskModal.types";
 
@@ -10,10 +11,9 @@ const priorityOptions: Array<{ label: string; value: TTaskPriority }> = [
   { label: "Alta", value: "high" },
 ];
 
-const categoryOptions: Array<{ label: string; value: TTaskFrequency }> = [
-  { label: "Eventual", value: "monthly" },
-  { label: "Rotina", value: "weekly" },
-  { label: "Hábito", value: "daily" },
+const typeOptions: Array<{ label: string; value: TTaskType }> = [
+  { label: "Eventual", value: "eventual" },
+  { label: "Rotina", value: "routine" },
 ];
 
 const weekDays = [
@@ -90,8 +90,8 @@ export const CreateTaskModalView = ({
           <div className={createTaskModalTokens.fieldLabel}>
             Categoria
             <div className={createTaskModalTokens.chipGroup}>
-              {categoryOptions.map((option) => {
-                const active = form.frequency === option.value;
+              {typeOptions.map((option) => {
+                const active = form.type === option.value;
 
                 return (
                   <button
@@ -103,7 +103,7 @@ export const CreateTaskModalView = ({
                         ? createTaskModalTokens.chipActive
                         : createTaskModalTokens.chipInactive,
                     ].join(" ")}
-                    onClick={() => onFieldChange("frequency", option.value)}
+                    onClick={() => onFieldChange("type", option.value)}
                   >
                     {option.label}
                   </button>

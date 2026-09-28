@@ -4,6 +4,7 @@ import {
   TTransactionKind,
 } from "../Transactions.controller";
 import { useCloseOnEscape } from "@hooks/useCloseOnEscape";
+import { formatFinancialAmountInput } from "@business/mappers/financialTransaction.mapper";
 import { createTransactionModalTokens } from "./CreateTransactionModal.tokens";
 import { TCreateTransactionModalViewProps } from "./CreateTransactionModal.types";
 
@@ -32,6 +33,7 @@ export const CreateTransactionModalView = ({
   onClose,
   onSubmit,
   onFieldChange,
+  isSubmitting, isEditing, error,
 }: TCreateTransactionModalViewProps) => {
   useCloseOnEscape(onClose);
 
@@ -47,7 +49,7 @@ export const CreateTransactionModalView = ({
         onSubmit={onSubmit}
       >
         <div className={createTransactionModalTokens.header}>
-          <h2 className={createTransactionModalTokens.title}>Nova transação</h2>
+          <h2 className={createTransactionModalTokens.title}>{isEditing ? "Editar transação" : "Nova transação"}</h2>
 
           <button
             type="button"
@@ -58,7 +60,8 @@ export const CreateTransactionModalView = ({
           </button>
         </div>
 
-        <div className={createTransactionModalTokens.content}>
+        {error && <p role="alert" className="px-6 text-red-600">{error}</p>}
+        <fieldset disabled={isSubmitting} className={createTransactionModalTokens.content}>
           <div className={createTransactionModalTokens.fieldLabel}>
             Tipo
             <div className={createTransactionModalTokens.chipGroup}>
@@ -91,44 +94,39 @@ export const CreateTransactionModalView = ({
               value={form.title}
               onChange={(event) => onFieldChange("title", event.target.value)}
               placeholder="Nome da transação"
+              required maxLength={255}
               autoFocus
             />
           </label>
 
           <label className={createTransactionModalTokens.fieldLabel}>
             Categoria
-            <select
-              className={createTransactionModalTokens.selectInput}
-              value={form.category}
-              onChange={(event) => onFieldChange("category", event.target.value)}
-            >
-              <option value="">Selecione...</option>
-              {categoryOptions.map((category) => (
-                <option key={category} value={category}>
-                  {category}
-                </option>
-              ))}
-            </select>
+            <input required maxLength={100} list="financial-categories"
+              className={createTransactionModalTokens.fieldInput} value={form.category}
+              onChange={event => onFieldChange("category", event.target.value)} placeholder="Escolha ou escreva uma categoria" />
+            <datalist id="financial-categories">
+              {categoryOptions.map(category => <option key={category} value={category} />)}
+            </datalist>
           </label>
 
           <div className={createTransactionModalTokens.gridValueDate}>
             <label className={createTransactionModalTokens.fieldLabel}>
               Valor (R$)
               <input
-                type="number"
-                min={0}
-                step="0.01"
-                className={createTransactionModalTokens.fieldInput}
+                type="text"
+                inputMode="numeric"
+                required
+                className={`${createTransactionModalTokens.fieldInput} text-left`}
                 value={form.amount}
-                onChange={(event) => onFieldChange("amount", event.target.value)}
-                placeholder="0,00"
+                onChange={(event) => onFieldChange("amount", formatFinancialAmountInput(event.target.value))}
+                placeholder="R$ 0,00"
               />
             </label>
 
             <label className={createTransactionModalTokens.fieldLabel}>
               Data
               <input
-                type="date"
+                type="date" required
                 className={createTransactionModalTokens.fieldInput}
                 value={form.date}
                 onChange={(event) => onFieldChange("date", event.target.value)}
@@ -167,10 +165,10 @@ export const CreateTransactionModalView = ({
                   onFieldChange("recurring", event.target.checked)
                 }
               />
-              Recorrente
+              Recorrente mensal
             </label>
           </div>
-        </div>
+        </fieldset>
 
         <div className={createTransactionModalTokens.actions}>
           <button
@@ -181,8 +179,8 @@ export const CreateTransactionModalView = ({
             Cancelar
           </button>
 
-          <button type="submit" className={createTransactionModalTokens.primaryButton}>
-            Adicionar
+          <button disabled={isSubmitting} type="submit" className={createTransactionModalTokens.primaryButton}>
+            {isSubmitting ? "Salvando..." : isEditing ? "Salvar" : "Adicionar"}
           </button>
         </div>
       </form>

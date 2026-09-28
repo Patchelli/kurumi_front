@@ -2,20 +2,12 @@ import { FiX } from "react-icons/fi";
 import { useCloseOnEscape } from "@hooks/useCloseOnEscape";
 import { distributeValuesModalTokens } from "./DistributeValuesModal.tokens";
 import { useDistributeValuesModalController } from "./DistributeValuesModal.controller";
-
-const formatCurrency = (value: string) => {
-  const amount = Number(value.replace(/\./g, "").replace(",", "."));
-
-  return new Intl.NumberFormat("pt-BR", {
-    style: "currency",
-    currency: "BRL",
-  }).format(Number.isFinite(amount) ? amount : 0);
-};
+import { formatFinancialAmountInput, formatFinancialCurrency as formatCurrency } from "@business/mappers/financialTransaction.mapper";
 
 export const DistributeValuesModal = () => {
   const {
     isOpen,
-    amount,
+    isLoading, isSubmitting, isValid, unallocated, onChangeAmount,
     items,
     distributionMode,
     onChangePercent,
@@ -65,10 +57,11 @@ export const DistributeValuesModal = () => {
           </span>
 
           <strong className={distributeValuesModalTokens.availableValue}>
-            {formatCurrency(amount)}
+            {formatCurrency(unallocated)}
           </strong>
         </div>
 
+        <fieldset disabled={isLoading || isSubmitting}>
         <div className={distributeValuesModalTokens.segmentedRoot}>
           <button
             type="button"
@@ -94,20 +87,20 @@ export const DistributeValuesModal = () => {
 
               <div className={distributeValuesModalTokens.distributionRow}>
                 <input
-                  type="number"
-                  min={0}
-                  step="0.01"
-                  className={distributeValuesModalTokens.fieldInput}
-                  value={item.amount ?? ""}
-                  placeholder="R$ 00,00"
-                  readOnly
+                  type="text"
+                  inputMode="numeric"
+                  className={`${distributeValuesModalTokens.fieldInput} text-left`}
+                  value={formatCurrency(Number(item.amount ?? 0))}
+                  placeholder="R$ 0,00"
+                  required
+                  onChange={event => onChangeAmount(item.key, formatFinancialAmountInput(event.target.value))}
                 />
 
                 <div className="relative">
                   <input
                     type="number"
                     min={0}
-                    max={100}
+                    max={100} step="0.01"
                     className={`${distributeValuesModalTokens.percentageInput} pr-6`}
                     value={item.percent}
                     onChange={(event) => onChangePercent(item.key, event.target.value)}
@@ -123,6 +116,7 @@ export const DistributeValuesModal = () => {
           ))}
         </div>
 
+        </fieldset>
         <div className={distributeValuesModalTokens.actions}>
           <button
             type="button"
@@ -132,8 +126,8 @@ export const DistributeValuesModal = () => {
             Cancelar
           </button>
 
-          <button type="submit" className={distributeValuesModalTokens.primaryButton}>
-            Distribuir
+          <button disabled={isLoading || isSubmitting || !isValid} type="submit" className={distributeValuesModalTokens.primaryButton}>
+            {isSubmitting ? "Salvando..." : "Salvar distribuição"}
           </button>
         </div>
       </form>

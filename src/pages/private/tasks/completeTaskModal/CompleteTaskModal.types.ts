@@ -2,7 +2,7 @@ import { FormEvent } from "react";
 import { TCompleteTaskForm, TTaskItem } from "../Tasks.types";
 
 export type TCompleteTaskModalProps = {
-  onComplete: (data: TCompleteTaskForm) => void;
+  onComplete: (data: TCompleteTaskForm) => Promise<void>;
 };
 
 export type TCompleteTaskModalViewProps = {
@@ -14,4 +14,6 @@ export type TCompleteTaskModalViewProps = {
     key: TKey,
     value: TCompleteTaskForm[TKey]
   ) => void;
+  isSubmitting: boolean;
+  error: string;
 };

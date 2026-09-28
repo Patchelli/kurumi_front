@@ -2,7 +2,7 @@ export const createTaskModalTokens = {
   overlay:
     "fixed inset-0 z-50 flex items-center justify-center bg-black/35 px-4 py-6",
   panel:
-    "w-full max-w-[570px] rounded-[14px] bg-[var(--md-sys-color-surface-bright)] p-5 shadow-[0_20px_60px_rgba(0,0,0,0.18)]",
+    "w-full max-w-[720px] rounded-[14px] bg-[var(--md-sys-color-surface-bright)] p-5 shadow-[0_20px_60px_rgba(0,0,0,0.18)]",
   header: "flex items-center justify-between",
   title: "text-[18px] font-semibold text-[var(--md-sys-color-on-surface)]",
   iconButton:
@@ -32,6 +32,7 @@ export const createTaskModalTokens = {
     "create-task-modal-select h-[42px] w-full rounded-[14px] border border-[var(--md-sys-color-outline-variant)] bg-[var(--md-sys-color-surface-container-low)] px-2 text-[16px] text-[var(--md-sys-color-on-surface)] outline-none focus:border-[var(--md-sys-color-primary)]",
   grid3: "grid grid-cols-[1.2fr_1fr_1fr] gap-3",
   grid2: "grid grid-cols-2 gap-3",
+  grid4: "grid grid-cols-4 gap-3",
   actions: "mt-5 grid grid-cols-2 gap-3",
   secondaryButton:
     "h-[40px] rounded-[12px] border border-[var(--md-sys-color-outline-variant)] bg-transparent text-[13px] font-semibold text-[var(--md-sys-color-on-surface)] hover:bg-[var(--md-sys-color-surface-container-high)]",

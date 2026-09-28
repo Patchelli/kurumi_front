@@ -53,12 +53,13 @@ export const TransactionsToolbar = ({
   search,
   onSearchChange,
   selectedStatus,
-  onStatusChange,
+  onStatusChange, categories, selectedCategory, onCategoryChange,
 }: {
   search: string;
   onSearchChange: (value: string) => void;
   selectedStatus: TTransactionStatus;
   onStatusChange: (value: TTransactionStatus) => void;
+  categories: string[]; selectedCategory: string; onCategoryChange: (value: string) => void;
 }) => {
   const tabClass = (active: boolean) =>
     [
@@ -92,12 +93,10 @@ export const TransactionsToolbar = ({
           />
         </div>
 
-        <select className={transactionsTokens.selectInput} defaultValue="">
-          <option value=""> </option>
-          <option value="all">Todas as categorias</option>
-          <option value="housing">Moradia</option>
-          <option value="food">{"Alimenta\u00E7\u00E3o"}</option>
-          <option value="transport">Transporte</option>
+        <select aria-label="Categoria" className={transactionsTokens.selectInput} value={selectedCategory}
+          onChange={event => onCategoryChange(event.target.value)}>
+          <option value="">Todas as categorias</option>
+          {categories.map(category => <option key={category} value={category}>{category}</option>)}
         </select>
 
         <div className={`${transactionsTokens.statusTabsRoot} flex-wrap`}>
@@ -136,12 +135,16 @@ export const TransactionsToolbar = ({
 };
 
 export const TransactionsList = ({
-  transactions,
+  transactions, onEdit, onDelete, isDeleting,
 }: {
   transactions: TTransactionItem[];
+  onEdit: (item: TTransactionItem) => void;
+  onDelete: (item: TTransactionItem) => Promise<void>;
+  isDeleting: boolean;
 }) => {
   return (
     <div className={transactionsTokens.list}>
+      {transactions.length === 0 && <p className="p-6">Nenhuma transação encontrada.</p>}
       {transactions.map((item) => {
         const isIncome = item.kind === "income";
         const isPaid = item.status === "paid";
@@ -181,7 +184,7 @@ export const TransactionsList = ({
                         : transactionsTokens.badgeToPay
                   }
                 >
-                  {isPaid ? "Pago" : isLate ? "Atrasado" : "A pagar"}
+                  {item.status === "canceled" ? "Cancelado" : isPaid ? (isIncome ? "Recebido" : "Pago") : isLate ? "Atrasado" : (isIncome ? "A receber" : "A pagar")}
                 </span>
 
                 {item.recurring ? (
@@ -203,10 +206,10 @@ export const TransactionsList = ({
                 </div>
 
                 <div className="flex shrink-0 items-center gap-2.5">
-                  <button type="button" className={transactionsTokens.rowAction}>
+                  <button type="button" aria-label={`Editar ${item.title}`} onClick={() => onEdit(item)} disabled={isDeleting} className={transactionsTokens.rowAction}>
                     <FiEdit2 />
                   </button>
-                  <button type="button" className={transactionsTokens.rowAction}>
+                  <button type="button" aria-label={`${item.recurring ? "Interromper recorrência de" : "Excluir"} ${item.title}`} onClick={() => void onDelete(item)} disabled={isDeleting} className={transactionsTokens.rowAction}>
                     <FiTrash2 />
                   </button>
                 </div>

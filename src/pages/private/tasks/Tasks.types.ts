@@ -1,18 +1,36 @@
-export type TTaskPriority = "high" | "medium" | "low";
-export type TTaskFrequency = "daily" | "weekly" | "monthly";
+import type { TActivityFrequency, TActivityPriority, TActivityRewardType, TActivityType } from "@business/dto/request/activity.request";
+import type { TActivityApprovalResponse, TActivityStatus, TPartnerResponse } from "@business/dto/response/activity.response";
+
+export type TTaskPriority = TActivityPriority;
+export type TTaskType = TActivityType;
+export type TTaskFrequency = TActivityFrequency;
+export type TTasksFilter = "all" | TTaskPriority;
 
 export type TTaskItem = {
-  id: string;
+  id: number;
+  mentorId: string;
   title: string;
-  rewardLabel: string;
-  durationLabel: string;
+  description: string;
+  type: TTaskType;
   priority: TTaskPriority;
-  frequency: TTaskFrequency;
-  completed?: boolean;
-  disabled?: boolean;
+  status: TActivityStatus;
+  moneyLabel: string;
+  percentageLabel: string;
+  value?: number;
+  percentage?: number;
+  timeInMinutes?: number;
+  durationLabel: string;
+  startDate: string;
+  expiryDate?: string;
+  completed: boolean;
+  recurring: boolean;
+  frequency?: TTaskFrequency;
+  interval?: number;
+  weekDays: string[];
+  approvals: TActivityApprovalResponse[];
+  canChooseMoney: boolean;
+  canChooseTime: boolean;
 };
-
-export type TTasksFilter = "all" | "high" | "medium" | "low";
 
 export type TTasksSummary = {
   earnedLabel: string;
@@ -21,16 +39,24 @@ export type TTasksSummary = {
 
 export type TCreateTaskForm = {
   title: string;
-  rewardLabel: string;
-  durationLabel: string;
+  type: TTaskType;
   priority: TTaskPriority;
+  value: string;
+  percentage: string;
+  timeInMinutes: string;
+  rewardLabel?: string;
+  durationLabel?: string;
+  startDate: string;
+  expiryDate: string;
   frequency: TTaskFrequency;
+  interval: string;
+  weekDays: string[];
+  partnerApproverIds: string[];
 };
 
 export type TCompleteTaskForm = {
-  taskId: string;
-  rewardLabel: string;
-  durationLabel: string;
-  note: string;
-  selectedRewardType: "money" | "time";
+  taskId: number;
+  selectedRewardType: TActivityRewardType;
 };
+
+export type { TPartnerResponse };

@@ -34,6 +34,6 @@ export async function clientRequest<R>({
       return data as R;
    } catch (error) {
       // toastMessage(alert.requesterFailed, "error");
-      throw null;
+      throw error;
    }
 }

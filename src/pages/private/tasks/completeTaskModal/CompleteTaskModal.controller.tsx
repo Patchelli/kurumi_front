@@ -1,4 +1,4 @@
-import { FormEvent, useEffect, useState } from "react";
+import { FormEvent, useEffect, useRef, useState } from "react";
 import { TCompleteTaskForm, TTaskItem } from "../Tasks.types";
 import { TCompleteTaskModalProps } from "./CompleteTaskModal.types";
 
@@ -6,10 +6,7 @@ const COMPLETE_TASK_MODAL_OPEN_EVENT = "tasks:complete-task-modal:open";
 
 const getInitialForm = (task: TTaskItem): TCompleteTaskForm => ({
   taskId: task.id,
-  rewardLabel: task.rewardLabel,
-  durationLabel: task.durationLabel,
-  note: "",
-  selectedRewardType: "money",
+  selectedRewardType: task.canChooseMoney ? "money" : "time",
 });
 
 export const openCompleteTaskModal = (task: TTaskItem) => {
@@ -23,6 +20,9 @@ export const openCompleteTaskModal = (task: TTaskItem) => {
 export const useCompleteTaskModalController = ({ onComplete }: TCompleteTaskModalProps) => {
   const [task, setTask] = useState<TTaskItem | null>(null);
   const [form, setForm] = useState<TCompleteTaskForm | null>(null);
+  const [isSubmitting, setSubmitting] = useState(false);
+  const [error, setError] = useState("");
+  const saving = useRef(false);
 
   useEffect(() => {
     const handleOpen = (event: Event) => {
@@ -31,6 +31,7 @@ export const useCompleteTaskModalController = ({ onComplete }: TCompleteTaskModa
 
       setTask(selectedTask);
       setForm(getInitialForm(selectedTask));
+      setError("");
     };
 
     window.addEventListener(COMPLETE_TASK_MODAL_OPEN_EVENT, handleOpen);
@@ -59,25 +60,24 @@ export const useCompleteTaskModalController = ({ onComplete }: TCompleteTaskModa
     setForm(null);
   };
 
-  const onSubmit = (event: FormEvent<HTMLFormElement>) => {
+  const onSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
 
     if (!form) return;
 
-    onComplete({
-      ...form,
-      rewardLabel:
-        form.selectedRewardType === "money"
-          ? form.rewardLabel.trim() || "R$ 0,00"
-          : "R$ 0,00",
-      durationLabel:
-        form.selectedRewardType === "time"
-          ? form.durationLabel.trim() || "0 min"
-          : "0 min",
-      note: form.note.trim(),
-    });
-
-    onClose();
+    if (saving.current) return;
+    saving.current = true;
+    setSubmitting(true);
+    setError("");
+    try {
+      await onComplete(form);
+      onClose();
+    } catch {
+      setError("Não foi possível registrar a conclusão.");
+    } finally {
+      saving.current = false;
+      setSubmitting(false);
+    }
   };
 
   return {
@@ -87,5 +87,7 @@ export const useCompleteTaskModalController = ({ onComplete }: TCompleteTaskModa
     onClose,
     onSubmit,
     onFieldChange,
+    isSubmitting,
+    error,
   };
 };

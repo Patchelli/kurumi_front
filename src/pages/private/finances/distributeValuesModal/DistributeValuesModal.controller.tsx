@@ -1,131 +1,75 @@
-import { FormEvent, useEffect, useMemo, useState } from "react";
+import { FormEvent, useEffect, useRef, useState } from "react";
+import { financialTransactionService } from "@business/service/FinancialTransaction.service";
+import { parseFinancialAmountInput } from "@business/mappers/financialTransaction.mapper";
+import { notifyFinancesChanged } from "../../transactions/Transactions.controller";
+import { toastMessage } from "@src/utils/toastMessage";
 
-const DISTRIBUTE_VALUES_MODAL_OPEN_EVENT =
-  "finances:distribute-values-modal:open";
-
-type TDistributionKey = "reserve" | "goals" | "leisure";
-type TDistributionMode = "free" | "equal";
-
-export type TDistributionItem = {
-  key: TDistributionKey;
-  title: string;
-  hint: string;
-  percent: number;
-  amount?: string;
-};
-
-const initialDistribution: TDistributionItem[] = [
-  {
-    key: "reserve",
-    title: "Reserva",
-    hint: "Valor separado para seguranca",
-    percent: 50,
-  },
-  {
-    key: "goals",
-    title: "Metas",
-    hint: "Dinheiro enviado para objetivos",
-    percent: 30,
-  },
-  {
-    key: "leisure",
-    title: "Lazer",
-    hint: "Uso livre e recompensas",
-    percent: 20,
-  },
-];
-
-export const openDistributeValuesModal = () => {
-  window.dispatchEvent(new Event(DISTRIBUTE_VALUES_MODAL_OPEN_EVENT));
-};
-
+const OPEN_EVENT = "finances:distribute-values-modal:open";
+type Key = "reserve" | "leisure" | "bonus";
+type Values = Record<Key, string>;
+const initial: Values = { reserve: "0.00", leisure: "0.00", bonus: "0.00" };
+export const openDistributeValuesModal = () => window.dispatchEvent(new Event(OPEN_EVENT));
 export const useDistributeValuesModalController = () => {
-  const [isOpen, setIsOpen] = useState(false);
-  const [amount, setAmount] = useState("3310");
-  const [items, setItems] = useState<TDistributionItem[]>(initialDistribution);
-  const [distributionMode, setDistributionMode] =
-    useState<TDistributionMode>("free");
-
+  const [isOpen, setOpen] = useState(false);
+  const [isLoading, setLoading] = useState(false);
+  const [isSubmitting, setSubmitting] = useState(false);
+  const [balance, setBalance] = useState(0);
+  const [values, setValues] = useState<Values>(initial);
+  const [error, setError] = useState("");
+  const [distributionMode, setMode] = useState<"free" | "equal">("free");
+  const saving = useRef(false);
+  const version = useRef(0);
   useEffect(() => {
-    const handleOpen = () => {
-      setIsOpen(true);
+    const open = async () => {
+      if (saving.current) return;
+      const request = ++version.current;
+      setOpen(true); setLoading(true); setError(""); setValues(initial); setBalance(0); setMode("free");
+      try {
+        const summary = await financialTransactionService.summary();
+        if (request !== version.current) return;
+        setBalance(Math.max(0, summary.netBalance));
+        setValues({ reserve: summary.reserve.toFixed(2), leisure: summary.leisure.toFixed(2), bonus: summary.bonus.toFixed(2) });
+      } catch { if (request === version.current) setError("Não foi possível consultar o saldo. Feche e tente novamente."); }
+      finally { if (request === version.current) setLoading(false); }
     };
-
-    window.addEventListener(DISTRIBUTE_VALUES_MODAL_OPEN_EVENT, handleOpen);
-    return () =>
-      window.removeEventListener(DISTRIBUTE_VALUES_MODAL_OPEN_EVENT, handleOpen);
+    window.addEventListener(OPEN_EVENT, open);
+    return () => { ++version.current; window.removeEventListener(OPEN_EVENT, open); };
   }, []);
-
-  const totalPercent = useMemo(
-    () => items.reduce((total, item) => total + item.percent, 0),
-    [items]
-  );
-
-  const amountNumber = useMemo(() => {
-    const parsedAmount = Number(amount.replace(/\./g, "").replace(",", "."));
-    return Number.isFinite(parsedAmount) ? parsedAmount : 0;
-  }, [amount]);
-
-  const distributedItems = useMemo(
-    () =>
-      items.map((item) => ({
-        ...item,
-        amount: ((amountNumber * item.percent) / 100).toFixed(2),
-      })),
-    [amountNumber, items]
-  );
-
-  const onChangePercent = (key: TDistributionKey, value: string) => {
-    const percent = Number(value);
-    setDistributionMode("free");
-
-    setItems((currentItems) =>
-      currentItems.map((item) =>
-        item.key === key
-          ? { ...item, percent: Number.isFinite(percent) ? percent : 0 }
-          : item
-      )
-    );
+  const balanceCents = Math.round(balance * 100);
+  const allocatedCents = Object.values(values).reduce((sum, value) => sum + Math.round(Number(value) * 100), 0);
+  const isValid = balance > 0 && Object.values(values).every(value => value.trim() !== "" && Number.isFinite(Number(value)) && Number(value) >= 0
+    && Math.abs(Number(value)*100 - Math.round(Number(value)*100)) < 0.000001) && allocatedCents <= balanceCents;
+  const onChangeAmount = (key: Key, value: string) => {
+    setMode("free");
+    setValues(current => ({ ...current, [key]: parseFinancialAmountInput(value).toFixed(2) }));
   };
-
-  const onChangeDistributionMode = (mode: TDistributionMode) => {
-    setDistributionMode(mode);
-
+  const onChangePercent = (key: Key, value: string) => {
+    const percent = Number(value);
+    if (!Number.isFinite(percent)) return;
+    onChangeAmount(key, (Math.floor(balanceCents * percent / 100) / 100).toFixed(2));
+  };
+  const onChangeDistributionMode = (mode: "free" | "equal") => {
+    setMode(mode);
     if (mode === "equal") {
-      const equalPercent = Number((100 / items.length).toFixed(2));
-      const lastPercent = Number((100 - equalPercent * (items.length - 1)).toFixed(2));
-
-      setItems((currentItems) =>
-        currentItems.map((item, index) => ({
-          ...item,
-          percent: index === currentItems.length - 1 ? lastPercent : equalPercent,
-        }))
-      );
+      const part = Math.floor(balanceCents / 3);
+      setValues({ reserve: (part/100).toFixed(2), leisure: (part/100).toFixed(2), bonus: ((balanceCents-part*2)/100).toFixed(2) });
     }
   };
-
-  const onClose = () => {
-    setAmount("3310");
-    setItems(initialDistribution);
-    setDistributionMode("free");
-    setIsOpen(false);
-  };
-
-  const onSubmit = (event: FormEvent<HTMLFormElement>) => {
+  const onClose = () => { if (!saving.current) { ++version.current; setOpen(false); } };
+  const onSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    onClose();
+    if (saving.current || isLoading || !isValid) return;
+    saving.current = true; setSubmitting(true); setError("");
+    try {
+      const success = await financialTransactionService.distribute({ reserve: Number(values.reserve), leisure: Number(values.leisure), bonus: Number(values.bonus) });
+      if (!success) throw new Error("Distribuição não salva.");
+      notifyFinancesChanged(); setOpen(false); toastMessage("Distribuição salva.", "success");
+    } catch { setError("Não foi possível salvar. Confira o saldo atual e os valores informados."); }
+    finally { saving.current = false; setSubmitting(false); }
   };
-
-  return {
-    isOpen,
-    amount,
-    setAmount,
-    items: distributedItems,
-    distributionMode,
-    totalPercent,
-    onChangePercent,
-    onChangeDistributionMode,
-    onClose,
-    onSubmit,
-  };
+  const labels: Record<Key, string> = { reserve: "Reserva", leisure: "Lazer", bonus: "Bônus" };
+  const items = (["leisure", "reserve", "bonus"] as Key[]).map(key => ({ key, title: labels[key], amount: values[key],
+    percent: balance > 0 ? Number((Number(values[key]) / balance * 100).toFixed(2)) : 0 }));
+  return { isOpen, balance, items, distributionMode, onChangeAmount, onChangePercent, onChangeDistributionMode,
+    onClose, onSubmit, isLoading, isSubmitting, error, isValid, unallocated: (balanceCents - allocatedCents)/100 };
 };
