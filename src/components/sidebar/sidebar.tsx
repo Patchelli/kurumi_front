@@ -49,6 +49,8 @@ export type TItemProps = {
   activePath?: string;
   activeSearch?: string;
   authorizedRoles?: ERole[];
+  hideForMentored?: boolean;
+  hidden?: boolean;
   onClickAction?: () => void;
   footer?: boolean;
 };
@@ -72,6 +74,18 @@ function getFirstName(value: unknown): string {
         : "";
 
   return fullName.trim().split(/\s+/)[0] || "";
+}
+
+function isMentoredSession(): boolean {
+  const claims = getTokenProperty() as Record<string, unknown> | null;
+  if (!claims) return false;
+
+  const rawRole = claims.role
+    ?? claims["http://schemas.microsoft.com/ws/2008/06/identity/claims/role"]
+    ?? claims["http://schemas.xmlsoap.org/ws/2005/05/identity/claims/role"];
+  const roles = Array.isArray(rawRole) ? rawRole : [rawRole];
+
+  return roles.some((role) => String(role).toLowerCase() === "mentored");
 }
 
 const SidebarItem = memo(
@@ -164,6 +178,7 @@ const Sidebar = memo(() => {
   const [fullName, setFullName] = useState("Kettley Thairyne");
 
   const userRole = useMemo(() => getTokenProperty("role") as ERole, []);
+  const mentoredSession = useMemo(() => isMentoredSession(), []);
 
   const mainItems: TItemProps[] = useMemo(
     () => [
@@ -187,6 +202,7 @@ const Sidebar = memo(() => {
         route: "finances",
         tag: EModule.Finances,
         icon: <FiCreditCard />,
+        hideForMentored: true,
       },
       {
         nameKey: "sidebar.goals",
@@ -194,6 +210,7 @@ const Sidebar = memo(() => {
         route: "goals",
         tag: EModule.Goals,
         icon: <FiTarget />,
+        hideForMentored: true,
       },
       {
         nameKey: "sidebar.animals",
@@ -201,15 +218,15 @@ const Sidebar = memo(() => {
         route: "animals",
         tag: EModule.Animals,
         icon: <FiHeart />,
+        hidden: true,
       },
       {
         nameKey: "sidebar.mentored",
         fallbackLabel: "Mentorado",
-        route: "settings?section=mentor",
-        activePath: "settings",
-        activeSearch: "section=mentor",
+        route: "mentored",
         tag: EModule.Mentored,
         icon: <FiUsers />,
+        hideForMentored: true,
       },
       {
         nameKey: "sidebar.calendar",
@@ -232,6 +249,7 @@ const Sidebar = memo(() => {
         activeSearch: "",
         icon: <FiSettings />,
         footer: true,
+        hideForMentored: true,
       },
     ],
     []
@@ -241,18 +259,22 @@ const Sidebar = memo(() => {
     () =>
       mainItems.filter(
         (item) =>
-          !item.authorizedRoles || item.authorizedRoles.includes(userRole)
+          !item.hidden &&
+          (!item.hideForMentored || !mentoredSession) &&
+          (!item.authorizedRoles || item.authorizedRoles.includes(userRole))
       ),
-    [mainItems, userRole]
+    [mainItems, userRole, mentoredSession]
   );
 
   const filteredFooterItems = useMemo(
     () =>
       footerItems.filter(
         (item) =>
-          !item.authorizedRoles || item.authorizedRoles.includes(userRole)
+          !item.hidden &&
+          (!item.hideForMentored || !mentoredSession) &&
+          (!item.authorizedRoles || item.authorizedRoles.includes(userRole))
       ),
-    [footerItems, userRole]
+    [footerItems, userRole, mentoredSession]
   );
 
   const getNameFromToken = useCallback(() => {

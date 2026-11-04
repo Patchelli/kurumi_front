@@ -9,6 +9,7 @@ export type TTasksFilter = "all" | TTaskPriority;
 export type TTaskItem = {
   id: number;
   mentorId: string;
+  mentoredId?: string;
   title: string;
   description: string;
   type: TTaskType;
@@ -19,9 +20,12 @@ export type TTaskItem = {
   value?: number;
   percentage?: number;
   timeInMinutes?: number;
+  rewardType?: TActivityRewardType;
   durationLabel: string;
   startDate: string;
   expiryDate?: string;
+  completedAt?: string;
+  startedAt?: string;
   completed: boolean;
   recurring: boolean;
   frequency?: TTaskFrequency;
@@ -52,11 +56,14 @@ export type TCreateTaskForm = {
   interval: string;
   weekDays: string[];
   partnerApproverIds: string[];
+  mentoredId?: string;
 };
 
 export type TCompleteTaskForm = {
   taskId: number;
   selectedRewardType: TActivityRewardType;
+  destination: "wallet" | "goal";
+  goalId?: number;
 };
 
 export type { TPartnerResponse };

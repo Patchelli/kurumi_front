@@ -14,6 +14,9 @@ export const useDistributeValuesModalController = () => {
   const [isLoading, setLoading] = useState(false);
   const [isSubmitting, setSubmitting] = useState(false);
   const [balance, setBalance] = useState(0);
+  const [committed, setCommitted] = useState(0);
+  const [moneyBoxCommitted, setMoneyBoxCommitted] = useState(0);
+  const [goalsCommitted, setGoalsCommitted] = useState(0);
   const [values, setValues] = useState<Values>(initial);
   const [error, setError] = useState("");
   const [distributionMode, setMode] = useState<"free" | "equal">("free");
@@ -23,11 +26,15 @@ export const useDistributeValuesModalController = () => {
     const open = async () => {
       if (saving.current) return;
       const request = ++version.current;
-      setOpen(true); setLoading(true); setError(""); setValues(initial); setBalance(0); setMode("free");
+      setOpen(true); setLoading(true); setError(""); setValues(initial); setBalance(0); setCommitted(0); setMoneyBoxCommitted(0); setGoalsCommitted(0); setMode("free");
       try {
         const summary = await financialTransactionService.summary();
         if (request !== version.current) return;
-        setBalance(Math.max(0, summary.netBalance));
+        const distributableBalance = Math.max(0, summary.unallocated + summary.reserve + summary.leisure + summary.bonus);
+        setBalance(distributableBalance);
+        setCommitted(Math.max(0, summary.netBalance - distributableBalance));
+        setMoneyBoxCommitted(summary.moneyBox);
+        setGoalsCommitted(summary.moneyGoalsAmount);
         setValues({ reserve: summary.reserve.toFixed(2), leisure: summary.leisure.toFixed(2), bonus: summary.bonus.toFixed(2) });
       } catch { if (request === version.current) setError("Não foi possível consultar o saldo. Feche e tente novamente."); }
       finally { if (request === version.current) setLoading(false); }
@@ -71,5 +78,5 @@ export const useDistributeValuesModalController = () => {
   const items = (["leisure", "reserve", "bonus"] as Key[]).map(key => ({ key, title: labels[key], amount: values[key],
     percent: balance > 0 ? Number((Number(values[key]) / balance * 100).toFixed(2)) : 0 }));
   return { isOpen, balance, items, distributionMode, onChangeAmount, onChangePercent, onChangeDistributionMode,
-    onClose, onSubmit, isLoading, isSubmitting, error, isValid, unallocated: (balanceCents - allocatedCents)/100 };
+    onClose, onSubmit, isLoading, isSubmitting, error, isValid, committed, moneyBoxCommitted, goalsCommitted, unallocated: (balanceCents - allocatedCents)/100 };
 };

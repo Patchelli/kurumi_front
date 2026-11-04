@@ -168,6 +168,18 @@ export const CreateTransactionModalView = ({
               Recorrente mensal
             </label>
           </div>
+
+          {form.kind === "expense" && form.status === "paid" && !form.recurring && (
+            <label className={createTransactionModalTokens.checkboxLabel}>
+              <input
+                type="checkbox"
+                className={createTransactionModalTokens.checkbox}
+                checked={form.useMoneyBox}
+                onChange={(event) => onFieldChange("useMoneyBox", event.target.checked)}
+              />
+              Usar saldo da Caixinha
+            </label>
+          )}
         </fieldset>
 
         <div className={createTransactionModalTokens.actions}>

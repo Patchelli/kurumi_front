@@ -255,30 +255,31 @@ export const CategoryGrid = ({
     amountFormatted: string;
     percentLabel: string;
     color: string;
+    kind: "income" | "expense";
   }[];
 }) => {
   return (
-    <div className="grid grid-cols-1 gap-2.5 md:grid-cols-2 xl:grid-cols-3">
+    <div className="overflow-hidden rounded-[12px] bg-[var(--md-sys-color-surface-container)] divide-y divide-[var(--md-sys-color-outline-variant)]">
       {items.map((item) => (
-        <div key={item.id} className={financesTokens.categoryRow}>
-          <div className="flex items-start justify-between gap-3">
-            <div className="flex items-start gap-3">
+        <div key={item.id} className="flex min-h-10 items-center justify-between gap-3 px-3 py-2">
+            <div className="flex min-w-0 items-center gap-2.5">
               <span
-                className="mt-1 inline-block h-2.5 w-2.5 rounded-full"
+                className="inline-block h-2 w-2 shrink-0 rounded-full"
                 style={{ backgroundColor: item.color }}
               />
-              <div>
-                <div className="text-[12px] font-semibold text-[var(--md-sys-color-on-surface)]">
-                  {item.name}
-                </div>
-                <div className={financesTokens.muted}>{item.percentLabel}</div>
+              <div className="truncate text-[12px] font-semibold text-[var(--md-sys-color-on-surface)]">{item.name}</div>
+              <span className={item.kind === "income"
+                ? "rounded-full bg-[var(--app-success-bg)] px-1.5 py-0.5 text-[8px] font-medium text-[var(--app-success-fg)]"
+                : "rounded-full bg-[var(--app-warning-bg)] px-1.5 py-0.5 text-[8px] font-medium text-[var(--app-warning-fg)]"}>
+                {item.kind === "income" ? "Receita" : "Despesa"}
+              </span>
+            </div>
+            <div className="flex shrink-0 items-center gap-3">
+              <span className="text-[10px] text-[var(--md-sys-color-on-surface-variant)]">{item.percentLabel}</span>
+              <div className="text-[12px] font-medium text-[var(--md-sys-color-on-surface)]">
+              {item.amountFormatted}
               </div>
             </div>
-
-            <div className="text-[12px] font-medium text-[var(--md-sys-color-on-surface)]">
-              {item.amountFormatted}
-            </div>
-          </div>
         </div>
       ))}
     </div>

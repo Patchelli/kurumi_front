@@ -74,4 +74,12 @@ export const privateRoutes: TRoute[] = [
       }))
     ),
   },
+  {
+    path: "/mentored",
+    element: lazy(() =>
+      import("../../pages/private/mentored/Mentored").then((module) => ({
+        default: module.Mentored,
+      }))
+    ),
+  },
 ];

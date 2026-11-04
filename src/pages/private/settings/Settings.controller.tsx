@@ -1,5 +1,8 @@
 import { useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
+import { organizationService } from "@business/service/Organization.service";
+import { notifyTimeBalanceChanged } from "@business/service/TimeBalance.service";
+import { notifyFinancesChanged } from "../transactions/Transactions.controller";
 
 export type TSettingsHeaderRange = "today" | "week" | "month";
 export type TSettingsSection =
@@ -34,6 +37,9 @@ export const useSettingsController = () => {
   const [selectedSection, setSelectedSection] =
     useState<TSettingsSection>("profile");
   const [profile, setProfile] = useState<TProfileForm>(initialProfile);
+  const [isResetOpen, setResetOpen] = useState(false);
+  const [isResetting, setResetting] = useState(false);
+  const [resetError, setResetError] = useState("");
 
   useEffect(() => {
     const section = new URLSearchParams(location.search).get("section");
@@ -61,6 +67,14 @@ export const useSettingsController = () => {
   const handleSave = () => {
     console.log("Salvar alterações", profile);
   };
+  const resetOrganization = async () => {
+    setResetting(true); setResetError("");
+    try {
+      if (!await organizationService.reset()) throw new Error();
+      setResetOpen(false); notifyFinancesChanged(); notifyTimeBalanceChanged();
+    } catch { setResetError("Não foi possível recomeçar a organização. Tente novamente."); }
+    finally { setResetting(false); }
+  };
 
   return {
     selectedHeaderRange,
@@ -70,5 +84,6 @@ export const useSettingsController = () => {
     profile,
     updateProfileField,
     handleSave,
+    isResetOpen, setResetOpen, isResetting, resetError, resetOrganization,
   };
 };

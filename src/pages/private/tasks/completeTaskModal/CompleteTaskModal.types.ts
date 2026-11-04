@@ -1,5 +1,6 @@
 import { FormEvent } from "react";
 import { TCompleteTaskForm, TTaskItem } from "../Tasks.types";
+import { TGoalResponse } from "@business/dto/response/goal.response";
 
 export type TCompleteTaskModalProps = {
   onComplete: (data: TCompleteTaskForm) => Promise<void>;
@@ -16,4 +17,5 @@ export type TCompleteTaskModalViewProps = {
   ) => void;
   isSubmitting: boolean;
   error: string;
+  goals: TGoalResponse[];
 };

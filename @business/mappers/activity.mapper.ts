@@ -3,9 +3,10 @@ import type { TActivityResponse } from "@business/dto/response/activity.response
 import { formatFinancialAmountInput, formatFinancialCurrency, parseFinancialAmountInput } from "./financialTransaction.mapper";
 import type { TCreateTaskForm, TTaskItem } from "@pages/private/tasks/Tasks.types";
 
-const toApiDate = (value: string) => value ? `${value}T00:00:00` : undefined;
+const toApiDate = (value: string) => value || undefined;
 
-const toWeekDays = (days: string[]) => days.join(", ");
+const toWeekDays = (frequency: TCreateTaskForm["frequency"], days: string[]) =>
+  frequency === "weekly" ? days.join(", ") : "none";
 
 export const activityMapper = {
   toRequest(form: TCreateTaskForm): TActivityRequest {
@@ -20,13 +21,14 @@ export const activityMapper = {
       startDate: toApiDate(form.startDate) ?? `${new Date().toISOString().slice(0, 10)}T00:00:00`,
       expiryDate: toApiDate(form.expiryDate),
       partnerApproverIds: form.partnerApproverIds,
+      mentoredId: form.mentoredId,
       series: isRoutine
         ? {
             startDate: toApiDate(form.startDate) ?? `${new Date().toISOString().slice(0, 10)}T00:00:00`,
             endDate: toApiDate(form.expiryDate),
             frequency: form.frequency,
             interval: Number(form.interval),
-            weekDays: toWeekDays(form.weekDays),
+            weekDays: toWeekDays(form.frequency, form.weekDays),
           }
         : undefined,
     };
@@ -38,6 +40,7 @@ export const activityMapper = {
     return {
       id: activity.activityId,
       mentorId: activity.mentorId,
+      mentoredId: activity.mentoredId,
       title: activity.title,
       description: activity.description,
       type,
@@ -48,9 +51,12 @@ export const activityMapper = {
       value: activity.value,
       percentage: activity.percentage,
       timeInMinutes: activity.timeInMinutes,
+      rewardType: activity.rewardType,
       durationLabel: activity.timeInMinutes ? `${activity.timeInMinutes} min` : "",
-      startDate: activity.startDate.slice(0, 10),
-      expiryDate: activity.expiryDate?.slice(0, 10),
+      startDate: activity.startDate.slice(0, 16),
+      expiryDate: activity.expiryDate?.slice(0, 16),
+      completedAt: activity.completedAt,
+      startedAt: activity.startedAt,
       completed: activity.status === "completed",
       recurring: activity.isRecurring,
       frequency: activity.series?.seriesFrequency,

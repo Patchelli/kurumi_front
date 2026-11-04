@@ -93,12 +93,12 @@ export const CreateTaskModalConnectedView = ({
           </div>}
 
           <div className={createTaskModalTokens.grid4}>
-            <label className={createTaskModalTokens.fieldLabel}>Data inicial
-              <input type="date" required className={createTaskModalTokens.fieldInput} value={form.startDate}
+            <label className={createTaskModalTokens.fieldLabel}>Início
+              <input type="datetime-local" required className={createTaskModalTokens.fieldInput} value={form.startDate}
                 onChange={event => onFieldChange("startDate", event.target.value)} />
             </label>
-            <label className={createTaskModalTokens.fieldLabel}>Data limite
-              <input type="date" className={createTaskModalTokens.fieldInput} value={form.expiryDate}
+            <label className={createTaskModalTokens.fieldLabel}>Prazo final
+              <input type="datetime-local" className={createTaskModalTokens.fieldInput} value={form.expiryDate}
                 onChange={event => onFieldChange("expiryDate", event.target.value)} />
             </label>
             {form.type === "eventual" ? <label className={createTaskModalTokens.fieldLabel}>Recompensa (R$)

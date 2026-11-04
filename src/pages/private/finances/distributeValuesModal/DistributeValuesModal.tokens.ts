@@ -20,7 +20,8 @@ export const distributeValuesModalTokens = {
 
   availableValue:
     "text-[13px] font-semibold text-[var(--md-sys-color-on-surface)]",
-
+  committedLabel:
+    "-mt-1 mb-3 text-[10px] text-[var(--md-sys-color-on-surface-variant)]",
   segmentedRoot:
     "mb-4 inline-flex rounded-[12px] bg-[var(--md-sys-color-surface-container-high)] p-1",
 

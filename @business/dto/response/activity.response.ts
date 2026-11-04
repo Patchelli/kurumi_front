@@ -1,4 +1,4 @@
-import type { TActivityFrequency, TActivityPriority, TActivityType } from "../request/activity.request";
+import type { TActivityFrequency, TActivityPriority, TActivityRewardType, TActivityType } from "../request/activity.request";
 
 export type TActivityStatus =
   | "created" | "inProgress" | "completed" | "canceled" | "delayed"
@@ -22,8 +22,11 @@ export type TActivityResponse = {
   value?: number;
   computedValue: number;
   timeInMinutes?: number;
+  rewardType?: TActivityRewardType;
   startDate: string;
   expiryDate?: string;
+  completedAt?: string;
+  startedAt?: string;
   mentorId: string;
   mentoredId?: string;
   isRecurring: boolean;

@@ -3,6 +3,7 @@ import { TGoalCategory } from "../Goals.controller";
 import { useCloseOnEscape } from "@hooks/useCloseOnEscape";
 import { createGoalModalTokens } from "./CreateGoalModal.tokens";
 import { TCreateGoalModalViewProps } from "./CreateGoalModal.types";
+import { formatFinancialAmountInput } from "@business/mappers/financialTransaction.mapper";
 
 const categoryOptions: Array<{ label: string; value: TGoalCategory }> = [
   { label: "Financeira", value: "financial" },
@@ -94,12 +95,11 @@ export const CreateGoalModalView = ({
             </span>
 
             <input
-              type="number"
-              min={0}
+              type="text"
               className={createGoalModalTokens.fieldInput}
               value={form.targetValue}
               onChange={(event) =>
-                onFieldChange("targetValue", event.target.value)
+                onFieldChange("targetValue", form.category === "financial" ? formatFinancialAmountInput(event.target.value) : event.target.value)
               }
               placeholder="00,00"
             />

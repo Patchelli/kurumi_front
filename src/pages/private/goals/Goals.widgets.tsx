@@ -5,6 +5,7 @@ import {
   FiPlus,
   FiShield,
   FiTarget,
+  FiTrash2,
 } from "react-icons/fi";
 import { LuPlane } from "react-icons/lu";
 import { goalsTokens } from "./Goals.tokens";
@@ -127,17 +128,22 @@ const GoalIcon = ({ kind, accent }: { kind: TGoalItem["kind"]; accent: TGoalItem
 const GoalCard = ({
   goal,
   onClick,
+  onDelete,
 }: {
   goal: TGoalItem;
   onClick: (goal: TGoalItem) => void;
+  onDelete: (goal: TGoalItem) => void;
 }) => {
   return (
-    <button type="button" className={goalsTokens.goalCard} onClick={() => onClick(goal)}>
+    <div role="button" tabIndex={0} className={goalsTokens.goalCard} onClick={() => onClick(goal)}>
       <div className="flex items-start gap-3">
         <GoalIcon kind={goal.kind} accent={goal.accent} />
 
         <div className="min-w-0 flex-1">
-          <div className={goalsTokens.goalTitle}>{goal.title}</div>
+          <div className="flex items-center justify-between gap-2">
+            <div className={goalsTokens.goalTitle}>{goal.title}</div>
+            <button type="button" aria-label={`Excluir ${goal.title}`} onClick={(event) => { event.stopPropagation(); onDelete(goal); }} className="text-[var(--md-sys-color-on-surface-variant)] hover:text-[var(--md-sys-color-error)]"><FiTrash2 /></button>
+          </div>
 
           <div className={goalsTokens.goalMeta}>
             <span>{goal.currentLabel}</span>
@@ -163,7 +169,7 @@ const GoalCard = ({
           </div>
         </div>
       </div>
-    </button>
+    </div>
   );
 };
 
@@ -171,15 +177,17 @@ export const GoalsGrid = ({
   items,
   columns = "financial",
   onGoalClick,
+  onDeleteGoal,
 }: {
   items: TGoalItem[];
   columns?: "financial" | "leisure";
   onGoalClick: (goal: TGoalItem) => void;
+  onDeleteGoal: (goal: TGoalItem) => void;
 }) => {
   return (
     <div className={columns === "financial" ? goalsTokens.grid : goalsTokens.gridLeisure}>
       {items.map((item) => (
-        <GoalCard key={item.id} goal={item} onClick={onGoalClick} />
+        <GoalCard key={item.id} goal={item} onClick={onGoalClick} onDelete={onDeleteGoal} />
       ))}
     </div>
   );

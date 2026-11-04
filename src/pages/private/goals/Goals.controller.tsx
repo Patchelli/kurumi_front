@@ -1,4 +1,8 @@
-import { useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
+import { goalMapper } from "@business/mappers/goal.mapper";
+import { goalService } from "@business/service/Goal.service";
+import { notifyTimeBalanceChanged } from "@business/service/TimeBalance.service";
+import { financialTransactionService } from "@business/service/FinancialTransaction.service";
 
 export type TGoalCategory = "financial" | "leisure";
 export type TGoalKind = "reserve" | "travel" | "notebook" | "reading" | "rest";
@@ -26,7 +30,6 @@ export type TGoalsSummary = {
 export type TCreateGoalForm = {
   title: string;
   category: TGoalCategory;
-  currentValue: string;
   targetValue: string;
   description?: string;
 };
@@ -90,7 +93,7 @@ const mockGoals: TGoalItem[] = [
 ];
 
 const parseNumber = (value: string) => {
-  const normalized = value.replace(/\./g, "").replace(",", ".");
+  const normalized = value.replace(/[^0-9,.-]/g, "").replace(/\./g, "").replace(",", ".");
   const parsed = Number(normalized);
   return Number.isFinite(parsed) ? parsed : 0;
 };
@@ -109,16 +112,37 @@ const formatGoalValue = (category: TGoalCategory, value: number) => {
 export const useGoalsController = () => {
   const [selectedHeaderRange, setSelectedHeaderRange] =
     useState<TGoalsHeaderRange>("week");
-  const [goals, setGoals] = useState<TGoalItem[]>(mockGoals);
+  const [goals, setGoals] = useState<TGoalItem[]>([]);
   const [selectedGoal, setSelectedGoal] = useState<TGoalItem | null>(null);
+  const [goalToDelete, setGoalToDelete] = useState<TGoalItem | null>(null);
+  const [moneySourceBalances, setMoneySourceBalances] = useState({ leisure: 0, reserve: 0, bonus: 0, unallocated: 0 });
+
+  const refresh = useCallback(async () => {
+    const [response, financial] = await Promise.all([goalService.findAll(), financialTransactionService.summary()]);
+    setGoals(response.map(goalMapper.toItem));
+    setMoneySourceBalances({ leisure: financial.leisure, reserve: financial.reserve, bonus: financial.bonus, unallocated: financial.unallocated });
+  }, []);
+
+  useEffect(() => { void refresh(); }, [refresh]);
 
   const summary = useMemo<TGoalsSummary>(
-    () => ({
-      moneyLabel: "R$ 5,00",
-      leisureLabel: "10 min",
-      helperText: "Continue concluindo tarefas para alimentar suas metas!",
-    }),
-    []
+    () => {
+      const money = goals
+        .filter((goal) => goal.category === "financial")
+        .reduce((total, goal) => total + parseNumber(goal.currentLabel), 0);
+      const time = goals
+        .filter((goal) => goal.category === "leisure")
+        .reduce((total, goal) => total + Number(goal.currentLabel.replace(/\D/g, "")), 0);
+
+      return {
+        moneyLabel: formatGoalValue("financial", money),
+        leisureLabel: formatGoalValue("leisure", time),
+        helperText: goals.length === 0
+          ? "Crie sua primeira meta para começar seu planejamento."
+          : "Acompanhe o acumulado das suas metas.",
+      };
+    },
+    [goals]
   );
 
   const financialGoals = useMemo(
@@ -135,7 +159,11 @@ export const useGoalsController = () => {
     setSelectedHeaderRange(value);
   };
 
-  const onCreateGoal = (data: TCreateGoalForm) => {
+  const onCreateGoal = async (data: TCreateGoalForm) => {
+    const created = await goalService.register(goalMapper.toRequest(data));
+    if (created <= 0) return;
+    await refresh();
+    /*
     const currentValue = parseNumber(data.currentValue);
     const targetValue = parseNumber(data.targetValue);
     const progressPercent =
@@ -156,6 +184,7 @@ export const useGoalsController = () => {
       },
       ...currentGoals,
     ]);
+    */
   };
 
   const onOpenGoalDetails = (goal: TGoalItem) => {
@@ -166,6 +195,30 @@ export const useGoalsController = () => {
     setSelectedGoal(null);
   };
 
+  const onGoalTransaction = async (goal: TGoalItem, amount: string, redeem: boolean, moneySource?: "leisure" | "reserve" | "bonus" | "unallocated", moneyDestination?: "moneyBox" | "leisure" | "reserve" | "bonus" | "unallocated") => {
+    const request = goalMapper.toTransaction(Number(goal.id), amount, goal.category, moneySource, moneyDestination);
+    const saved = redeem ? await goalService.redeem(request) : await goalService.deposit(request);
+    if (!saved) throw new Error("Goal transaction failed");
+    await refresh();
+    notifyTimeBalanceChanged();
+  };
+  const onDeleteGoal = (goal: TGoalItem) => {
+    setGoalToDelete(goal);
+  };
+  const onCancelDeleteGoal = () => setGoalToDelete(null);
+  const onConfirmDeleteGoal = async () => {
+    if (!goalToDelete) return;
+    if (!await goalService.remove(Number(goalToDelete.id))) throw new Error("Goal delete failed");
+    setSelectedGoal(null);
+    setGoalToDelete(null);
+    await refresh();
+  };
+  const onUpdateGoal = async (goal: TGoalItem, title: string, description: string, targetValue: string) => {
+    const targetAmount = goal.category === "financial" ? parseNumber(targetValue) : Number(targetValue.replace(/\D/g, ""));
+    if (!await goalService.update({ goalId: Number(goal.id), title, description, targetAmount })) throw new Error("Goal update failed");
+    await refresh();
+  };
+
   return {
     selectedHeaderRange,
     onHeaderRangeChange,
@@ -173,8 +226,16 @@ export const useGoalsController = () => {
     financialGoals,
     leisureGoals,
     onCreateGoal,
+    refresh,
     selectedGoal,
+    moneySourceBalances,
     onOpenGoalDetails,
     onCloseGoalDetails,
+    onGoalTransaction,
+    onDeleteGoal,
+    goalToDelete,
+    onCancelDeleteGoal,
+    onConfirmDeleteGoal,
+    onUpdateGoal,
   };
 };

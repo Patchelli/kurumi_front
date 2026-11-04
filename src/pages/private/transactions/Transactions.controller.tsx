@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { financialTransactionService } from "@business/service/FinancialTransaction.service";
 import { financialTransactionMapper } from "@business/mappers/financialTransaction.mapper";
+import { notifyTimeBalanceChanged } from "@business/service/TimeBalance.service";
 import { TFinancialKind, TFinancialStatus } from "@business/dto/request/financialTransaction.request";
 import { TFinancialTransactionResponse } from "@business/dto/response/financialTransaction.response";
 import { toastMessage } from "@src/utils/toastMessage";
@@ -12,11 +13,11 @@ export type TCreateTransactionStatus = TFinancialStatus;
 export type TTransactionItem = {
   id: string; title: string; description: string; dateLabel: string;
   status: TFinancialStatus; recurring: boolean; kind: TFinancialKind;
-  amountFormatted: string; category: string;
+  amount: number; amountFormatted: string; category: string; useMoneyBox: boolean; moneyBoxAmount: number;
 };
 export type TCreateTransactionForm = {
   title: string; description: string; amount: string; date: string;
-  status: TFinancialStatus; kind: TFinancialKind; category: string; recurring: boolean;
+  status: TFinancialStatus; kind: TFinancialKind; category: string; recurring: boolean; useMoneyBox: boolean;
 };
 export const FINANCES_CHANGED_EVENT = "finances:changed";
 export const TRANSACTION_MODAL_EVENT = "transactions:create-transaction-modal:open";
@@ -65,6 +66,7 @@ export const useTransactionsController = () => {
       : await financialTransactionService.update(id, request);
     if (result <= 0) throw new Error("A transação não foi salva.");
     notifyFinancesChanged();
+    notifyTimeBalanceChanged();
     toastMessage("Transação salva.", "success");
   };
   const onEdit = (item: TTransactionItem) => {
@@ -82,6 +84,7 @@ export const useTransactionsController = () => {
       const result = await financialTransactionService.remove(Number(item.id));
       if (result <= 0) throw new Error("Operação não concluída.");
       notifyFinancesChanged();
+      notifyTimeBalanceChanged();
       toastMessage(item.recurring ? "Recorrência interrompida." : "Transação excluída.", "success");
     } catch { setError("Não foi possível concluir a operação. Atualize a lista e tente novamente."); }
     finally { deleting.current = false; setDeleting(false); }

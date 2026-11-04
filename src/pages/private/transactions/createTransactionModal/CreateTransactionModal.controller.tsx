@@ -7,7 +7,7 @@ import { financialTransactionMapper, parseFinancialAmountInput } from "@business
 const emptyForm = (): TCreateTransactionForm => {
   const now = new Date();
   const date = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
-  return { title: "", description: "", amount: "", date, status: "paid", kind: "expense", category: "", recurring: false };
+  return { title: "", description: "", amount: "", date, status: "paid", kind: "expense", category: "", recurring: false, useMoneyBox: false };
 };
 export const openCreateTransactionModal = () => window.dispatchEvent(new Event(TRANSACTION_MODAL_EVENT));
 export const useCreateTransactionModalController = ({ onCreate }: TCreateTransactionModalProps) => {
@@ -29,7 +29,11 @@ export const useCreateTransactionModalController = ({ onCreate }: TCreateTransac
     return () => window.removeEventListener(TRANSACTION_MODAL_EVENT, open);
   }, []);
   const onFieldChange = <K extends keyof TCreateTransactionForm>(key: K, value: TCreateTransactionForm[K]) =>
-    setForm(current => ({ ...current, [key]: value }));
+    setForm(current => {
+      const next = { ...current, [key]: value } as TCreateTransactionForm;
+      if (next.kind !== "expense" || next.status !== "paid" || next.recurring) next.useMoneyBox = false;
+      return next;
+    });
   const onClose = () => { if (!saving.current) setOpen(false); };
   const onSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();

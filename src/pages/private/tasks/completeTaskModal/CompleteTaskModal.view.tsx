@@ -11,6 +11,7 @@ export const CompleteTaskModalView = ({
   onFieldChange,
   isSubmitting,
   error,
+  goals,
 }: TCompleteTaskModalViewProps) => {
   const selectedRewardType = form.selectedRewardType;
   useCloseOnEscape(onClose);
@@ -70,6 +71,28 @@ export const CompleteTaskModalView = ({
             </div>
             {error && <span className="text-[12px] text-[var(--md-sys-color-error)]">{error}</span>}
           </div>
+
+          <div className={completeTaskModalTokens.fieldLabel}>
+            Destino da recompensa
+            <div className={completeTaskModalTokens.chipGroup}>
+              <button type="button" className={[completeTaskModalTokens.chip, form.destination === "wallet" ? completeTaskModalTokens.chipActive : completeTaskModalTokens.chipInactive].join(" ")} onClick={() => onFieldChange("destination", "wallet")}>
+                Receber na Caixinha
+              </button>
+              <button type="button" className={[completeTaskModalTokens.chip, form.destination === "goal" ? completeTaskModalTokens.chipActive : completeTaskModalTokens.chipInactive].join(" ")} onClick={() => onFieldChange("destination", "goal")}>
+                Enviar para meta
+              </button>
+            </div>
+          </div>
+
+          {form.destination === "goal" && (
+            <label className={completeTaskModalTokens.fieldLabel}>
+              Meta de destino
+              <select className={completeTaskModalTokens.fieldInput} value={form.goalId ?? ""} onChange={(event) => onFieldChange("goalId", event.target.value ? Number(event.target.value) : undefined)}>
+                <option value="">Selecione uma meta...</option>
+                {goals.filter(goal => goal.type === selectedRewardType).map(goal => <option key={goal.goalId} value={goal.goalId}>{goal.title}</option>)}
+              </select>
+            </label>
+          )}
         </div>
 
         <div className={completeTaskModalTokens.actions}>
@@ -78,11 +101,15 @@ export const CompleteTaskModalView = ({
             className={completeTaskModalTokens.secondaryButton}
             onClick={onClose}
           >
-            Enviar para meta
+            Cancelar
           </button>
 
           <button type="submit" className={completeTaskModalTokens.primaryButton} disabled={isSubmitting}>
-            {isSubmitting ? "Registrando..." : "Receber recompensa"}
+            {isSubmitting
+              ? "Registrando..."
+              : form.destination === "goal"
+                ? "Enviar para meta"
+                : "Receber recompensa"}
           </button>
         </div>
       </form>

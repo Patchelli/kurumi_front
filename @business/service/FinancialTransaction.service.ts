@@ -1,6 +1,6 @@
 import { clientRequest } from "./base/httpHandler.service";
-import { TFinancialTransactionRequest, TFinancialDistributionRequest } from "../dto/request/financialTransaction.request";
-import { TFinancialTransactionResponse, TFinancialSummaryResponse } from "../dto/response/financialTransaction.response";
+import { TFinancialTransactionRequest, TFinancialDistributionRequest, TMoneyBoxMoveRequest } from "../dto/request/financialTransaction.request";
+import { TFinancialTransactionResponse, TFinancialSummaryResponse, TMoneyBoxSourceBalance } from "../dto/response/financialTransaction.response";
 
 const route = "FinancialTransaction";
 async function findAll() {
@@ -21,4 +21,10 @@ async function remove(id: number) {
 async function distribute(body: TFinancialDistributionRequest) {
   return clientRequest<boolean>({ url: `${route}/distribute`, method: "post", body });
 }
-export const financialTransactionService = { findAll, summary, register, update, remove, distribute };
+async function moveMoneyBox(body: TMoneyBoxMoveRequest) {
+  return clientRequest<boolean>({ url: `${route}/move_money_box`, method: "post", body });
+}
+async function moneyBoxSources() {
+  return (await clientRequest<TMoneyBoxSourceBalance[]>({ url: `${route}/money_box_sources`, method: "get" })) ?? [];
+}
+export const financialTransactionService = { findAll, summary, register, update, remove, distribute, moveMoneyBox, moneyBoxSources };

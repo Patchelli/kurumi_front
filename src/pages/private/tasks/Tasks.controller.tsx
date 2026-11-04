@@ -2,7 +2,9 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { activityMapper } from "@business/mappers/activity.mapper";
 import { formatFinancialCurrency } from "@business/mappers/financialTransaction.mapper";
 import { activityService } from "@business/service/Activity.service";
+import { notifyTimeBalanceChanged } from "@business/service/TimeBalance.service";
 import { toastMessage } from "@src/utils/toastMessage";
+import { getTokenProperty } from "@src/utils/localStorageProperty";
 import type { TCompleteTaskForm, TCreateTaskForm, TTaskItem, TTaskPriority, TTasksFilter, TPartnerResponse } from "./Tasks.types";
 
 const priorityOrder: TTaskPriority[] = ["high", "medium", "low"];
@@ -11,6 +13,7 @@ export const useTasksController = () => {
   const [selectedFilter, setSelectedFilter] = useState<TTasksFilter>("all");
   const [tasks, setTasks] = useState<TTaskItem[]>([]);
   const [partners, setPartners] = useState<TPartnerResponse[]>([]);
+  const [undoTask, setUndoTask] = useState<TTaskItem | null>(null);
   const [isLoading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const requestVersion = useRef(0);
@@ -29,7 +32,10 @@ export const useTasksController = () => {
         // A listagem de tarefas continua disponÃ­vel para quem nÃ£o tem esse acesso.
       }
       if (version !== requestVersion.current) return;
-      setTasks(activities.map(activityMapper.toItem));
+      const currentUserId = String(getTokenProperty("nameid") ?? "");
+      setTasks(activities
+        .filter((activity) => activity.mentorId !== currentUserId || !activity.mentoredId)
+        .map(activityMapper.toItem));
       setPartners(activePartners);
     } catch {
       if (version === requestVersion.current)
@@ -52,19 +58,28 @@ export const useTasksController = () => {
     return () => { ++requestVersion.current; };
   }, [refresh]);
 
-  const summary = useMemo(() => {
-    const valueOf = (task: TTaskItem) => Number(task.moneyLabel.replace(/\D/g, "")) / 100;
-    const earned = tasks.filter(task => task.status === "completed").reduce((total, task) => total + valueOf(task), 0);
-    const pending = tasks
-      .filter(task => !["completed", "canceled"].includes(task.status))
-      .reduce((total, task) => total + valueOf(task), 0);
-    return { earnedLabel: formatFinancialCurrency(earned), pendingLabel: formatFinancialCurrency(pending) };
-  }, [tasks]);
-
   const filteredTasks = useMemo(() => {
     if (selectedFilter === "all") return tasks;
     return tasks.filter((task) => task.priority === selectedFilter);
   }, [selectedFilter, tasks]);
+
+  const summary = useMemo(() => {
+    const completedTasks = tasks.filter((task) => task.status === "completed");
+    const money = completedTasks.reduce(
+      (total, task) => task.rewardType === "money"
+        ? total + Number(task.moneyLabel.replace(/\D/g, "")) / 100
+        : total,
+      0,
+    );
+    const time = completedTasks
+      .filter((task) => task.rewardType === "time")
+      .reduce((total, task) => total + (task.timeInMinutes ?? 0), 0);
+
+    return {
+      moneyLabel: formatFinancialCurrency(money),
+      timeLabel: `${time} min`,
+    };
+  }, [tasks]);
 
   const groupedTasks = useMemo(() => {
     return priorityOrder.map((priority) => ({
@@ -102,22 +117,35 @@ export const useTasksController = () => {
   };
 
   const onCompleteTask = async (form: TCompleteTaskForm) => {
-    const completed = await activityService.complete(form.taskId, form.selectedRewardType);
+    const completed = await activityService.complete(form.taskId, form.selectedRewardType, form.goalId);
     if (!completed) throw new Error("A tarefa não foi concluída.");
     await refresh();
+    notifyTimeBalanceChanged();
     toastMessage("Conclusão registrada.", "success");
   };
 
-  const onUndoCompleteTask = async (task: TTaskItem) => {
-    if (!window.confirm(`Desfazer a conclusão de “${task.title}”? A recompensa será devolvida.`)) return;
+  const onStartTask = async (task: TTaskItem) => {
+    if (!await activityService.start(task.id)) throw new Error("A tarefa não foi iniciada.");
+    await refresh();
+    toastMessage("Início da tarefa registrado.", "success");
+  };
 
+  const onUndoCompleteTask = (task: TTaskItem) => {
+    setUndoTask(task);
+  };
+
+  const onConfirmUndoCompleteTask = async () => {
+    if (!undoTask) return;
     try {
-      const undone = await activityService.undoComplete(task.id);
+      const undone = await activityService.undoComplete(undoTask.id);
       if (!undone) throw new Error("A conclusão não foi desfeita.");
       await refresh();
+      notifyTimeBalanceChanged();
       toastMessage("Conclusão desfeita.", "success");
     } catch {
       toastMessage("Não foi possível desfazer a conclusão.", "error");
+    } finally {
+      setUndoTask(null);
     }
   };
 
@@ -146,7 +174,11 @@ export const useTasksController = () => {
     onUpdateTask,
     onDeleteTask,
     onCompleteTask,
+    onStartTask,
     onUndoCompleteTask,
+    undoTask,
+    onConfirmUndoCompleteTask,
+    onCloseUndoConfirmation: () => setUndoTask(null),
     onApproveTask,
   };
 };

@@ -117,23 +117,6 @@ export const TasksPrioritySegmented = ({
   );
 };
 
-export const TasksSummaryPill = ({
-  earnedLabel,
-  pendingLabel,
-}: {
-  earnedLabel: string;
-  pendingLabel: string;
-}) => {
-  return (
-    <div className={tasksTokens.headerPill}>
-      <span className="text-[11px]">🏆</span>
-      <span>Dinheiro: {earnedLabel}</span>
-      <span className="text-[var(--md-sys-color-on-surface-variant)]">|</span>
-      <span>Pendente: {pendingLabel}</span>
-    </div>
-  );
-};
-
 const priorityBadgeClass: Record<TTaskPriority, string> = {
   high: tasksTokens.badgeHigh,
   medium: tasksTokens.badgeMedium,
@@ -169,12 +152,14 @@ export const TaskPriorityGroup = ({
   items,
   onDeleteTask,
   onUndoCompleteTask,
+  onStartTask,
   onApproveTask,
 }: {
   priority: TTaskPriority;
   items: TTaskItem[];
   onDeleteTask: (task: TTaskItem) => Promise<void>;
-  onUndoCompleteTask: (task: TTaskItem) => Promise<void>;
+  onUndoCompleteTask: (task: TTaskItem) => void;
+  onStartTask: (task: TTaskItem) => Promise<void>;
   onApproveTask: (task: TTaskItem) => Promise<void>;
 }) => {
   if (!items.length) return null;
@@ -190,7 +175,7 @@ export const TaskPriorityGroup = ({
 
       <div className="flex flex-col gap-2.5">
         {items.map((task) => (
-          <TaskRow key={task.id} task={task} onDeleteTask={onDeleteTask} onUndoCompleteTask={onUndoCompleteTask} onApproveTask={onApproveTask} />
+          <TaskRow key={task.id} task={task} onDeleteTask={onDeleteTask} onUndoCompleteTask={onUndoCompleteTask} onStartTask={onStartTask} onApproveTask={onApproveTask} />
         ))}
       </div>
     </div>
@@ -201,28 +186,46 @@ export const TaskRow = ({
   task,
   onDeleteTask,
   onUndoCompleteTask,
+  onStartTask,
   onApproveTask,
 }: {
   task: TTaskItem;
   onDeleteTask: (task: TTaskItem) => Promise<void>;
-  onUndoCompleteTask: (task: TTaskItem) => Promise<void>;
+  onUndoCompleteTask: (task: TTaskItem) => void;
+  onStartTask: (task: TTaskItem) => Promise<void>;
   onApproveTask: (task: TTaskItem) => Promise<void>;
 }) => {
   const rawCurrentUserId = getTokenProperty("nameid");
   const currentUserId = typeof rawCurrentUserId === "string" ? rawCurrentUserId : "";
   const canComplete = !task.completed && !["canceled", "awaiting"].includes(task.status);
   const canUndoComplete = task.completed;
+  const hasScheduledTime = task.startDate.slice(11, 16) !== "00:00" && task.expiryDate != null && task.expiryDate.slice(11, 16) !== "00:00";
+  const canStart = !task.completed && task.status === "created" && hasScheduledTime;
   const canDelete = currentUserId !== "" && task.mentorId === currentUserId;
   const canEdit = canDelete && !task.completed;
   const canApprove = task.status === "awaiting"
     && task.approvals.some((approval) => approval.approverId === currentUserId && approval.status === "pending");
   const completedApprovals = task.approvals.filter((approval) => approval.status === "approved").length;
+  const receivedMoney = task.completed &&
+    (task.rewardType === "money" ||
+      (task.rewardType === undefined && Number(task.moneyLabel.replace(/\D/g, "")) > 0));
+  const receivedTime = task.completed &&
+    (task.rewardType === "time" ||
+      (task.rewardType === undefined && !receivedMoney && task.canChooseTime));
+  const scheduleStart = hasScheduledTime ? new Date(task.startDate).getTime() : 0;
+  const scheduleEnd = hasScheduledTime ? new Date(task.expiryDate!).getTime() : 0;
+  const now = Date.now();
+  const scheduleTone = !task.completed && hasScheduledTime && now >= scheduleEnd
+    ? "border border-[var(--md-sys-color-error)] bg-[var(--md-sys-color-error-container)]"
+    : !task.completed && hasScheduledTime && now >= scheduleStart + (scheduleEnd - scheduleStart) * 0.75
+      ? "border border-[var(--md-sys-color-tertiary)] bg-[var(--md-sys-color-tertiary-container)]"
+      : "";
   return (
     <div
       className={
         !canComplete && !canUndoComplete
           ? `${tasksTokens.rowMuted} px-4 py-3.5`
-          : `${tasksTokens.row} px-4 py-3.5`
+          : `${tasksTokens.row} px-4 py-3.5 ${scheduleTone}`
       }
     >
       <div className="flex items-center gap-3">
@@ -241,6 +244,7 @@ export const TaskRow = ({
         >
           {task.completed ? <FiCheckCircle /> : <FiCircle />}
         </button>
+        {canStart && <button type="button" className="rounded-[8px] bg-[var(--md-sys-color-primary)] px-2 py-1 text-[10px] font-semibold text-[var(--md-sys-color-on-primary)]" onClick={() => void onStartTask(task)}>Iniciar</button>}
 
         <div className="min-w-0 flex-1">
           <div
@@ -260,15 +264,22 @@ export const TaskRow = ({
             <span className={tasksTokens.freqText}>
               {task.type === "routine" && task.frequency ? frequencyLabel[task.frequency] : "Eventual"}
             </span>
-            {statusLabel[task.status] && <span className={tasksTokens.freqText}>{statusLabel[task.status]}</span>}
+            {statusLabel[task.status] && <span className={task.status === "awaiting" ? "rounded-full bg-[#fff0dc] px-2 py-1 text-[11px] font-semibold text-[#9a5714]" : tasksTokens.freqText}>{statusLabel[task.status]}</span>}
             {task.status === "awaiting" && <span className={tasksTokens.freqText}>{completedApprovals}/{task.approvals.length} aprovações</span>}
+            {hasScheduledTime && <span className={tasksTokens.freqText}>Prevista: {new Date(task.startDate).toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short" })} · até {new Date(task.expiryDate!).toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short" })}</span>}
+            {task.startedAt && <span className={tasksTokens.freqText}>Iniciada em {new Date(task.startedAt).toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short" })}</span>}
+            {task.completedAt && <span className={tasksTokens.freqText}>Concluída em {new Date(task.completedAt).toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short" })}</span>}
           </div>
         </div>
 
         <div className="flex shrink-0 items-center gap-3">
-          {task.canChooseMoney && <span className={tasksTokens.rewardPill}>{task.moneyLabel}</span>}
+          {task.canChooseMoney && (
+            <span className={receivedMoney ? tasksTokens.rewardPill : tasksTokens.taskMeta}>
+              {task.moneyLabel}
+            </span>
+          )}
           {task.canChooseTime && (
-            <span className={tasksTokens.taskMeta}>{task.durationLabel}</span>
+            <span className={receivedTime ? tasksTokens.rewardPill : tasksTokens.taskMeta}>{task.durationLabel}</span>
           )}
           {canApprove && <button
             type="button"

@@ -1,4 +1,4 @@
-import { FiEdit2, FiPlus, FiSearch, FiTrash2 } from "react-icons/fi";
+import { FiCreditCard, FiEdit2, FiPlus, FiSearch, FiTrash2 } from "react-icons/fi";
 import { transactionsTokens } from "./Transactions.tokens";
 import {
   TTransactionItem,
@@ -149,6 +149,8 @@ export const TransactionsList = ({
         const isIncome = item.kind === "income";
         const isPaid = item.status === "paid";
         const isLate = item.status === "late";
+        const moneyBoxPercent = item.amount > 0 ? Math.round(item.moneyBoxAmount / item.amount * 100) : 0;
+        const generalBalancePercent = Math.max(0, 100 - moneyBoxPercent);
 
         return (
           <div key={item.id} className={transactionsTokens.row}>
@@ -190,6 +192,15 @@ export const TransactionsList = ({
                 {item.recurring ? (
                   <span className={transactionsTokens.badgeRecurring}>
                     Recorrente
+                  </span>
+                ) : null}
+
+                {item.moneyBoxAmount > 0 ? (
+                  <span className={transactionsTokens.badgeMoneyBox} title={`${item.moneyBoxAmount.toLocaleString("pt-BR", { style: "currency", currency: "BRL" })} pagos pela Caixinha`}>
+                    <FiCreditCard />
+                    {generalBalancePercent > 0
+                      ? `Caixinha ${moneyBoxPercent}% · Saldo ${generalBalancePercent}%`
+                      : `Caixinha ${moneyBoxPercent}%`}
                   </span>
                 ) : null}
               </div>

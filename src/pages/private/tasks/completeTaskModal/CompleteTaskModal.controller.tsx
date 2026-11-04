@@ -1,12 +1,15 @@
 import { FormEvent, useEffect, useRef, useState } from "react";
 import { TCompleteTaskForm, TTaskItem } from "../Tasks.types";
 import { TCompleteTaskModalProps } from "./CompleteTaskModal.types";
+import { goalService } from "@business/service/Goal.service";
+import type { TGoalResponse } from "@business/dto/response/goal.response";
 
 const COMPLETE_TASK_MODAL_OPEN_EVENT = "tasks:complete-task-modal:open";
 
 const getInitialForm = (task: TTaskItem): TCompleteTaskForm => ({
   taskId: task.id,
   selectedRewardType: task.canChooseMoney ? "money" : "time",
+  destination: "wallet",
 });
 
 export const openCompleteTaskModal = (task: TTaskItem) => {
@@ -22,6 +25,7 @@ export const useCompleteTaskModalController = ({ onComplete }: TCompleteTaskModa
   const [form, setForm] = useState<TCompleteTaskForm | null>(null);
   const [isSubmitting, setSubmitting] = useState(false);
   const [error, setError] = useState("");
+  const [goals, setGoals] = useState<TGoalResponse[]>([]);
   const saving = useRef(false);
 
   useEffect(() => {
@@ -32,6 +36,7 @@ export const useCompleteTaskModalController = ({ onComplete }: TCompleteTaskModa
       setTask(selectedTask);
       setForm(getInitialForm(selectedTask));
       setError("");
+      void goalService.findAll().then(setGoals).catch(() => setGoals([]));
     };
 
     window.addEventListener(COMPLETE_TASK_MODAL_OPEN_EVENT, handleOpen);
@@ -50,6 +55,8 @@ export const useCompleteTaskModalController = ({ onComplete }: TCompleteTaskModa
         ? {
             ...currentForm,
             [key]: value,
+            ...(key === "selectedRewardType" ? { goalId: undefined, destination: "wallet" } : {}),
+            ...(key === "destination" && value === "wallet" ? { goalId: undefined } : {}),
           }
         : currentForm
     );
@@ -65,12 +72,17 @@ export const useCompleteTaskModalController = ({ onComplete }: TCompleteTaskModa
 
     if (!form) return;
 
+    if (form.destination === "goal" && !form.goalId) {
+      setError("Selecione uma meta para receber a recompensa.");
+      return;
+    }
+
     if (saving.current) return;
     saving.current = true;
     setSubmitting(true);
     setError("");
     try {
-      await onComplete(form);
+      await onComplete({ ...form, goalId: form.destination === "goal" ? form.goalId : undefined });
       onClose();
     } catch {
       setError("Não foi possível registrar a conclusão.");
@@ -89,5 +101,6 @@ export const useCompleteTaskModalController = ({ onComplete }: TCompleteTaskModa
     onFieldChange,
     isSubmitting,
     error,
+    goals,
   };
 };

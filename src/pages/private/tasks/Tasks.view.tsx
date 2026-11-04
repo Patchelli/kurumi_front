@@ -2,6 +2,7 @@ import Container from "@src/components/container/container";
 import Header from "@src/components/header/header";
 import Content from "@src/components/content/content";
 import HeaderTopActions from "@src/components/headerTopActions/HeaderTopActions";
+import Modal from "@src/components/modals/modalDefault";
 import PageContentShell from "@src/components/pageContentShell/PageContentShell";
 import { openCreateTaskModal } from "./createTaskModal";
 import { useTasksController } from "./Tasks.controller";
@@ -10,7 +11,6 @@ import {
   FloatingAddButton,
   TaskPriorityGroup,
   TasksPrioritySegmented,
-  TasksSummaryPill,
 } from "./Tasks.widgets";
 
 export const TasksView = ({
@@ -20,6 +20,10 @@ export const TasksView = ({
   groupedTasks,
   onDeleteTask,
   onUndoCompleteTask,
+  onStartTask,
+  undoTask,
+  onConfirmUndoCompleteTask,
+  onCloseUndoConfirmation,
   onApproveTask,
   isLoading,
   error,
@@ -30,7 +34,7 @@ export const TasksView = ({
         <Header
           title=""
           pageRoad={[]}
-          rightExtras={<HeaderTopActions />}
+          rightExtras={<HeaderTopActions moneyLabel={summary.moneyLabel} timeLabel={summary.timeLabel} />}
         />
 
         <Content>
@@ -44,12 +48,6 @@ export const TasksView = ({
                     </div>
                   </div>
 
-                  <div className="pt-0.5 sm:shrink-0">
-                    <TasksSummaryPill
-                      earnedLabel={summary.earnedLabel}
-                      pendingLabel={summary.pendingLabel}
-                    />
-                  </div>
                 </div>
 
                 <div>
@@ -68,6 +66,7 @@ export const TasksView = ({
                     items={group.items}
                     onDeleteTask={onDeleteTask}
                     onUndoCompleteTask={onUndoCompleteTask}
+                    onStartTask={onStartTask}
                     onApproveTask={onApproveTask}
                   />
                 ))}
@@ -78,6 +77,27 @@ export const TasksView = ({
         </Content>
 
         <FloatingAddButton onClick={openCreateTaskModal} />
+
+        <Modal
+          isOpen={undoTask !== null}
+          onClose={onCloseUndoConfirmation}
+          title="Desfazer conclusão?"
+          description={undoTask
+            ? <>A recompensa recebida por <strong>{undoTask.title}</strong> será devolvida.</>
+            : null}
+          buttons={[
+            {
+              description: "Cancelar",
+              onClick: onCloseUndoConfirmation,
+              style: "primary-outline",
+            },
+            {
+              description: "Desfazer conclusão",
+              onClick: onConfirmUndoCompleteTask,
+              style: "primary",
+            },
+          ]}
+        />
       </Container>
     </div>
   );

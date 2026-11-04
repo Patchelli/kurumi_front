@@ -18,6 +18,7 @@ export const GoalsView = ({
   financialGoals,
   leisureGoals,
   onOpenGoalDetails,
+  onDeleteGoal,
 }: ReturnType<typeof useGoalsController>) => {
   return (
     <div className={goalsTokens.pageBackground}>
@@ -55,6 +56,7 @@ export const GoalsView = ({
                 items={financialGoals}
                 columns="financial"
                 onGoalClick={onOpenGoalDetails}
+                onDeleteGoal={(goal) => void onDeleteGoal(goal)}
               />
             </div>
 
@@ -64,6 +66,7 @@ export const GoalsView = ({
                 items={leisureGoals}
                 columns="leisure"
                 onGoalClick={onOpenGoalDetails}
+                onDeleteGoal={(goal) => void onDeleteGoal(goal)}
               />
             </div>
           </PageContentShell>

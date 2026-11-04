@@ -51,6 +51,8 @@
     "rounded-full bg-[#fbe4e6] px-2 py-1 text-[9px] font-medium text-[#b42318]",
   badgeRecurring:
     "whitespace-nowrap rounded-[6px] bg-[var(--app-muted-badge-bg)] px-2 py-1 text-[9px] font-medium text-[var(--app-muted-badge-fg)]",
+  badgeMoneyBox:
+    "inline-flex items-center gap-1 whitespace-nowrap rounded-[6px] border border-[#9AC300]/40 bg-[color-mix(in_srgb,#C6FF00_12%,white)] px-2 py-1 text-[9px] font-medium text-[#627b00]",
 
   amountIncome:
     "whitespace-nowrap text-[13px] font-medium text-[var(--app-income-fg)]",

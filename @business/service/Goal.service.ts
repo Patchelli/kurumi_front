@@ -1,0 +1,10 @@
+import type { TGoalCreateRequest, TGoalTransactionRequest, TGoalUpdateRequest } from "@business/dto/request/goal.request";
+import type { TGoalResponse } from "@business/dto/response/goal.response";
+import { clientRequest } from "./base/httpHandler.service";
+const findAll = () => clientRequest<TGoalResponse[]>({ url: "Goal/find_all", method: "get" });
+const register = (body: TGoalCreateRequest) => clientRequest<number>({ url: "Goal/register", method: "post", body });
+const deposit = (body: TGoalTransactionRequest) => clientRequest<boolean>({ url: "Goal/deposit", method: "post", body });
+const redeem = (body: TGoalTransactionRequest) => clientRequest<boolean>({ url: "Goal/redeem", method: "post", body });
+const remove = (id: number) => clientRequest<boolean>({ url: `Goal/delete?id=${id}`, method: "delete" });
+const update = (body: TGoalUpdateRequest) => clientRequest<boolean>({ url: "Goal/update", method: "put", body });
+export const goalService = { findAll, register, deposit, redeem, remove, update };

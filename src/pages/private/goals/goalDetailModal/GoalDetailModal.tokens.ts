@@ -3,7 +3,7 @@ export const goalDetailModalTokens = {
     "fixed inset-0 z-[999] flex items-center justify-center bg-black/40 p-4",
 
   panel:
-    "relative w-[330px] rounded-[16px] bg-[var(--md-sys-color-surface-container)] px-5 py-5 shadow-[0_8px_30px_rgba(0,0,0,0.18)]",
+    "relative max-h-[calc(100vh-32px)] w-[330px] overflow-y-auto rounded-[16px] bg-[var(--md-sys-color-surface-container)] px-5 py-5 shadow-[0_8px_30px_rgba(0,0,0,0.18)]",
 
   header: "mb-5 flex items-center justify-between",
 
@@ -23,7 +23,7 @@ export const goalDetailModalTokens = {
   fieldInput:
     "!h-[36px] !w-full rounded-[12px] border border-[var(--md-sys-color-outline-variant)] bg-[var(--md-sys-color-surface-container-high)] px-3 text-[13px] text-[var(--md-sys-color-on-surface)] outline-none",
 
-  chipGroup: "flex items-center gap-1.5",
+  chipGroup: "flex flex-wrap items-center gap-1.5",
 
   chip:
     "!h-[24px] rounded-full border-0 px-3 text-[11px] font-semibold shadow-none",

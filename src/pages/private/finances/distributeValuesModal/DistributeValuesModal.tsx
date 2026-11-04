@@ -7,7 +7,7 @@ import { formatFinancialAmountInput, formatFinancialCurrency as formatCurrency }
 export const DistributeValuesModal = () => {
   const {
     isOpen,
-    isLoading, isSubmitting, isValid, unallocated, onChangeAmount,
+    isLoading, isSubmitting, isValid, unallocated, committed, moneyBoxCommitted, goalsCommitted, onChangeAmount,
     items,
     distributionMode,
     onChangePercent,
@@ -60,6 +60,11 @@ export const DistributeValuesModal = () => {
             {formatCurrency(unallocated)}
           </strong>
         </div>
+        {committed > 0 && (
+          <p className={distributeValuesModalTokens.committedLabel}>
+            Comprometido: {formatCurrency(moneyBoxCommitted)} na Caixinha · {formatCurrency(goalsCommitted)} em metas.
+          </p>
+        )}
 
         <fieldset disabled={isLoading || isSubmitting}>
         <div className={distributeValuesModalTokens.segmentedRoot}>

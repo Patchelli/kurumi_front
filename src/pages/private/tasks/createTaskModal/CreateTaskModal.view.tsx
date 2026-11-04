@@ -32,7 +32,7 @@ export const CreateTaskModalView = ({
   onSubmit,
   onFieldChange,
 }: TCreateTaskModalViewProps) => {
-  const repeatDays = ((form as any).repeatDays ?? []) as string[];
+  const repeatDays = form.weekDays;
   useCloseOnEscape(onClose);
 
   return (
@@ -119,8 +119,8 @@ export const CreateTaskModalView = ({
               <div className={createTaskModalTokens.repeatRow}>
                 <select
                   className={createTaskModalTokens.repeatSmallInput}
-                  value={(form as any).repeatEvery ?? "01"}
-                  onChange={(event) => onFieldChange("repeatEvery" as any, event.target.value)}
+                  value={form.interval}
+                  onChange={(event) => onFieldChange("interval", event.target.value)}
                 >
                   <option value="01">01</option>
                   <option value="02">02</option>
@@ -157,7 +157,7 @@ export const CreateTaskModalView = ({
                             ? repeatDays.filter((item) => item !== day.value)
                             : [...repeatDays, day.value];
 
-                          onFieldChange("repeatDays" as any, nextDays as any);
+                          onFieldChange("weekDays", nextDays);
                         }}
                       >
                         {day.label}
@@ -209,8 +209,8 @@ export const CreateTaskModalView = ({
                 min={0}
                 max={100}
                 className={createTaskModalTokens.fieldInput}
-                value={form.rewardLabel}
-                onChange={(event) => onFieldChange("rewardLabel", event.target.value)}
+                value={form.percentage}
+                onChange={(event) => onFieldChange("percentage", event.target.value)}
                 placeholder="00"
               />
             </label>
@@ -221,8 +221,8 @@ export const CreateTaskModalView = ({
                 type="number"
                 min={0}
                 className={createTaskModalTokens.fieldInput}
-                value={form.durationLabel}
-                onChange={(event) => onFieldChange("durationLabel", event.target.value)}
+                value={form.timeInMinutes}
+                onChange={(event) => onFieldChange("timeInMinutes", event.target.value)}
                 placeholder="00"
               />
             </label>

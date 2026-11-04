@@ -13,7 +13,7 @@ const emptyTaskForm: TCreateTaskForm = {
   value: "",
   percentage: "",
   timeInMinutes: "",
-  startDate: new Date().toISOString().slice(0, 10),
+  startDate: `${new Date().toISOString().slice(0, 10)}T00:00`,
   expiryDate: "",
   frequency: "daily",
   interval: "1",
@@ -21,8 +21,8 @@ const emptyTaskForm: TCreateTaskForm = {
   partnerApproverIds: [],
 };
 
-export const openCreateTaskModal = () => {
-  window.dispatchEvent(new Event(CREATE_TASK_MODAL_OPEN_EVENT));
+export const openCreateTaskModal = (mentoredId?: string) => {
+  window.dispatchEvent(new CustomEvent<string | undefined>(CREATE_TASK_MODAL_OPEN_EVENT, { detail: mentoredId }));
 };
 
 export const openEditTaskModal = (task: TTaskItem) => {
@@ -39,9 +39,10 @@ export const useCreateTaskModalController = ({ onCreate, onUpdate, loadPartners 
   const saving = useRef(false);
 
   useEffect(() => {
-    const handleOpen = () => {
+    const handleOpen = (event: Event) => {
+      const mentoredId = (event as CustomEvent<string | undefined>).detail;
       setEditingTask(null);
-      setForm(emptyTaskForm);
+      setForm({ ...emptyTaskForm, mentoredId });
       setIsOpen(true);
       setError("");
       setPartners([]);

@@ -7,7 +7,6 @@ const CREATE_GOAL_MODAL_OPEN_EVENT = "goals:create-goal-modal:open";
 const emptyGoalForm: TCreateGoalForm = {
   title: "",
   category: "financial",
-  currentValue: "",
   targetValue: "",
   description: "",
 };
